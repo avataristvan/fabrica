@@ -13,3 +13,4 @@ pseudonymised for publication, 2026-10-11
 ## Edges
 
 - related: [eval_pull_gap_test_2026_09_20](../../evaluation/learnings/eval_pull_gap_test_2026_09_20.md)
+- related: [seed_conventions](../../../../../../ideas/docs/records/general/decisions/seed_conventions.md)

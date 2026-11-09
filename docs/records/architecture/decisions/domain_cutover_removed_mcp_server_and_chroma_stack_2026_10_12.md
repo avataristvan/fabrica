@@ -21,3 +21,4 @@ Addendum 2026-10-31, in effect (done in 3c64e27, pushed): the clause "the migrat
 - related: [pattern_every_pushed_ref_must_be_clean_before_public_push_2026_10_13](../../records/decisions/pattern_every_pushed_ref_must_be_clean_before_public_push_2026_10_13.md)
 - related: [domain_plugin_target_picture_implemented_and_closed_2026_10_15](domain_plugin_target_picture_implemented_and_closed_2026_10_15.md)
 - related: [domain_last_upgrade_path_version_is_tagged_and_named_in_readme_2026_10_31](domain_last_upgrade_path_version_is_tagged_and_named_in_readme_2026_10_31.md)
+- related: [seed_architecture](../../../../../../ideas/docs/records/general/decisions/seed_architecture.md)

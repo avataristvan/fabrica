@@ -15,3 +15,4 @@ Scope: Changes todo_plugin_packaging (planned there still with .mcp.json and ven
 - related: [learning_guard_on_old_backend_artefact_silenced_sessionstart_2026_10_12](../../plugin/learnings/learning_guard_on_old_backend_artefact_silenced_sessionstart_2026_10_12.md)
 - related: [domain_cutover_removed_mcp_server_and_chroma_stack_2026_10_12](domain_cutover_removed_mcp_server_and_chroma_stack_2026_10_12.md)
 - related: [domain_record_edges_single_line_json_with_ids_2026_10_23](../../records/decisions/domain_record_edges_single_line_json_with_ids_2026_10_23.md)
+- related: [learning_postmarketos_server_premise_conflicts_with_cli_plugin_2026_11_08](../../../../../../ideas/docs/records/general/learnings/learning_postmarketos_server_premise_conflicts_with_cli_plugin_2026_11_08.md)
