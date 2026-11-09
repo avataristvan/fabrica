@@ -102,7 +102,6 @@ A source is dated evidence that never changes: a talk or paper, a measurement, a
 type: <retired-system | design-doc | research | measurement | origin | config-note | talk | paper | ...>
 date: <YYYY-MM-DD the evidence dates from, not the day it was moved>
 origin: <where it came from: former path, memory entry, URL>
-status: <unprocessed | processed>
 ---
 
 ## What the source says
@@ -114,11 +113,11 @@ status: <unprocessed | processed>
 <ours, dated; the only part that may grow>
 ```
 
-`status: unprocessed` means the archivist has not yet derived what still holds from it. `processed` means every conclusion that still holds exists as a record. A learning or decision that rests on a source names it in its `Evidence:` line by path (`Evidence: docs/sources/<slug>.md`), or has an edge to `<slug>` (`mem link <record> <slug> --type derived_from`; lint accepts source slugs as edge targets). `mem source <slug> --status processed` sets the status; it is the only change `mem` makes to a source.
+A learning or decision that rests on a source names it in its `Evidence:` line by path (`Evidence: docs/sources/<slug>.md`), or has an edge to `<slug>` (`mem link <record> <slug> --type derived_from`; lint accepts source slugs as edge targets). A source that no record points to is the archivist's queue; `mem` never writes a source. A `status:` line left in an older source is ignored.
 
 A handoff (`docs/handoff-<date>.md`) is state, not a source: it is overwritten and, once its work is done, deleted. Evidence that lies in it (measurements, experiment results) is moved into a source before the handoff goes, and records cite that source.
 
-`mem doctor` (section Sources) lists sources that are `processed` yet pointed to by no record, and sources with a missing field or an unknown status. Sources with private matter stay out of version control (`.gitignore`) until the user releases them.
+`mem doctor` (section Sources) lists the sources no record points to, as awaiting the archivist, and sources with a missing field. Sources with private matter stay out of version control (`.gitignore`) until the user releases them.
 
 ## Lint and normalisation
 
@@ -142,6 +141,7 @@ A handoff (`docs/handoff-<date>.md`) is state, not a source: it is overwritten a
 | `edge-dangling`, `edge-unresolved`, `edge-dangling-xarea` | the target is absent from this area; points at no area; is absent from the area it points at | by `--fix` when the name lives in exactly one area (flag stays `false`: lint does not scan other areas) |
 | `link-stale` | a link leads to no file, but its target exists at another path of its area (it moved: new type or topic) | yes |
 | `bare-id` | the text names a record, reference doc or source by its bare name (or `<rel>:<name>`) instead of a link | yes |
+| `link-dead` | a relative link in the text (outside code and the `## Edges` section) leads to no file; the message says when a record of that name lies elsewhere in the area | no |
 | `index-missing`, `index-stale` | INDEX.md absent, or different from what the generator writes (hand-written tables with links count) | yes |
 | `backlog-format` | BACKLOG.md items numbered (`1.`, `1)`), marked `*`/`+`, or separated by blank lines; the canonical form is the header paragraph, one blank line, then one unnumbered `- ` line per item, the line order being the order of work | yes (the order is kept) |
 | `backlog-line` | a BACKLOG.md line after the header that is no item: a heading, a section, a continuation line | no |

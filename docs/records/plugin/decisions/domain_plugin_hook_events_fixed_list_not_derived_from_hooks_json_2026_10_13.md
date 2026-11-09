@@ -2,6 +2,7 @@ type: domain
 topic: plugin
 perspective: agent
 created: 1791876534.034085
+valid_until: 1794256701.711197
 cue: I want to deduplicate PLUGIN_HOOK_EVENTS in install/uninstall against hooks/hooks.json
 ---
 
@@ -15,3 +16,4 @@ Closed, historical since 3c64e27 (2026-10-31): install.py and uninstall.py are r
 
 - related: [pattern_uninstall_matches_hooks_by_module_marker_2026_10_11](pattern_uninstall_matches_hooks_by_module_marker_2026_10_11.md)
 - related: [domain_upgrade_steps_live_in_the_named_tag_not_upgrading_md_2026_10_31](../../architecture/decisions/domain_upgrade_steps_live_in_the_named_tag_not_upgrading_md_2026_10_31.md)
+- superseded_by: [domain_upgrade_steps_live_in_the_named_tag_not_upgrading_md_2026_10_31](../../architecture/decisions/domain_upgrade_steps_live_in_the_named_tag_not_upgrading_md_2026_10_31.md)

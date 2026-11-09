@@ -293,7 +293,7 @@ def test_edge_to_a_reference_doc_is_not_dangling(tmp_path):
 def test_edge_to_a_source_is_not_dangling(tmp_path):
     area = _clean_area(tmp_path)
     (area.records_dir.parent / "sources").mkdir()
-    (area.records_dir.parent / "sources" / "measured.md").write_text("---\nstatus: unprocessed\n---\n", encoding="utf-8")
+    (area.records_dir.parent / "sources" / "measured.md").write_text("---\ntype: measurement\n---\n", encoding="utf-8")
     edges = [{"target_id": "measured", "edge_type": "derived_from"}]
     _write(area, "general/learnings/learning_b.md", _record("learning_b", extra=f"edges: {json.dumps(edges)}\n"))
     assert "edge-dangling" not in {f.code for f in records_lint.lint(area)}
@@ -353,3 +353,20 @@ def test_backlog_section_heading_is_reported_not_fixed(tmp_path):
     assert "line 4" in findings[0].message
     main(["lint", "--fix", "--area", str(area.root)])
     assert backlog.read_text() == "Header.\n\n- first\n## Out of scope\n- second\n"
+
+
+def test_dead_link_in_text_is_reported(tmp_path):
+    area = _clean_area(tmp_path)
+    body = ("Observed: see [gone](../learnings/learning_gone.md) and [a](learning_a.md#why),\n"
+            "[web](https://example.org/x.md), `[code](nowhere.md)`.\n")
+    _write(area, "general/learnings/learning_b.md", _record("learning_b", body=body))
+    dead = [f for f in records_lint.lint(area) if f.code == "link-dead"]
+    assert [f.file.name for f in dead] == ["learning_b.md"]
+    assert "learning_gone.md" in dead[0].message and not dead[0].fixable
+
+
+def test_dead_link_hints_when_the_record_moved(tmp_path):
+    area = _clean_area(tmp_path)
+    _write(area, "general/learnings/learning_b.md", _record("learning_b", body="Observed: [a](../../other/learnings/learning_a.md)\n"))
+    dead = [f for f in records_lint.lint(area) if f.code == "link-dead"]
+    assert len(dead) == 1 and "exists at another path" in dead[0].message

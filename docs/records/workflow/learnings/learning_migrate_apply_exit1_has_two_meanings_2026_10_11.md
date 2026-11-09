@@ -2,6 +2,7 @@ type: learning
 topic: workflow
 perspective: the-coder
 created: 1791738301.237421
+valid_until: 1794256706.381684
 cue: I am reading or wrapping the exit code of mem-adr-sync migrate --apply
 ---
 
@@ -15,3 +16,4 @@ Historical since 3c64e27 (2026-10-31): `migrate` and install.py are removed from
 
 - related: [pattern_persistence_migration_bypasses_mcp](../decisions/pattern_persistence_migration_bypasses_mcp.md)
 - related: [domain_upgrade_steps_live_in_the_named_tag_not_upgrading_md_2026_10_31](../../architecture/decisions/domain_upgrade_steps_live_in_the_named_tag_not_upgrading_md_2026_10_31.md)
+- superseded_by: [domain_upgrade_steps_live_in_the_named_tag_not_upgrading_md_2026_10_31](../../architecture/decisions/domain_upgrade_steps_live_in_the_named_tag_not_upgrading_md_2026_10_31.md)

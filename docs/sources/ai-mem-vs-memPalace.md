@@ -2,7 +2,6 @@
 type: research
 date: 2026-06-13
 origin: docs/ai-mem-vs-memPalace.md (competitive landscape, last updated 2026-06-13)
-status: processed
 ---
 
 ## What the source says

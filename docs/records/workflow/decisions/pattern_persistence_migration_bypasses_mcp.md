@@ -1,6 +1,7 @@
 type: pattern
 topic: workflow
 created: 1790678885.521196
+valid_until: 1794256678.285205
 ---
 
 Rule: A migration that changes ai-mem's persistence layer or file layout runs via the Python API with the same repository stack as the server (ChromaMemoryRepository + MarkdownAdrRepository + AddMemoryUseCase/AddEdgeUseCase), never via MCP mem_* tools. Beforehand a backup of the store (copy only), afterwards reconnect the MCP server in all open sessions.
@@ -13,3 +14,4 @@ Status 2026-10-04: Build the current stack with repository_factory.build_reposit
 
 - derived_from: [learning_mcp_servers_keep_old_code_and_cached_schema_2026_09_29](../learnings/learning_mcp_servers_keep_old_code_and_cached_schema_2026_09_29.md)
 - related: [learning_migrate_apply_exit1_has_two_meanings_2026_10_11](../learnings/learning_migrate_apply_exit1_has_two_meanings_2026_10_11.md)
+- superseded_by: [domain_cutover_removed_mcp_server_and_chroma_stack_2026_10_12](../../architecture/decisions/domain_cutover_removed_mcp_server_and_chroma_stack_2026_10_12.md)

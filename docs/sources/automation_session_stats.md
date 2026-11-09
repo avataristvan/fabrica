@@ -2,7 +2,6 @@
 type: retired-system
 date: 2026-10-04
 origin: memory entry automation_session_stats, exported to docs/reference/ on 2026-10-04 (content older)
-status: processed
 ---
 
 ## What the source says

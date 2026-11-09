@@ -13,4 +13,4 @@ Why: In the seniority run the records were read in only about half of the runs e
 
 - derived_from: [eval_seniority_available_not_used_confirms_pull_gap_2026_10_18](../../evaluation/learnings/eval_seniority_available_not_used_confirms_pull_gap_2026_10_18.md)
 - related: [learning_trigger_must_name_observable_moment_2026_10_10](../learnings/learning_trigger_must_name_observable_moment_2026_10_10.md)
-- related: [pattern_retrieval_needs_fixed_trigger_in_role_prompt](../../general/decisions/pattern_retrieval_needs_fixed_trigger_in_role_prompt.md)
+- related: [pattern_triggers_beat_storage_and_ranking](../../evaluation/decisions/pattern_triggers_beat_storage_and_ranking.md)

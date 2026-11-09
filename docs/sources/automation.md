@@ -2,7 +2,6 @@
 type: retired-system
 date: 2026-09-20
 origin: docs/automation.md (threshold-driven automation pipeline)
-status: processed
 ---
 
 ## What the source says

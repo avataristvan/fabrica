@@ -305,42 +305,40 @@ def test_repeated_confirms_from_one_record_and_dangling_targets_do_not_count(tmp
     assert json.loads(_doctor(tmp_path, capsys, "--json"))["effect"]["cue_sharpening"] == []
 
 
-def _source(area, slug, status="unprocessed", extra=""):
+def _source(area, slug, extra=""):
     path = area.root / "docs" / "sources" / f"{slug}.md"
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(f"---\ntype: measurement\ndate: 2026-01-01\norigin: test\nstatus: {status}\n{extra}---\n\n## What the source says\n\nx\n\n## Our notes\n\n")
+    path.write_text(f"---\ntype: measurement\ndate: 2026-01-01\norigin: test\n{extra}---\n\n## What the source says\n\nx\n\n## Our notes\n\n")
 
 
-def test_sources_unprocessed_is_accepted_and_processed_needs_a_pointer(tmp_path, capsys):
+def test_sources_nothing_points_to_await_the_archivist(tmp_path, capsys):
     area = _area(tmp_path / "a", [("learning_a", "Observed: x\nEvidence: docs/sources/cited.md", "")])
+    _source(area, "cited")
     _source(area, "fresh")
-    _source(area, "cited", "processed")
-    _source(area, "orphan", "processed")
+    _source(area, "legacy", "status: processed\n")
     sources = _report(tmp_path, capsys)["areas"][0]["sources"]
     assert sources["total"] == 3
-    assert sources["unprocessed"] == ["docs/sources/fresh.md"]
-    assert sources["unpointed"] == ["docs/sources/orphan.md"]
+    assert sources["unpointed"] == ["docs/sources/fresh.md", "docs/sources/legacy.md"]
     assert sources["malformed"] == []
+    assert "2 that no record points to (awaiting the archivist)" in _doctor(tmp_path, capsys)
 
 
 def test_sources_edge_counts_as_pointer_and_lint_accepts_it(tmp_path, capsys):
     area = _area(tmp_path / "a")
-    _source(area, "measured", "processed")
+    _source(area, "measured")
     _area(tmp_path / "b", [("learning_b", "Observed: y", 'edges: [{"target_id": "../a:measured", "edge_type": "derived_from"}]\n')])
     report = _report(tmp_path, capsys)
     assert report["areas"][0]["sources"]["unpointed"] == []
     assert not report["areas"][1]["dangling_edges"]
 
 
-def test_sources_malformed_frontmatter_and_unknown_status(tmp_path, capsys):
+def test_sources_malformed_frontmatter(tmp_path, capsys):
     area = _area(tmp_path / "a")
-    _source(area, "weird", "maybe")
+    (area.root / "docs" / "sources").mkdir(parents=True)
     (area.root / "docs" / "sources" / "bare.md").write_text("# no frontmatter\n")
-    (area.root / "docs" / "sources" / "partial.md").write_text("---\ntype: x\nstatus: unprocessed\n---\n")
+    (area.root / "docs" / "sources" / "partial.md").write_text("---\ntype: x\n---\n")
     problems = {m["file"]: m["problem"] for m in _report(tmp_path, capsys)["areas"][0]["sources"]["malformed"]}
-    assert "not one of" in problems["docs/sources/weird.md"]
-    assert problems["docs/sources/bare.md"] == "no frontmatter"
-    assert problems["docs/sources/partial.md"] == "missing date, origin"
+    assert problems == {"docs/sources/bare.md": "no frontmatter", "docs/sources/partial.md": "missing date, origin"}
 
 
 def test_sources_section_renders_without_sources(tmp_path, capsys):

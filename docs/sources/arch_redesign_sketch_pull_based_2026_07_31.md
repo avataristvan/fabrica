@@ -2,7 +2,6 @@
 type: design-doc
 date: 2026-07-31
 origin: memory entry arch_redesign_sketch_pull_based_2026_07_31, exported to docs/reference/ on 2026-10-04
-status: processed
 ---
 > Translated from the German original on 2026-10-13; content unchanged.
 

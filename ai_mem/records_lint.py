@@ -76,6 +76,7 @@ class Code:
     LEGACY_REFS = "legacy-refs"
     LINK_STALE = "link-stale"
     BARE_ID = "bare-id"
+    LINK_DEAD = "link-dead"
     EDGE_TYPE = "edge-type"
     EDGE_TARGET_INVALID = "edge-target-invalid"
     EDGE_DANGLING = "edge-dangling"
@@ -370,7 +371,11 @@ def _relink_section(area: Area, record: RawRecord, cache: dict[Path, set[str]], 
 
 
 # Prose references: a record named by its bare id (or `<rel>:<id>`) in the text becomes a relative link.
-_SKIP = re.compile(r"(?ms)^(```|~~~).*?^\1[^\n]*$|\[[^\]\n]*\]\([^)\s]*\)|`[^`\n]+`")
+_FENCE, _INLINE_CODE = r"^(```|~~~).*?^\1[^\n]*$", r"`[^`\n]+`"
+_SKIP = re.compile(rf"(?ms){_FENCE}|\[[^\]\n]*\]\([^)\s]*\)|{_INLINE_CODE}")
+_CODE = re.compile(rf"(?ms){_FENCE}|{_INLINE_CODE}")
+_TEXT_LINK = re.compile(r"\[[^\]\n]*\]\(([^)\s]+)\)")
+_SCHEME = re.compile(r"^[A-Za-z][A-Za-z0-9+.-]*:")
 _PROSE_REF = re.compile(r"(?<![\w/.:\[-])((?:\.\.?(?:/[\w.-]+)*:)?)([A-Za-z0-9][\w-]*[_-][\w-]*)(?![\w/-])(?!\.[A-Za-z])")
 
 
@@ -412,6 +417,17 @@ def _link_prose(area: Area, record: RawRecord, text: str, cache: dict[Path, set[
         pos = match.end()
     out.append(plain(text[pos:]))
     return "".join(out), linked
+
+
+def _check_text_links(area: Area, record: RawRecord, text: str, add, cache: dict[Path, set[str]]) -> None:
+    """A relative link in the text (outside code) whose target does not exist. Edge links are checked by `_check_edges`."""
+    for match in _TEXT_LINK.finditer(_CODE.sub("", text)):
+        href = match.group(1).split("#", 1)[0]
+        if not href or href.startswith("/") or _SCHEME.match(href) or (record.path.parent / href).exists():
+            continue
+        stem = Path(href).stem
+        hint = " (a record of that name exists at another path of this area)" if stem in _stems(area, cache) else ""
+        add(Code.LINK_DEAD, f"link {match.group(1)!r} in the text leads nowhere{hint}")
 
 
 def _check_record(area: Area, record: RawRecord, add, cache: dict[Path, set[str]]) -> None:
@@ -483,6 +499,7 @@ def _check_record(area: Area, record: RawRecord, add, cache: dict[Path, set[str]
     _check_edges(area, record, add, cache)
     if not record.section_problem:
         text, _ = adr_markdown.split_edges_section(record.body)
+        _check_text_links(area, record, text, add, cache)
         _, linked = _link_prose(area, record, text, cache, lambda: [area])
         if linked:
             add(Code.BARE_ID, f"names {len(linked)} record(s) by bare id in the text, e.g. {linked[0]!r}: write a relative link", True)

@@ -2,7 +2,6 @@
 type: observation
 date: 2026-10-23
 origin: /btw self-assessment of a coding agent in the audio-driver session (kernel/DTS, chunk 3), asked by the user "wie wertvoll war die message vom librarian?"; pasted verbatim into the ai-mem session 2026-10-23
-status: processed
 ---
 
 ## What the source says

@@ -2,7 +2,6 @@
 type: research
 date: 2026-05-12
 origin: docs/friction-and-research.md (agent-perspective friction collected 2026-05-12)
-status: processed
 ---
 
 ## What the source says

@@ -1,9 +1,10 @@
 type: learning
 topic: architecture
 created: 1790678547.177738
+cue: mem-dream aborts with only "exit status 1", or a model alias or tag no longer resolves
 ---
 
-Observed: `mem_dream(collection="repo.ai-mem")` failed with only: "Task failed: Command '['claude', '--print', '--model', 'claude-sonnet-4-6']' returned non-zero exit status 1." -- no information about why. On manual reproduction, `claude --print --model claude-sonnet-4-6` with a trivial prompt actually still ran through (exit 0): the CLI evidently still resolves old tags.
-Cause 1 (real and stale, not proven to be THE trigger of this particular failure): `dream_memory.py`'s `MODELS` dict had `"sonnet": "claude-sonnet-4-6"` hard-wired -- an outdated, versioned model tag (current Sonnet according to the environment info is `claude-sonnet-5`). Bit-rot risk: every time Anthropic removes a model tag, mem_dream breaks silently.
-Cause 2 (the actual diagnostic blocker): `_call()` in `dream_memory.py` called `subprocess.run(..., capture_output=True, check=True)`. On failure `check=True` raises `subprocess.CalledProcessError`, whose `str()` is ONLY "Command '[...]' returned non-zero exit status N." -- stderr/stdout (where the real error message of the claude CLI lives, e.g. auth error, rate limit, prompt too large) was never read. No try/except around `_dream.execute(...)` in server.py's mem_dream handler -- the exception ran through to the generic MCP task-error wrapper, which shows only `str(exc)`.
-Evidence: manual reproduction with exit 0 (both aliases verified live against the real CLI); grep confirmed that no tests depended on the old MODELS values or on `check=True` behaviour.
+Observed: `mem_dream(collection="repo.ai-mem")` (then the MCP tool, now `mem-dream --area`) failed with only: "Command '['claude', '--print', '--model', 'claude-sonnet-4-6']' returned non-zero exit status 1." and no hint why. A manual `claude --print --model claude-sonnet-4-6` with a trivial prompt still ran (exit 0): the CLI still resolved the old tag.
+Cause 1 (real and stale, not proven to be THE trigger of this failure): `dream_memory.py` had `"sonnet": "claude-sonnet-4-6"` hard-wired, an outdated versioned model tag. Bit-rot risk: whenever a tag is retired, the dream breaks silently.
+Cause 2 (the diagnostic blocker): the CLI call used `subprocess.run(..., capture_output=True, check=True)`. `check=True` raises `CalledProcessError`, whose `str()` is only "returned non-zero exit status N"; stderr/stdout, where the claude CLI's real error lives (auth error, rate limit, prompt too large), was never read.
+Evidence: manual reproduction with exit 0 (both aliases verified against the real CLI); no tests depended on the old values. Fix and its current state: [fix_dream_stale_model_id_and_swallowed_stderr_2026_09_12](../decisions/fix_dream_stale_model_id_and_swallowed_stderr_2026_09_12.md).

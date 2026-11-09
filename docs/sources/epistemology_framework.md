@@ -2,7 +2,6 @@
 type: design-doc
 date: 2026-09-26
 origin: docs/epistemology-framework.md, the first account of the method (first written 2026-05-08, last edited 2026-09-26, ChromaDB/MCP era); its surviving ideas moved to docs/fabrica/core.md and the patterns on 2026-10-14
-status: processed
 ---
 
 ## What the source says

@@ -1,6 +1,7 @@
 type: domain
 topic: architecture
 created: 1790700224.810241
+valid_until: 1794256669.167756
 ---
 
 # Embedding cache in ChromaMemoryRepository (commit 5419baa, 2026-08-23; formerly cited as 7e4b87f)
@@ -15,3 +16,4 @@ Shared commit with the daemon concurrency fix: [daemon_concurrency_and_embedding
 
 - derived_from: [learning_daemon_latency_and_record_access_race_2026_08_23](../learnings/learning_daemon_latency_and_record_access_race_2026_08_23.md)
 - related: [daemon_concurrency_and_embedding_cache_2026_08_23](daemon_concurrency_and_embedding_cache_2026_08_23.md)
+- superseded_by: [domain_cutover_removed_mcp_server_and_chroma_stack_2026_10_12](domain_cutover_removed_mcp_server_and_chroma_stack_2026_10_12.md)

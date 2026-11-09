@@ -1,6 +1,7 @@
 type: learning
 topic: architecture
 created: 1790700223.860418
+valid_until: 1794256692.816789
 ---
 
 Observed: install.py's `_upsert_hook_command` unconditionally overwrote `entry["matcher"]` on the retained hook group, even if that group contained a foreign user hook in the same matcher block.
@@ -10,3 +11,4 @@ Evidence: Commit 33e0162 (formerly cited as 44f5f17), together with [fix_install
 ## Edges
 
 - related: [fix_install_hook_registration_2026_07_31](fix_install_hook_registration_2026_07_31.md)
+- superseded_by: [domain_upgrade_steps_live_in_the_named_tag_not_upgrading_md_2026_10_31](../decisions/domain_upgrade_steps_live_in_the_named_tag_not_upgrading_md_2026_10_31.md)

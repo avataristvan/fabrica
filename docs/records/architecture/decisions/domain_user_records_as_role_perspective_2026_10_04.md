@@ -11,4 +11,3 @@ Scope: Narrows [domain_records_model_replaces_chroma_2026_10_04](../../records/d
 
 - related: [domain_records_model_replaces_chroma_2026_10_04](../../records/decisions/domain_records_model_replaces_chroma_2026_10_04.md)
 - related: [pattern_triggers_beat_storage_and_ranking](../../evaluation/decisions/pattern_triggers_beat_storage_and_ranking.md)
-- related: [domain_plugin_target_picture_implemented_and_closed_2026_10_15](domain_plugin_target_picture_implemented_and_closed_2026_10_15.md)

@@ -16,3 +16,4 @@ Case 2026-10-04: The full history rewrite of ai-mem (records removed, force push
 ## Edges
 
 - related: [learning_history_rewrite_orphans_commit_hashes_cited_in_records_2026_11_05](../../records/learnings/learning_history_rewrite_orphans_commit_hashes_cited_in_records_2026_11_05.md)
+- related: [pattern_load_bearing_entries_require_maintenance_discipline](pattern_load_bearing_entries_require_maintenance_discipline.md)

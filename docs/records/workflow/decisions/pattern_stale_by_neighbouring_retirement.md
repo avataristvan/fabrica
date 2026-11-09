@@ -1,6 +1,7 @@
 type: pattern
 topic: workflow
 created: 1790409909.376447
+valid_until: 1794256640.420222
 cue: A module or hook is being retired or disabled and neighbouring records should be checked for dead call paths or thresholds.
 ---
 
@@ -8,7 +9,7 @@ Rule: Entries written or last edited shortly before a retirement commit silently
 When: After every retirement commit (hook, module or mechanism removed/disabled) — not only after renames or threshold changes, for which [pattern_load_bearing_entries_require_maintenance_discipline](pattern_load_bearing_entries_require_maintenance_discipline.md) already applies.
 Why: Concretely verified via mem_get in this maintenance batch: [automation_session_stats](../../../sources/automation_session_stats.md) described record_injection as actively called by userprompt_hook.py, although install.py had deregistered this module on 2026-09-13 ([arch_decision_userprompt_push_removed_2026_09_13](../../architecture/decisions/arch_decision_userprompt_push_removed_2026_09_13.md)) — the call site had been dead code since then, but the entry text did not say so. [pattern_taxonomy_as_quality_gate](../../architecture/decisions/pattern_taxonomy_as_quality_gate.md) described ANTIPATTERN_MIN_SCORE/DILEMMA_MIN_SCORE/CONTEXT_MIN_SCORE as currently effective thresholds, although they lived exclusively in the same retired userprompt_hook.py. [pattern_injection_caps_not_dumps](../../architecture/decisions/pattern_injection_caps_not_dumps.md) still recorded the GLOBAL_COLLECTION scan gap as open after it had already been fixed. All three received their now-visible correction (history paragraph or 'is fixed' note) only after an explicit UPDATE batch of this maintenance session — not through the usual grep ritual, because the retirement commit itself was not a threshold/term rename, but a mechanism disappeared completely without a neighbouring entry following it up.
 
-Second case, 2026-09-26 (confidence removal, b5e5d38): the same gap hit ~10 collection entries ([key_invariants](../../../sources/key_invariants.md), arch_overview, hook_system, [mempalace_comparison](../../../sources/mempalace_comparison.md), [design_philosophy_junior_to_expert](../../general/decisions/design_philosophy_junior_to_expert.md), three pattern_* entries, [antipattern_mem_add_metadata_repass](antipattern_mem_add_metadata_repass.md), [domain_bmad_vs_ai_mem_epistemology_2026_09_25](../../architecture/decisions/domain_bmad_vs_ai_mem_epistemology_2026_09_25.md), [todo_adr_migration_2026_09_25](../../general/learnings/todo_adr_migration_2026_09_25.md)) AND an external consumer copy: ~/.claude/agents/the-coder.md still described the [available: global] block as 'high-confidence', although since b5e5d38 the gate checks only boost_count ≥ 1. No repo grep would have found this file, because it lies outside the repo — only a targeted grep over the external consumer paths would have.
+Second case, 2026-09-26 (confidence removal, b5e5d38): the same gap hit ~10 collection entries ([key_invariants](../../../sources/key_invariants.md), arch_overview, hook_system, [mempalace_comparison](../../../sources/mempalace_comparison.md), [design_philosophy_junior_to_expert](../../general/decisions/design_philosophy_junior_to_expert.md), three pattern_* entries, [antipattern_mem_add_metadata_repass](antipattern_mem_add_metadata_repass.md), [domain_bmad_vs_ai_mem_epistemology_2026_09_25](../../architecture/decisions/domain_bmad_vs_ai_mem_epistemology_2026_09_25.md), todo_adr_migration_2026_09_25 (since retired)) AND an external consumer copy: ~/.claude/agents/the-coder.md still described the [available: global] block as 'high-confidence', although since b5e5d38 the gate checks only boost_count ≥ 1. No repo grep would have found this file, because it lies outside the repo — only a targeted grep over the external consumer paths would have.
 
 Third case, 2026-09-29 (rename docs/decisions -> docs/records, f4e5122): a rename also leaves external consumers behind -- ~/.claude/commands/chunk-plan.md still carried the old path and was corrected on 2026-09-29. The external-consumer grep thus applies to path renames just as it does to retirements.
 
@@ -16,5 +17,5 @@ Case 4 (2026-10-04): Retiring PostToolUse and ChromaDB left ~25 records describi
 
 ## Edges
 
-- related: [pattern_load_bearing_entries_require_maintenance_discipline](pattern_load_bearing_entries_require_maintenance_discipline.md)
 - related: [learning_deleting_a_removed_modules_test_file_loses_tests_of_moved_functions_2026_10_31](../learnings/learning_deleting_a_removed_modules_test_file_loses_tests_of_moved_functions_2026_10_31.md)
+- superseded_by: [pattern_load_bearing_entries_require_maintenance_discipline](pattern_load_bearing_entries_require_maintenance_discipline.md)

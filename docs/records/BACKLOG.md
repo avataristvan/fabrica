@@ -1,7 +1,7 @@
 Ordered, the next candidate on top; reorder by moving lines. One line per item; a line's history is `git log -S '<words of the line>'`.
 
 - mem lint --help (or the lint table) states exactly what the experiment and handoff checks accept, so "lint clean" is not over-read.
-- mem doctor mid-tidy: "no record links to it" / "processed source no record points to" fire for just-placed docs until the archivist repoints; mark them as pending instead of findings.
+- mem doctor mid-tidy: "no record links to it" / sources awaiting the archivist show for just-placed docs until the archivist repoints; mark them as pending instead of findings.
 - mem doctor checks code paths named in experiments too (today only backticked paths in records), so the doc → code direction stays checked.
 - After galaxy-tab-a-2016, the same rollout for the other areas (ai-architecture, briefing-interviewer, …), the generic way it produced.
 - Link record names in docs/ prose (outside docs/records/) the way `mem lint --fix` does in records.

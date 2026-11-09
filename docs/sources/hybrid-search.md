@@ -2,7 +2,6 @@
 type: retired-system
 date: 2026-07-31
 origin: docs/hybrid-search.md (BM25 + cosine hybrid search of the ChromaDB backend)
-status: processed
 ---
 
 ## What the source says

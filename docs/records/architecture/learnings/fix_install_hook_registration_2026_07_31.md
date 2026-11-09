@@ -1,6 +1,7 @@
 type: learning
 topic: architecture
 created: 1785517791.69763
+valid_until: 1794256689.289453
 ---
 
 Observed: has_claude_md gate inconsistent across hooks.
@@ -16,3 +17,4 @@ In the same commit two install.py bugs in _upsert_hook_command were fixed: [lear
 
 - related: [arch_workspace_root_collection_naming](../decisions/arch_workspace_root_collection_naming.md)
 - related: [fix_workspace_focus_false_negative](fix_workspace_focus_false_negative.md)
+- superseded_by: [domain_upgrade_steps_live_in_the_named_tag_not_upgrading_md_2026_10_31](../decisions/domain_upgrade_steps_live_in_the_named_tag_not_upgrading_md_2026_10_31.md)

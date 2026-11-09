@@ -33,3 +33,4 @@ Evidence: docs/sources/dream_hint_the_coder.md
 
 - related: [arch_decision_pretool_push_removed_2026_09_12](../../architecture/decisions/arch_decision_pretool_push_removed_2026_09_12.md)
 - derived_from: [learning_gap_test_first_run_and_blindtest_2026_07_31](../../evaluation/learnings/learning_gap_test_first_run_and_blindtest_2026_07_31.md)
+- related: [arch_decision_sessionstart_pull_based_2026_09_16](../../architecture/decisions/arch_decision_sessionstart_pull_based_2026_09_16.md)

@@ -1,6 +1,7 @@
 type: domain
 topic: architecture
 created: 1790525010.686958
+valid_until: 1794256690.436808
 ---
 
 Decision: install.py's register_claude() now recovers an already-installed AI_MEM_WORKSPACE_ROOT prefix (via new `_existing_workspace_root()`) when a re-run's interactive prompt is left blank, instead of silently overwriting the SessionStart/PostToolUse hook commands with no prefix.
@@ -12,3 +13,4 @@ Scope: install.py -- new `_existing_workspace_root(settings_path, module)` parse
 - related: [arch_workspace_root_collection_naming](arch_workspace_root_collection_naming.md)
 - derived_from: [learning_workspace_root_hook_prefix_lost_on_reinstall_2026_09_27](../learnings/learning_workspace_root_hook_prefix_lost_on_reinstall_2026_09_27.md)
 - derived_from: [learning_hooks_do_not_inherit_mcp_env_2026_07_03](../learnings/learning_hooks_do_not_inherit_mcp_env_2026_07_03.md)
+- superseded_by: [domain_upgrade_steps_live_in_the_named_tag_not_upgrading_md_2026_10_31](domain_upgrade_steps_live_in_the_named_tag_not_upgrading_md_2026_10_31.md)

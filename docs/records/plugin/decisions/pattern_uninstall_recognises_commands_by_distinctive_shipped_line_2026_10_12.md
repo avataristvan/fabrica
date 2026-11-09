@@ -2,6 +2,7 @@ type: pattern
 topic: plugin
 perspective: reviewer
 created: 1791833918.658083
+valid_until: 1794256699.862533
 cue: I am adding or changing an uninstall or cleanup path that deletes a deployed file
 ---
 
@@ -13,3 +14,4 @@ Evidence: uninstall.py AI_MEM_COMMANDS, tests/test_uninstall.py, tests/test_inst
 ## Edges
 
 - related: [pattern_uninstall_matches_hooks_by_module_marker_2026_10_11](pattern_uninstall_matches_hooks_by_module_marker_2026_10_11.md)
+- superseded_by: [domain_upgrade_steps_live_in_the_named_tag_not_upgrading_md_2026_10_31](../../architecture/decisions/domain_upgrade_steps_live_in_the_named_tag_not_upgrading_md_2026_10_31.md)

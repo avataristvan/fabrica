@@ -2,7 +2,6 @@
 type: measurement
 date: 2026-07-31
 origin: memory entry pull_through_measurement_impl_2026_07_31, exported to docs/reference/ on 2026-10-04
-status: processed
 ---
 > Translated from the German original on 2026-10-13; content unchanged.
 

@@ -1,6 +1,7 @@
 type: anti-pattern
 topic: evaluation
 created: 1790700222.841447
+valid_until: 1794256676.075588
 ---
 
 Tried: Setting `env: {AI_MEM_PATH: /tmp/blind}` in the MCP server entry of `~/.claude.json` to run a blind test without the real DB.
@@ -11,3 +12,4 @@ Instead: Prefix the hook commands themselves with AI_MEM_PATH and restart comple
 
 - related: [learning_hooks_do_not_inherit_mcp_env_2026_07_03](../../architecture/learnings/learning_hooks_do_not_inherit_mcp_env_2026_07_03.md)
 - related: [pattern_blindtest_methodik](pattern_blindtest_methodik.md)
+- superseded_by: [domain_cutover_removed_mcp_server_and_chroma_stack_2026_10_12](../../architecture/decisions/domain_cutover_removed_mcp_server_and_chroma_stack_2026_10_12.md)

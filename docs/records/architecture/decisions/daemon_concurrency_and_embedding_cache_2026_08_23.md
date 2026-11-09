@@ -1,6 +1,7 @@
 type: domain
 topic: architecture
 created: 1787512794.273834
+valid_until: 1794256667.99874
 ---
 
 # Daemon concurrency fix (commit 5419baa, 2026-08-23; formerly cited as 7e4b87f)
@@ -15,5 +16,5 @@ The embedding cache introduced in the same commit is described in [daemon_embedd
 
 ## Edges
 
-- related: [chunk1_daemon_shipped_2026_07_31](../learnings/chunk1_daemon_shipped_2026_07_31.md)
 - derived_from: [learning_daemon_latency_and_record_access_race_2026_08_23](../learnings/learning_daemon_latency_and_record_access_race_2026_08_23.md)
+- superseded_by: [domain_cutover_removed_mcp_server_and_chroma_stack_2026_10_12](domain_cutover_removed_mcp_server_and_chroma_stack_2026_10_12.md)

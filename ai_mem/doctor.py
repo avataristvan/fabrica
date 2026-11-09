@@ -341,9 +341,9 @@ def _render_sources(areas: list[dict], base: Path) -> list[str]:
         if not s["total"]:
             continue
         label = _label(a["root"], base)
-        out.append(f"  {label}: {s['total']} sources, {len(s['unprocessed'])} unprocessed (awaiting the archivist)")
+        out.append(f"  {label}: {s['total']} sources, {len(s['unpointed'])} that no record points to (awaiting the archivist)")
         for title, key in (("sources with a bad or missing frontmatter field", "malformed"),
-                           ("processed sources that no record points to", "unpointed")):
+                           ("awaiting the archivist", "unpointed")):
             lines = [f"{item['file']}: {item['problem']}" if key == "malformed" else item for item in s[key]]
             out += [f"    {title}:", *(f"      {line}" for line in lines)] if lines else []
     return out or ["  no sources"]

@@ -4,6 +4,7 @@ created: 1785512083.147452
 valid_until: 1790699174.460505
 ---
 
+
 # Push-vs-Pull Chunk 3 shipped: access_count means deliberate use (2026-07-31)
 
 Implements item 3 of [arch_decision_push_vs_pull_2026_07_31](../../architecture/decisions/arch_decision_push_vs_pull_2026_07_31.md)'s rollout order. Committed as 4be5ae8. Files changed: ai_mem/application/query_memory.py, get_memory.py, boost_confidence.py, ai_mem/server.py; tests/application/test_query_memory.py, test_boost_confidence.py (modified); tests/application/test_get_memory.py (new). Also fixed a pre-existing test race in tests/test_daemon.py/test_daemon_client.py's _wait_for_socket helper (polled for socket-file existence, not actual daemon readiness -- flaked under full-suite load; now polls a real ping until it succeeds).
@@ -18,9 +19,9 @@ CLAUDE.md's Critical Invariants updated: renamed [always-present] references to 
 343 tests passing (full suite, confirmed clean across 2 consecutive full runs after fixing the daemon test race).
 
 ## Next in the rollout
-Item 6 (userprompt_hook's fate) is still deferred -- the data-gathering step for it shipped 2026-07-31 as a separate piece of work, see [pull_through_measurement_impl_2026_07_31](../../../sources/pull_through_measurement_impl_2026_07_31.md) (commits b13d4d0, fddfa9d). The actual keep/remove decision itself still requires real post-fix usage data to accumulate, and has not been made. Item 7 (confidence-decay/ADSR, [todo_confidence_decay_adsr_design](todo_confidence_decay_adsr_design.md)) starts only after that decision.
+Item 6 (userprompt_hook's fate) is still deferred -- the data-gathering step for it shipped 2026-07-31 as a separate piece of work, see [pull_through_measurement_impl_2026_07_31](../../../sources/pull_through_measurement_impl_2026_07_31.md) (commits b13d4d0, fddfa9d). The actual keep/remove decision itself still requires real post-fix usage data to accumulate, and has not been made. Item 7 (confidence-decay/ADSR, the since retired todo todo_confidence_decay_adsr_design) starts only after that decision.
 
-See also: [arch_decision_push_vs_pull_2026_07_31](../../architecture/decisions/arch_decision_push_vs_pull_2026_07_31.md), [chunk1_daemon_shipped_2026_07_31](../../architecture/learnings/chunk1_daemon_shipped_2026_07_31.md), [pull_through_measurement_impl_2026_07_31](../../../sources/pull_through_measurement_impl_2026_07_31.md).
+See also: [arch_decision_push_vs_pull_2026_07_31](../../architecture/decisions/arch_decision_push_vs_pull_2026_07_31.md), chunk1_daemon_shipped_2026_07_31 (since retired), [pull_through_measurement_impl_2026_07_31](../../../sources/pull_through_measurement_impl_2026_07_31.md).
 
 ## Edges
 

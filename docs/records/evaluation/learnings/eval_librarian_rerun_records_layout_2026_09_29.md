@@ -9,7 +9,6 @@ Evidence: scripts/eval_pull/cases.json (questions verbatim); raw data only in th
 
 ## Edges
 
-- related: [eval_librarian_2026_09_26](eval_librarian_2026_09_26.md)
 - confirms: [eval_librarian_2026_09_26](eval_librarian_2026_09_26.md)
 - confirms: [domain_learning_decision_split_subfolders_2026_09_29](../../architecture/decisions/domain_learning_decision_split_subfolders_2026_09_29.md)
 - related: [domain_drop_confidence_for_evidence_and_librarian_2026_09_26](../../architecture/decisions/domain_drop_confidence_for_evidence_and_librarian_2026_09_26.md)

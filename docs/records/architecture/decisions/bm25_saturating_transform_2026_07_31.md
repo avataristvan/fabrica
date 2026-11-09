@@ -1,6 +1,7 @@
 type: domain
 topic: architecture
 created: 1789246260.895704
+valid_until: 1794256664.906998
 cue: Changing or reviving score fusion of cosine and BM25 in the Chroma rollback backend
 ---
 
@@ -34,3 +35,4 @@ See also: [arch_critique_push_vs_pull_synthesis_2026_07_31](../learnings/arch_cr
 ## Edges
 
 - derived_from: [learning_bm25_minmax_floors_irrelevant_top_hit_2026_07_31](../learnings/learning_bm25_minmax_floors_irrelevant_top_hit_2026_07_31.md)
+- superseded_by: [domain_cutover_removed_mcp_server_and_chroma_stack_2026_10_12](domain_cutover_removed_mcp_server_and_chroma_stack_2026_10_12.md)

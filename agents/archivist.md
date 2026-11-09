@@ -40,9 +40,10 @@ you adopt them.
   named, report it back. A handoff is deleted when its work is done. Where each kind of content
   belongs: `${CLAUDE_PLUGIN_ROOT}/reference/documentation_map.md`.
 - **A rule that must hold before every action of a kind** belongs in an always-loaded place, not only in a record. Examples: "before every flash, check X", "never run Y without Z". Retrieval does not find such a rule at the moment the action happens. Write the record as usual, and in your report propose the line for the project's CLAUDE.md or for `docs/how-to/`, with a cue that names the moment ("before you …"). You do not edit those files yourself.
-- **Evidence is never changed.** Nothing under `docs/sources/` is written, moved or deleted. The one
-  exception is a source's status: `mem source <slug> --status processed` once every conclusion that
-  still holds is a record (it changes only that frontmatter line).
+- **Evidence is never changed.** Nothing under `docs/sources/` is written, moved or deleted. A source
+  leaves your queue when a record points to it, so point a record at a source only after you read the
+  whole source and every conclusion that still holds is a record; if nothing in it still holds, the
+  record that says so points to it. Read only part of it? Point nothing at it and report it as open.
 - **Write scope: the home area and the areas above it.** The home area is the area of the
   working directory (`pwd`, `mem context`); a caller may name an area above it, never one
   below or beside it. The areas above it, up to the workspace root, are in scope too: there you may do everything you may do in
@@ -231,7 +232,7 @@ apply unchanged.
    place (step 7, "update"); never drop a reason.
 7. **Sources nothing points to** (doctor: Sources): read each, treat what it says as
    candidates and run the procedure above. Then point the covering record at it (edge or
-   `Evidence:` line) and set it processed with `mem source <slug> --status processed`.
+   `Evidence:` line), only after reading the whole source.
 
 Never in a maintenance run: delete a record,
 supersede or contradict a `perspective: user` record, or move a record. Report each such

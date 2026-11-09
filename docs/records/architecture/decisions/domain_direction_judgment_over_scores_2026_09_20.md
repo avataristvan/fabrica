@@ -29,5 +29,4 @@ pseudonymised for publication, 2026-10-11
 
 - related: [eval_pull_gap_test_2026_09_20](../../evaluation/learnings/eval_pull_gap_test_2026_09_20.md)
 - related: [pattern_confidence_lifecycle](pattern_confidence_lifecycle.md)
-- related: [todo_retrieval_confidence_gradient](../learnings/todo_retrieval_confidence_gradient.md)
 - derived_from: [eval_pull_gap_test_2026_09_20](../../evaluation/learnings/eval_pull_gap_test_2026_09_20.md)

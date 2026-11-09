@@ -18,7 +18,6 @@ mem add --id current_focus --text "..."                      # writes FOCUS.md
 mem link SOURCE TARGET --type related [--to-area PATH]       # TARGET bare, or <rel-area-path>:<id>
 mem unlink SOURCE TARGET [--type T]                          # TARGET as stored; every type unless --type
 mem find ID [--root DIR] [--json]                            # where an id exists (read-only); exit 1 when nowhere
-mem source SLUG --status processed|unprocessed               # a source's status; only that frontmatter line changes
 mem delete ID...                                             # also prints `dangling: REF --TYPE--> ID` per edge left pointing at it
 mem context [PATH] [--json]                                  # area root, records dir, INDEX/FOCUS paths
 mem context --map [--root DIR] [--json]                      # areas below DIR and the edges between them

@@ -2,7 +2,7 @@
 
 A source is `docs/sources/<slug>.md` (format: docs/reference/record-format.md, "Sources"). It is *pointed to* when a record of the same
 area names its path (`docs/sources/<slug>.md`) in the text or has an edge to `<slug>`, from any area. A source nothing points to
-must say `status: unprocessed`; that is the archivist's queue, not a finding. Stdlib only; read-only.
+is the archivist's queue, not a finding. A `status:` line left in an older source is ignored. Stdlib only; read-only.
 """
 from __future__ import annotations
 
@@ -10,9 +10,8 @@ from pathlib import Path
 
 from ai_mem.infrastructure.adr_paths import sources_dir
 from ai_mem.infrastructure.areas import Area
-from ai_mem.infrastructure.source_files import SOURCE_STATUSES
 
-SOURCE_FIELDS = ("type", "date", "origin", "status")
+SOURCE_FIELDS = ("type", "date", "origin")
 _READ_LIMIT = 1_000_000
 
 
@@ -50,7 +49,7 @@ def _source_files(area: Area) -> list[Path]:
 
 def collect_sources(area: Area, record_texts: list[str], pointed_slugs: set[str]) -> dict:
     """`record_texts`: the area's record bodies; `pointed_slugs`: ids that records of any area have an edge to in this area."""
-    unprocessed, unpointed, malformed = [], [], []
+    unpointed, malformed = [], []
     for path in _source_files(area):
         name = path.relative_to(area.root).as_posix()
         fields = _frontmatter(_text(path) or "")
@@ -61,13 +60,8 @@ def collect_sources(area: Area, record_texts: list[str], pointed_slugs: set[str]
         if missing:
             malformed.append({"file": name, "problem": f"missing {', '.join(missing)}"})
             continue
-        if fields["status"] not in SOURCE_STATUSES:
-            malformed.append({"file": name, "problem": f"status {fields['status'][:40]!r} is not one of {', '.join(SOURCE_STATUSES)}"})
-            continue
         slug = path.stem
         pointed = slug in pointed_slugs or any(f"docs/sources/{slug}.md" in text or f"docs/sources/{slug}/" in text for text in record_texts)
-        if fields["status"] == "unprocessed":
-            unprocessed.append(name)
-        elif not pointed:
+        if not pointed:
             unpointed.append(name)
-    return {"total": len(_source_files(area)), "unprocessed": unprocessed, "unpointed": unpointed, "malformed": malformed}
+    return {"total": len(_source_files(area)), "unpointed": unpointed, "malformed": malformed}

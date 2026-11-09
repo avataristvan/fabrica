@@ -2,6 +2,7 @@ type: pattern
 topic: plugin
 perspective: the-coder
 created: 1791738300.96758
+valid_until: 1794256698.370666
 cue: I am adding or removing a registered hook, or touching how uninstall.py finds installed hooks
 ---
 
@@ -15,3 +16,4 @@ Evidence: uninstall.py, tests/test_uninstall.py.
 - related: [pattern_uninstall_recognises_commands_by_distinctive_shipped_line_2026_10_12](pattern_uninstall_recognises_commands_by_distinctive_shipped_line_2026_10_12.md)
 - related: [domain_plugin_hook_events_fixed_list_not_derived_from_hooks_json_2026_10_13](domain_plugin_hook_events_fixed_list_not_derived_from_hooks_json_2026_10_13.md)
 - related: [domain_hooks_enforce_that_roles_decide_how_2026_10_10](../../architecture/decisions/domain_hooks_enforce_that_roles_decide_how_2026_10_10.md)
+- superseded_by: [domain_upgrade_steps_live_in_the_named_tag_not_upgrading_md_2026_10_31](../../architecture/decisions/domain_upgrade_steps_live_in_the_named_tag_not_upgrading_md_2026_10_31.md)

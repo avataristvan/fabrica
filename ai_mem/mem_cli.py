@@ -51,7 +51,7 @@ from ai_mem.infrastructure.areas import (
 )
 from ai_mem.infrastructure.area_relocation import AreaRelocation, is_versioned, machine_state
 from ai_mem.infrastructure.file_repository import FileMemoryRepository
-from ai_mem.infrastructure.source_files import SOURCE_STATUSES, set_status, source_file
+from ai_mem.infrastructure.source_files import source_file
 
 OK, CONFLICT, USAGE = 0, 1, 2
 
@@ -240,22 +240,6 @@ def _unlink(args: argparse.Namespace) -> int:
         raise CliError(str(exc), CONFLICT) from exc
     _emit(args, {"action": "unlinked", "source": source, "target": args.target, "types": removed, "area": key},
           f"unlinked {source} --{','.join(removed)}--> {args.target}")
-    return OK
-
-
-def _source(args: argparse.Namespace) -> int:
-    slug = _bare_id(args.slug)
-    area = _area(args.area)
-    path = source_file(area.records_dir, slug)
-    if path is None:
-        raise CliError(f"no source {slug!r} in {area.root} (docs/sources/{slug}.md)", CONFLICT)
-    try:
-        changed = set_status(path, args.status)
-    except (ValueError, UnicodeDecodeError) as exc:
-        raise CliError(str(exc), CONFLICT) from exc
-    action = "updated" if changed else "unchanged"
-    _emit(args, {"action": action, "source": slug, "status": args.status, "path": str(path)},
-          f"{action} {slug}: status {args.status}")
     return OK
 
 
@@ -630,11 +614,6 @@ def _build_parser() -> argparse.ArgumentParser:
     move_area.add_argument("--dry-run", action="store_true", help="print the rewrites, the rename and what is left to you; change nothing")
     move_area.add_argument("--include-unversioned", action="store_true", help="also rewrite records in areas not under git (no undo)")
     move_area.set_defaults(handler=_move_area)
-
-    source = sub.add_parser("source", parents=[common], help="set a source's status (only its `status:` frontmatter line changes)")
-    source.add_argument("slug", help="the source's slug: docs/sources/<slug>.md")
-    source.add_argument("--status", required=True, choices=SOURCE_STATUSES)
-    source.set_defaults(handler=_source)
 
     find = sub.add_parser("find", parents=[common], help="where an id (record, reference doc or source) exists: home area, ancestor areas, then all areas below --root (read-only)")
     find.add_argument("id")

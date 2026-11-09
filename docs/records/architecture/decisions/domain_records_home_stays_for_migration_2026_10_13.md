@@ -2,6 +2,7 @@ type: domain
 topic: architecture
 perspective: user
 created: 1791926219.342161
+valid_until: 1794256707.920098
 cue: I want to remove the ai-mem-records fallback from ai-mem code because the user's own ai-mem-records is gone.
 ---
 
@@ -17,3 +18,4 @@ pseudonymised for publication, 2026-10-31
 
 - related: [domain_records_model_replaces_chroma_2026_10_04](../../records/decisions/domain_records_model_replaces_chroma_2026_10_04.md)
 - related: [domain_archivist_writes_home_and_ancestors_only_2026_10_23](domain_archivist_writes_home_and_ancestors_only_2026_10_23.md)
+- superseded_by: [domain_upgrade_steps_live_in_the_named_tag_not_upgrading_md_2026_10_31](domain_upgrade_steps_live_in_the_named_tag_not_upgrading_md_2026_10_31.md)

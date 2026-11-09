@@ -2,7 +2,6 @@
 type: research
 date: 2026-06-13
 origin: memory entry mempalace_comparison (digest of docs/ai-mem-vs-memPalace.md), exported to docs/reference/ on 2026-10-04
-status: processed
 ---
 > Translated from the German original on 2026-10-13; content unchanged.
 

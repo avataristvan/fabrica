@@ -24,7 +24,7 @@ Convention. The links are implemented and in use, and the confidence score was r
 - [`domain_drop_confidence_for_evidence_and_librarian_2026_09_26`](../../records/architecture/decisions/domain_drop_confidence_for_evidence_and_librarian_2026_09_26.md): confidence and access counts dropped; links take over.
 - [`domain_direction_judgment_over_scores_2026_09_20`](../../records/architecture/decisions/domain_direction_judgment_over_scores_2026_09_20.md): judgment over scores, the direction.
 - [`domain_superseded_flag_not_hide_2026_09_20`](../../records/architecture/decisions/domain_superseded_flag_not_hide_2026_09_20.md): superseded records are flagged, not hidden.
-- [`domain_bmad_vs_ai_mem_epistemology_2026_09_25`](../../records/architecture/decisions/domain_bmad_vs_ai_mem_epistemology_2026_09_25.md): graphify, ADRs and BMAD deliver artifacts at a point in time; none has a lifecycle.
+- [`domain_bmad_vs_ai_mem_epistemology_2026_09_25`](../../records/architecture/decisions/domain_bmad_vs_ai_mem_epistemology_2026_09_25.md): BMAD, spec-driven development and ADRs deliver artifacts at a point in time; none has a lifecycle.
 
 ## Related practice
 

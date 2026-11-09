@@ -14,4 +14,3 @@ Scope: choosing the area of a record; the rule for ai-mem sessions is [pattern_f
 - related: [domain_framework_named_fabrica_2026_10_10](domain_framework_named_fabrica_2026_10_10.md)
 - related: [pattern_findings_about_outside_files_go_to_their_topic_area_2026_10_13](pattern_findings_about_outside_files_go_to_their_topic_area_2026_10_13.md)
 - related: [domain_fabrica_practice_not_process_pattern_language_2026_10_14](domain_fabrica_practice_not_process_pattern_language_2026_10_14.md)
-- related: [domain_plugin_target_picture_implemented_and_closed_2026_10_15](domain_plugin_target_picture_implemented_and_closed_2026_10_15.md)

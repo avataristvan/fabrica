@@ -2,6 +2,7 @@ type: domain
 topic: plugin
 perspective: agent
 created: 1791869829.001687
+valid_until: 1794256703.233951
 cue: The upgrade acceptance run reports a real-data checksum mismatch and I must tell a leak from hook noise
 ---
 
@@ -15,3 +16,4 @@ Historical since 3c64e27 (2026-10-31): the acceptance run is removed from main; 
 ## Edges
 
 - related: [domain_upgrade_steps_live_in_the_named_tag_not_upgrading_md_2026_10_31](../../architecture/decisions/domain_upgrade_steps_live_in_the_named_tag_not_upgrading_md_2026_10_31.md)
+- superseded_by: [domain_upgrade_steps_live_in_the_named_tag_not_upgrading_md_2026_10_31](../../architecture/decisions/domain_upgrade_steps_live_in_the_named_tag_not_upgrading_md_2026_10_31.md)

@@ -2,6 +2,7 @@ type: pattern
 topic: general
 perspective: agent
 created: 1791140685.017904
+valid_until: 1794256560.528658
 ---
 
 Rule: A retrieval aid (records, the librarian, user records) only gets used when the prompt of the role that needs it names the trigger: a fixed call point such as 'before reviewing, read the user records' or '/chunk-plan asks the librarian'.
@@ -10,4 +11,4 @@ Why: Agents rarely query memory on their own (ai-mem [eval_pull_gap_test_2026_09
 
 ## Edges
 
-- related: [pattern_look_up_records_when_task_feels_trivial_2026_10_18](../../architecture/decisions/pattern_look_up_records_when_task_feels_trivial_2026_10_18.md)
+- superseded_by: [pattern_triggers_beat_storage_and_ranking](../../evaluation/decisions/pattern_triggers_beat_storage_and_ranking.md)

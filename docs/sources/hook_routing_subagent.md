@@ -2,7 +2,6 @@
 type: retired-system
 date: 2026-10-04
 origin: memory entry hook_routing_subagent, exported to docs/reference/ on 2026-10-04 (last status line 2026-10-04)
-status: processed
 ---
 
 ## What the source says

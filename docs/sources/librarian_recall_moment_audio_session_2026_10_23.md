@@ -2,7 +2,6 @@
 type: observation
 date: 2026-10-23
 origin: /btw follow-up in the same audio-driver session as librarian_value_audio_session_2026_10_23, user asked "welche regel könnte man erstellen, damit du zu einem Zeitpunkt genau dieses Wissen abrufen kan…"; pasted verbatim into the ai-mem session 2026-10-23 (the paste ends mid-sentence)
-status: processed
 ---
 
 ## What the source says

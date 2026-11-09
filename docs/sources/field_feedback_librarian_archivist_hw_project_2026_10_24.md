@@ -2,7 +2,6 @@
 type: observation
 date: 2026-10-24
 origin: Feld-Feedback des Agenten aus einem Hardware-Projekt (Pseudonym "hw-projekt-T", Mainline-Kernel für ein Tablet), vom User wörtlich in die ai-mem-Session 2026-10-24 kopiert; dazu die Antwort derselben Session auf eine Rückfrage aus ai-mem (Cross-Session-Nachricht, gleicher Tag)
-status: processed
 ---
 
 ## What the source says

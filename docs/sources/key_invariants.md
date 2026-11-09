@@ -2,7 +2,6 @@
 type: retired-system
 date: 2026-10-04
 origin: memory entry key_invariants (the ChromaDB-era invariants list), exported to docs/reference/ on 2026-10-04
-status: processed
 ---
 
 ## What the source says

@@ -23,4 +23,4 @@ Evidence: docs/sources/automation.md (push-based automation retired in favour of
 
 - related: [arch_decision_pretool_push_removed_2026_09_12](arch_decision_pretool_push_removed_2026_09_12.md)
 - related: [arch_decision_userprompt_push_removed_2026_09_13](arch_decision_userprompt_push_removed_2026_09_13.md)
-- contradicts: [design_three_tier_pull_the_coder_2026_09_12](../../workflow/decisions/design_three_tier_pull_the_coder_2026_09_12.md)
+- related: [design_three_tier_pull_the_coder_2026_09_12](../../workflow/decisions/design_three_tier_pull_the_coder_2026_09_12.md)

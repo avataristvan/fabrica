@@ -3,14 +3,12 @@ topic: architecture
 created: 1779228062.47625
 ---
 
-Rule: The type taxonomy (anti-pattern, dilemma) is the quality-control mechanism for hooks — not score thresholds.
-When: Designing new entry types or new hook paths.
-Why: anti-pattern and dilemma warnings must fire immediately — a missed warning is worse than a false alarm. Context injection can be gated by score. Separating 'fire always' (warnings) from 'fire when relevant' (context) keeps the system useful from day one without noise.
-
-History (these three thresholds lived only in ai_mem/userprompt_hook.py, whose UserPromptSubmit registration install.py retired 2026-09-13 — verified: ANTIPATTERN_MIN_SCORE/DILEMMA_MIN_SCORE/CONTEXT_MIN_SCORE exist nowhere else in the codebase): anti-pattern fired at ANTIPATTERN_MIN_SCORE=0.58 (unconditional, no ranker gate). Dilemma fired at DILEMMA_MIN_SCORE=0.58 (unconditional). Context injection ([available]-style id+title listing) fired when hybrid score ≥ CONTEXT_MIN_SCORE=0.62 — no ranker gate (removed 2026-06). The gate lives at the entry's type, not its score — that principle predates the retirement and still applies to whatever hook path fires today (e.g. SessionStart's [available] gate, PostToolUse tracking).
-
-Status 2026-10-04: The gate is now a write gate: mem_add rejects types without a record file (FileMemoryRepository).
+Rule: The type taxonomy is the quality-control mechanism, not score thresholds: what may be written, and what a reader is warned about, is decided by the entry's type, never by a similarity or confidence score.
+When: Designing new record types or new hook paths.
+Why: A missed anti-pattern warning is worse than a false alarm, so warnings are separated from context that appears only when relevant. This kept the system useful from day one without noise.
+History: the principle was born in the UserPromptSubmit hook, which fired anti-pattern and dilemma entries unconditionally and gated context injection by score (thresholds 0.58 / 0.62); that hook was retired 2026-09-13 and the `dilemma` type no longer exists. Today the gate is a write gate: `mem add` rejects types without a record file.
 
 ## Edges
 
 - related: [domain_direction_judgment_over_scores_2026_09_20](domain_direction_judgment_over_scores_2026_09_20.md)
+- related: [learning_consequence_knowledge_claim_weakened_by_fabrica_measurement_2026_11_08](../../../../../../ideas/docs/records/general/learnings/learning_consequence_knowledge_claim_weakened_by_fabrica_measurement_2026_11_08.md)

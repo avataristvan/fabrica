@@ -12,3 +12,5 @@ Why: A galaxy-tab-a-2016 session reported a recall gap for before-action rules: 
 ## Edges
 
 - related: [learning_recall_moment_missed_librarian_asked_only_at_start_2026_10_23](../../evaluation/learnings/learning_recall_moment_missed_librarian_asked_only_at_start_2026_10_23.md)
+- related: [pattern_duties_belong_in_enforcing_mechanisms_not_learnings_2026_10_18](../../architecture/decisions/pattern_duties_belong_in_enforcing_mechanisms_not_learnings_2026_10_18.md)
+- related: [pattern_convention_enforcement_gap](../../general/decisions/pattern_convention_enforcement_gap.md)

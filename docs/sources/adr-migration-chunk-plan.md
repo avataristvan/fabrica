@@ -2,7 +2,6 @@
 type: design-doc
 date: 2026-09-25
 origin: docs/adr-migration-chunk-plan.md (chunk plan of the ADR migration, in German)
-status: processed
 ---
 > Translated from the German original on 2026-10-13; content unchanged.
 
