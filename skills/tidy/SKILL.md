@@ -34,7 +34,7 @@ At this boundary follow the Fabrica handoff protocol (skill `fabrica:handoff-pro
    | a plan with steps or chunks | `docs/plans/<slug>/brief.md` (what, why, decisions) or `chunks.md` (how) |
    | a fact about the system that stays true | `docs/reference/<page>.md` (existing page, or new) |
    | a procedure | `docs/how-to/<page>.md` |
-   | research on foreign material, dated | `docs/sources/<slug>.md` (frozen; with the source frontmatter from the map: `type`, `date`, `origin`) |
+   | research on foreign material, dated | `docs/sources/<slug>.md` (frozen; with the source frontmatter from the map: `type`, `date`, `origin`). Never a handoff or a plan, not even a finished one: those are closed and deleted |
    | a path to raw data, history of how it went, stale state | drop |
 
    A test plan whose results stand in a later handoff becomes one experiment: merge the hypotheses and the runs. A procedure goes to `docs/how-to/`, and the experiment links to it. A fact for `docs/reference/` whose currency you cannot check gets `(as of <date>, from <experiment>)`. Before you move a doc, run `git grep` for its path. Code that still links it does not stop the move, because code does not link docs (see the map). Name each hit in the report as "clean up the comment the next time this file is touched". The experiment or record names that code path from the doc side.

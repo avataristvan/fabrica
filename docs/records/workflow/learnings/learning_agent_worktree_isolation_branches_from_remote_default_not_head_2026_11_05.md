@@ -12,3 +12,4 @@ Evidence: `git rev-parse origin/main` = d91b3ef vs main 6f40c13 at the time; the
 ## Edges
 
 - related: [learning_editable_install_python_i_resolves_main_checkout_not_worktree_2026_10_12](learning_editable_install_python_i_resolves_main_checkout_not_worktree_2026_10_12.md)
+- related: [domain_plans_are_files_brief_and_chunks_deleted_when_done_2026_11_15](../decisions/domain_plans_are_files_brief_and_chunks_deleted_when_done_2026_11_15.md)

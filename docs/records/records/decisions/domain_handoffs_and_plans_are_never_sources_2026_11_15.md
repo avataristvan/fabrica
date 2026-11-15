@@ -13,3 +13,4 @@ Scope: every area; reference/documentation_map.md (sources row, already changed)
 
 - supersedes: [domain_handoffs_may_be_published_pseudonymised_after_review_2026_11_01](domain_handoffs_may_be_published_pseudonymised_after_review_2026_11_01.md)
 - confirms: [domain_handoffs_point_to_records_never_back_closed_and_deleted_2026_11_05](../../workflow/decisions/domain_handoffs_point_to_records_never_back_closed_and_deleted_2026_11_05.md)
+- related: [domain_plans_are_files_brief_and_chunks_deleted_when_done_2026_11_15](../../workflow/decisions/domain_plans_are_files_brief_and_chunks_deleted_when_done_2026_11_15.md)

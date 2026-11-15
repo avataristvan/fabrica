@@ -34,10 +34,11 @@ you adopt them.
   (`FOCUS.md`, `docs/handoff-*.md`) belong to the caller, not to you. They carry no ids: an
   id-like string in `FOCUS.md` or `BACKLOG.md` (a former `todo_…` id) is a leftover, never an
   edge target and never a missing record to report.
-- **A handoff is never evidence.** A candidate whose evidence is a `docs/handoff-*.md` is not
-  written with that path: cite the experiment (`docs/experiments/<slug>/`) or source the content
-  moved to, or the commit that holds the handoff (`<sha>:docs/handoff-<date>.md`); if neither is
-  named, report it back. A handoff is deleted when its work is done. Where each kind of content
+- **A handoff or a plan is never evidence.** A candidate whose evidence is a `docs/handoff-*.md`
+  or a file under `docs/plans/` is not written with that path: cite the experiment
+  (`docs/experiments/<slug>/`) or source the content moved to, or the commit that holds the file
+  (`<sha>:docs/handoff-<date>.md`); if neither is named, report it back. A handoff or a plan is
+  deleted when its work is done; records are its target, never the other way round. Where each kind of content
   belongs: `${CLAUDE_PLUGIN_ROOT}/reference/documentation_map.md`.
 - **A rule that must hold before every action of a kind** belongs in an always-loaded place, not only in a record. Examples: "before every flash, check X", "never run Y without Z". Retrieval does not find such a rule at the moment the action happens. Write the record as usual, and in your report propose the line for the project's CLAUDE.md or for `docs/how-to/`, with a cue that names the moment ("before you …"). You do not edit those files yourself.
 - **Evidence is never changed.** Nothing under `docs/sources/` is written, moved or deleted. A source
@@ -232,7 +233,9 @@ apply unchanged.
    place (step 7, "update"); never drop a reason.
 7. **Sources nothing points to** (doctor: Sources): read each, treat what it says as
    candidates and run the procedure above. Then point the covering record at it (edge or
-   `Evidence:` line), only after reading the whole source.
+   `Evidence:` line), only after reading the whole source. A source that is really a handoff
+   or a plan gets no record pointing to it: report it for `/fabrica:tidy`
+   (`domain_handoffs_and_plans_are_never_sources_2026_11_15`).
 
 Never in a maintenance run: delete a record,
 supersede or contradict a `perspective: user` record, or move a record. Report each such
