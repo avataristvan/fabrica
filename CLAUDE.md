@@ -33,6 +33,7 @@ python3 scripts/eval_setup/run.py --out <scratch> --model sonnet --repeats 3   #
 - Hooks check or remind, never raise, never write stderr; `retro_check` blocks at most once (`stop_hook_active`). SessionStart pushes no content, only pointers. Focus gate: a Write/Edit of `FOCUS.md` is denied unless `/fabrica:reflect` ran in this session; writes through Bash bypass it.
 - Plugin variables: `CLAUDE_PLUGIN_ROOT` reaches hooks and agent/skill bodies but NOT the Bash tool; `CLAUDE_PLUGIN_OPTION_<KEY>` reaches hooks only once a value is set, so every option needs a file/default fallback; `${user_config.KEY}` is not substituted in agent bodies. `bin/` is on a subagent's Bash PATH. SubagentStop `agent_type` for a plugin agent is `fabrica:<agent>`.
 - Every team file carries the line "At this boundary follow the Fabrica handoff protocol (skill `fabrica:handoff-protocol`)."; external agents are never edited.
+- Before you delete a plan under `docs/plans/` or mark its last chunk done: check that each chunk's decision is a record (a handoff or plan is never evidence; cite `<sha>:<path>`).
 - The dev-team lives in its own plugin repo `ai-architecture/dev-team` and is edited there.
 
 ## Known noise
