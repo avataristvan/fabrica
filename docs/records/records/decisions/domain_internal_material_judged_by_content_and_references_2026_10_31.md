@@ -13,3 +13,4 @@ Scope: Refines that record for scripts/eval_*; the scored JSONs are public, raw 
 
 - related: [domain_records_public_pseudonymised_internal_material_stays_local_2026_10_13](domain_records_public_pseudonymised_internal_material_stays_local_2026_10_13.md)
 - related: [learning_librarian_files_only_eval_chunk3_2026_10_11](../../evaluation/learnings/learning_librarian_files_only_eval_chunk3_2026_10_11.md)
+- related: [domain_sources_are_written_pseudonymised_no_review_gate_2026_11_15](domain_sources_are_written_pseudonymised_no_review_gate_2026_11_15.md)

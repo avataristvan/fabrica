@@ -19,3 +19,5 @@ Ordered, the next candidate on top; reorder by moving lines. One line per item; 
 - Per-session hook state ($AI_MEM_PATH/reflect_scan/, reminded/) is never cleaned up; prune it, e.g. in mem doctor.
 - mem find rglobs every area; bound or index it.
 - mem move-area refuses a new folder name whose references parse_ref would reject (today qualify_unchecked writes them).
+- mem delete warns about incoming edges and text links to the record it deletes (today only the next lint run shows dangling edges, and text links not at all before link-dead).
+- The archivist ran without Grep/Glob and with Bash limited to mem, so it could not find text that links a record it changes or deletes; check its tool grant.

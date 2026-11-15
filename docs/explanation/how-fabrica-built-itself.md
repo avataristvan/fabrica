@@ -33,7 +33,8 @@ Fabrica's claim is that seniority can live in the record: an agent with the reco
 The record is not only for the large decisions.
 
 - **Decided:** session handoffs stay local, because a handoff is a roadmap rather than a line of thought ([`domain_handoffs_stay_local_records_and_sources_public_2026_11_01`](../records/records/decisions/domain_handoffs_stay_local_records_and_sources_public_2026_11_01.md)).
-- **Superseded within the hour:** a handoff shows how the work was steered from session to session, and that is part of the proof. Handoffs are published, pseudonymised ([`domain_handoffs_may_be_published_pseudonymised_after_review_2026_11_01`](../records/records/decisions/domain_handoffs_may_be_published_pseudonymised_after_review_2026_11_01.md)). Both decisions stay readable. The two past handoffs are now [sources](../sources/handoff_2026_10_21.md).
+- **Superseded within the hour:** a handoff shows how the work was steered from session to session, and that is part of the proof. Handoffs are published, pseudonymised ([`domain_handoffs_may_be_published_pseudonymised_after_review_2026_11_01`](../records/records/decisions/domain_handoffs_may_be_published_pseudonymised_after_review_2026_11_01.md)). Both decisions stay readable.
+- **Superseded two weeks later:** a handoff steers the work, it is not evidence, so it is never a source; records are its target, and once closed it is deleted and git keeps it ([`domain_handoffs_and_plans_are_never_sources_2026_11_15`](../records/records/decisions/domain_handoffs_and_plans_are_never_sources_2026_11_15.md)). The two past handoffs remain in commit `543f780`.
 
 ## Reading further
 

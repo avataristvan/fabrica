@@ -42,6 +42,7 @@ The plugin remembers the way an organisation does: through rituals at boundaries
 
 - **Records are files.** Decisions and learnings are Markdown files in the `docs/records/` of each *area* (a project or a topic). They are reviewable, greppable and versioned with the work, and you can write them by hand.
 - **Two agents, one ritual.** The **librarian** is read-only and answers by judgment over the files, not by a similarity score. `/fabrica:reflect` writes the handoff and hands record candidates to the **archivist**, which integrates them: new, update, supersede, with the edges between records. Nothing is pushed into a prompt.
+- **You review at the push.** `/fabrica:reflect` runs without stopping for questions; before you push, `mem review` lists the records the push would publish and flags machine paths, private names and commits a squash would orphan.
 - **Hooks enforce that, roles decide how.** A few hooks check that the ritual happened. `mem doctor` tells you whether the practice is still alive.
 
 Read more: [Organisational memory](docs/explanation/organisational-memory.md) · [Areas and kinds of knowledge](docs/explanation/areas-and-kinds.md) · [Glossary](docs/reference/glossary.md).
@@ -52,7 +53,7 @@ Read more: [Organisational memory](docs/explanation/organisational-memory.md) ·
 
 ## Install
 
-The plugin ships two agents you talk to (`fabrica:librarian`, `fabrica:archivist`), a reviewer helper (`fabrica:anchor-lint`, checks a diff against the records it must respect), the skills (`fabrica:reflect`, `fabrica:handoff-protocol`, `fabrica:setup`, `fabrica:tidy` (brings an area's documents into the [documentation map](reference/documentation_map.md) and closes handoffs)), the `mem` command, `mem-dream` (an optional pass that proposes record maintenance) and its hooks (lint at write time, the focus gate, the retro check, the reflect reminder). It needs Python 3.10+ as `python3` on the PATH and nothing else: no `pip install`, only the standard library.
+The plugin ships two agents you talk to (`fabrica:librarian`, `fabrica:archivist`), a reviewer helper (`fabrica:anchor-lint`, checks a diff against the records it must respect), the skills (`fabrica:reflect`, `fabrica:handoff-protocol`, `fabrica:setup`, `fabrica:tidy` (brings an area's documents into the [documentation map](reference/documentation_map.md) and closes handoffs)), the `mem` command (with `mem review` before a push), `mem-dream` (an optional pass that proposes record maintenance) and its hooks (lint at write time, the focus gate, the retro check, the reflect reminder). It needs Python 3.10+ as `python3` on the PATH and nothing else: no `pip install`, only the standard library.
 
 ```bash
 git clone https://github.com/avataristvan/fabrica.git

@@ -18,7 +18,7 @@ All paths are relative to the area (the folder that holds `docs/records/`).
 | Facts about the system, kept current (interfaces, registers, pins, boot chain, configuration) | `docs/reference/` | edited in place |
 | Procedure (build, flash, deploy, connect) | `docs/how-to/` | edited in place |
 | Explanation (why the system is shaped this way, concepts) and tutorials | `docs/explanation/`, `docs/tutorial/` | edited in place |
-| Research on foreign material, dated (other code, mailing lists, papers, talks) and past documents | `docs/sources/<slug>.md` | frozen |
+| Research on foreign material, dated (other code, mailing lists, papers, talks), measurements, the documentation of a retired system. Never a handoff or a plan: those are state, closed into records and deleted (git keeps them) | `docs/sources/<slug>.md` | frozen |
 | Handoff to the next session | `docs/handoff-<yyyy-mm-dd>.md` | short-lived: closed by this map, then deleted |
 | Raw data (logs, dumps, CSV, captures) | outside `docs/`, not in git (a convention: the project's `data/runs/<experiment slug>/`, `data/captures/`) | local; never referenced from docs |
 | Build output | wherever the build puts it | regenerated |

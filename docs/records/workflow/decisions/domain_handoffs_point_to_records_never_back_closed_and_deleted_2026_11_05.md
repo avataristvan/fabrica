@@ -16,3 +16,4 @@ Evidence: skills/reflect/SKILL.md Step 5, docs/reference/record-format.md, agent
 - related: [domain_handoff_points_instead_of_copying_2026_10_19](domain_handoff_points_instead_of_copying_2026_10_19.md)
 - related: [pattern_handoff_is_overwritten_not_appended_2026_10_12](pattern_handoff_is_overwritten_not_appended_2026_10_12.md)
 - related: [domain_links_between_code_and_docs_go_from_docs_to_code_2026_11_05](domain_links_between_code_and_docs_go_from_docs_to_code_2026_11_05.md)
+- related: [domain_handoffs_and_plans_are_never_sources_2026_11_15](../../records/decisions/domain_handoffs_and_plans_are_never_sources_2026_11_15.md)

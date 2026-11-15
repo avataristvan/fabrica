@@ -21,3 +21,4 @@ Scope: ai-mem docs/records, docs/sources, scripts/eval_*. The pre-push check was
 - related: [domain_internal_material_judged_by_content_and_references_2026_10_31](domain_internal_material_judged_by_content_and_references_2026_10_31.md)
 - related: [domain_handoffs_stay_local_records_and_sources_public_2026_11_01](domain_handoffs_stay_local_records_and_sources_public_2026_11_01.md)
 - related: [domain_handoffs_may_be_published_pseudonymised_after_review_2026_11_01](domain_handoffs_may_be_published_pseudonymised_after_review_2026_11_01.md)
+- related: [domain_sources_are_written_pseudonymised_no_review_gate_2026_11_15](domain_sources_are_written_pseudonymised_no_review_gate_2026_11_15.md)

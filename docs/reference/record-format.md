@@ -95,7 +95,7 @@ Earlier versions kept operational counters and trust signals next to a record. T
 
 ## Sources
 
-A source is dated evidence that never changes: a talk or paper, a measurement, a past design doc, the documentation of a retired system (`domain_docs_split_into_documentation_and_sources_2026_10_10`). It lives at `docs/sources/<slug>.md` of the area; large raw material (a transcript) lies next to it in `docs/sources/<slug>/`. Its claims are frozen. Only pseudonymising for publication may change the text, deliberately and noted in a record.
+A source is dated evidence that never changes: a talk or paper, a measurement, a past design doc, the documentation of a retired system (`domain_docs_split_into_documentation_and_sources_2026_10_10`). It lives at `docs/sources/<slug>.md` of the area; large raw material (a transcript) lies next to it in `docs/sources/<slug>/`. A handoff or a plan is never a source: it steers the work, it is not evidence; once closed it is deleted, and a record that needs it cites the commit (`<sha>:docs/handoff-<date>.md`). Its claims are frozen. Only pseudonymising for publication may change the text, deliberately and noted in a record.
 
 ```
 ---
@@ -117,7 +117,7 @@ A learning or decision that rests on a source names it in its `Evidence:` line b
 
 A handoff (`docs/handoff-<date>.md`) is state, not a source: it is overwritten and, once its work is done, deleted. Evidence that lies in it (measurements, experiment results) is moved into a source before the handoff goes, and records cite that source.
 
-`mem doctor` (section Sources) lists the sources no record points to, as awaiting the archivist, and sources with a missing field. Sources with private matter stay out of version control (`.gitignore`) until the user releases them.
+`mem doctor` (section Sources) lists the sources no record points to, as awaiting the archivist, and sources with a missing field. A source is written pseudonymised from the start: personal data never goes in, and no later review is relied on (`domain_sources_are_written_pseudonymised_no_review_gate_2026_11_15`). Internal working material may still stay local through `.git/info/exclude`.
 
 ## Lint and normalisation
 
