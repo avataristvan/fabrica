@@ -14,3 +14,4 @@ Why: A rewrite replaces the old text, and only git can restore it. In an unversi
 - related: [pattern_batch_move_builds_destination_map_first_2026_10_12](pattern_batch_move_builds_destination_map_first_2026_10_12.md)
 - confirms: [domain_clear_dead_weight_keep_reasons_2026_10_10](../../architecture/decisions/domain_clear_dead_weight_keep_reasons_2026_10_10.md)
 - related: [domain_mem_move_area_renames_with_references_rename_first_2026_11_01](domain_mem_move_area_renames_with_references_rename_first_2026_11_01.md)
+- related: [domain_mem_cites_moved_to_writes_only_home_and_ancestors_in_versioned_areas_2026_11_23](domain_mem_cites_moved_to_writes_only_home_and_ancestors_in_versioned_areas_2026_11_23.md)

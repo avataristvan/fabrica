@@ -12,3 +12,4 @@ Evidence: galaxy pilot feedback (galaxy-tab-a-2016 session and user); commit aee
 ## Edges
 
 - related: [domain_tidy_is_map_driven_triage_judgment_stays_with_the_session_2026_11_15](../decisions/domain_tidy_is_map_driven_triage_judgment_stays_with_the_session_2026_11_15.md)
+- related: [domain_mem_cites_lists_and_repoints_path_citations_instead_of_grep_2026_11_23](../../records/decisions/domain_mem_cites_lists_and_repoints_path_citations_instead_of_grep_2026_11_23.md)

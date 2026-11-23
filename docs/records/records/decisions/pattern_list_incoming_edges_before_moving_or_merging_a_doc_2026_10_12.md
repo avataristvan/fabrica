@@ -15,3 +15,4 @@ Evidence: [learning_incoming_edge_list_held_in_5b2_2026_10_12](../learnings/lear
 - related: [pattern_check_secondary_edges_before_public_move_2026_10_12](pattern_check_secondary_edges_before_public_move_2026_10_12.md)
 - related: [domain_docs_split_into_documentation_and_sources_2026_10_10](../../architecture/decisions/domain_docs_split_into_documentation_and_sources_2026_10_10.md)
 - related: [learning_incoming_edge_list_held_in_5b2_2026_10_12](../learnings/learning_incoming_edge_list_held_in_5b2_2026_10_12.md)
+- related: [domain_mem_cites_lists_and_repoints_path_citations_instead_of_grep_2026_11_23](domain_mem_cites_lists_and_repoints_path_citations_instead_of_grep_2026_11_23.md)
