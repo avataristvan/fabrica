@@ -13,7 +13,7 @@ At this boundary follow the Fabrica handoff protocol (skill `fabrica:handoff-pro
 
 - **Propose, then apply on approval.** For a few files, propose one file at a time, the oldest handoff first, then the loose docs. For many files (more than about five), show one overview table for all of them, with file, its parts, and their targets. The user approves that table once, or says which rows change. A standing approval the user gave in this session also counts. Never change a file that was in no proposal.
 - **Delegate per file when the run is large.** Spawn one agent per file or per group of related files, and hand each one the map, the approved targets and the slugs. Collect their record candidates and evidence repoints, and hand those to the archivist once at the end.
-- **Never write records, never write FOCUS.md.** Record candidates and evidence repoints go to the archivist. What belongs in FOCUS.md is named in your report for the next `/reflect` (the focus gate); next steps go to the bottom of BACKLOG.md.
+- **Never write records, never write FOCUS.md.** Record candidates and evidence repoints go to the archivist. The one exception is mechanical: after a doc moved whole, `mem cites <old> --moved-to <new>` rewrites the paths that cite it (step 3); what it lists as not rewritten goes to the archivist. What belongs in FOCUS.md is named in your report for the next `/reflect` (the focus gate); next steps go to the bottom of BACKLOG.md.
 - **Never invent content.** An experiment carries only the question, setup, runs and result that the text gives. Where a number or a result is missing, the experiment says so; it does not get one.
 - **Keep history.** Move a doc with `git mv` when it moves whole; a frozen file (a `done` experiment, a source) is never edited. No commits: the user commits.
 - **Stale state is dropped**, not moved ("device runs kernel #4", "tablet has the test kernel"): git keeps it.
@@ -39,13 +39,13 @@ At this boundary follow the Fabrica handoff protocol (skill `fabrica:handoff-pro
 
    A test plan whose results stand in a later handoff becomes one experiment: merge the hypotheses and the runs. A procedure goes to `docs/how-to/`, and the experiment links to it. A fact for `docs/reference/` whose currency you cannot check gets `(as of <date>, from <experiment>)`. Before you move a doc, run `git grep` for its path. Code that still links it does not stop the move, because code does not link docs (see the map). Name each hit in the report as "clean up the comment the next time this file is touched". The experiment or record names that code path from the doc side.
 
-   Show the proposal as one table per file: part (its heading or first words), target, and for experiments the slug and status. Below it: the records that cite this file (`handoff-cited`) and what their evidence becomes (the experiment's path, or the commit `<sha>:docs/handoff-<date>.md` from `git log -1 --format=%h -- <file>` when the content does not move). Ask: "Apply, change, or skip this file?"
+   Show the proposal as one table per file: part (its heading or first words), target, and for experiments the slug and status. Below it: the records that cite this file (`mem cites <file>` lists every record, FOCUS.md and BACKLOG.md line that links or names it, `<sha>:` pins apart; no grep needed) and what their evidence becomes (the experiment's path, or the commit `<sha>:docs/handoff-<date>.md` from `git log -1 --format=%h -- <file>` when the content does not move). Ask: "Apply, change, or skip this file?"
 
 3. **Apply what was approved.**
    - Write or extend the docs (experiments with the frontmatter from the map; reference and how-to pages edited in place). `mem lint` must stay clean for them (`lint_after_write` checks experiments and handoffs as you write).
    - Append the BACKLOG lines.
    - Collect the record candidates and the evidence repoints of this file.
-   - When every part of the file has a place, delete it (`git rm`, or plain delete when the area is not versioned). A loose doc that moves whole is moved with `git mv`.
+   - When every part of the file has a place, delete it (`git rm`, or plain delete when the area is not versioned). A loose doc that moves whole is moved with `git mv`, then `mem cites <old> --moved-to <new>` repoints its citations (run it with `--dry-run` first when it lists more than a few). Its `not rewritten` lines (another area, an unversioned area) go into the archivist's repoint list.
 
 4. **Hand over to the archivist** once per run, with all candidates and repoints:
 

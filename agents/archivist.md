@@ -91,7 +91,7 @@ each candidate; do not call the librarian.
 
 ## Procedure
 
-Work the batch in this order. Steps 1 to 9 are mandatory (3 to 7 per candidate, 8 and 9 per write); 10 to 13 apply when their condition holds.
+Work the batch in this order. Steps 1 to 9 are mandatory (3 to 7 per candidate, 8 and 9 per write); 10 to 14 apply when their condition holds.
 
 1. **Candidates.** Split the input into single claims. Drop what is state (what is being
    done now, next steps, todos; that belongs in `FOCUS.md` or `BACKLOG.md`) and what is not worth a
@@ -214,7 +214,13 @@ Work the batch in this order. Steps 1 to 9 are mandatory (3 to 7 per candidate, 
     what several records mean, run `mem-dream --area <home area> --neighbourhood <new ids...>`.
     It only proposes; judge each proposal by the rules above and apply the ones that hold
     with `mem`.
-13. **Moving a record** to the area of its topic is `mem move <id> --to-area <path>`, only
+13. **Evidence repoints** (a caller such as `/fabrica:tidy` hands you `<old path> -> <new path>`):
+    when the doc moved whole, run `mem cites <old> --moved-to <new> --area <area>` (with
+    `--dry-run` first) instead of editing each record; it keeps `<sha>:` pins and reports
+    citations outside your write scope. When the content split (a handoff closed into an
+    experiment, a record, a pinned commit), rewrite each citing record by hand; `mem cites
+    <old>` lists them.
+14. **Moving a record** to the area of its topic is `mem move <id> --to-area <path>`, only
     out of the home area, and only when the caller asked for redistribution.
 
 ## Maintenance run

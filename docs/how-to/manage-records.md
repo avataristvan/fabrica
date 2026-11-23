@@ -37,6 +37,17 @@ mem move id1 id2 --to-area ../other-area
 
 Edges are re-qualified and referrers in the source area rewritten; referrers elsewhere are only reported. Many records between many areas: `mem move --batch plan.tsv --dry-run`. Run moves only on versioned areas.
 
+## Move a doc that records cite
+
+```bash
+mem cites docs/experiments/x/README.md                                     # who cites it?
+git mv docs/experiments/x docs/experiments/archive/x
+mem cites docs/experiments/x --moved-to docs/experiments/archive/x --dry-run   # read the plan
+mem cites docs/experiments/x --moved-to docs/experiments/archive/x
+```
+
+Links are recomputed, plain paths rewritten, `<sha>:path` pins kept. Only the home area and the areas above it are written, and only where git versions them; the rest is listed as `not rewritten`. Details: [`mem cites`](../reference/cli.md#mem-cites).
+
 ## Rename or move a whole area
 
 Say your projects live in `~/code` and the area `~/code/billing` is to become `~/code/payments`:
