@@ -36,10 +36,12 @@ from ai_mem.infrastructure.adr_paths import (
     is_safe_entry_id,
     iter_record_files,
     record_file_path,
+    write_atomic,
 )
 from ai_mem.infrastructure.areas import (
     Area,
     AreaRefResolver,
+    ancestor_areas,
     area_for_key,
     area_records_dir,
     discover_areas,
@@ -51,7 +53,7 @@ from ai_mem.infrastructure.areas import (
 )
 from ai_mem.infrastructure.area_relocation import AreaRelocation, is_versioned, machine_state
 from ai_mem.infrastructure.file_repository import FileMemoryRepository
-from ai_mem.infrastructure.path_citations import find_citations
+from ai_mem.infrastructure.path_citations import citations_in, citing_files, find_citations, repointed
 from ai_mem.infrastructure.source_files import source_file
 
 OK, CONFLICT, USAGE = 0, 1, 2
@@ -202,10 +204,50 @@ def _find(args: argparse.Namespace) -> int:
     return OK
 
 
+def _cited_path(text: str) -> Path:
+    return Path(os.path.abspath(Path(text).expanduser()))
+
+
+def _repoint_citations(args: argparse.Namespace, home: Area, areas: list[Area], cited: Path) -> int:
+    """Rewrite the live citations of `cited` to `--moved-to`: in versioned areas of the home area and its ancestors only."""
+    new = _cited_path(args.moved_to)
+    if new == cited:
+        raise CliError("--moved-to names the cited path itself", USAGE)
+    if not new.exists():
+        _emit(args, {"action": "note", "path": str(new)}, f"note: {new} does not exist (yet)")
+    writable = {home.root, *(area.root for area in ancestor_areas(home, _search_root(home, args.root)))}
+    verb = "would repoint" if args.dry_run else "repointed"
+    for area in areas:
+        for path in citing_files(area):
+            found = citations_in(path, area, cited)
+            for c in (c for c in found if c.kind == "pinned"):
+                _emit(args, {"action": "pinned", "file": str(path), "line": c.line, "text": c.text},
+                      f"pinned {path}:{c.line}: {c.text} (kept: it names the file as it was in that commit)")
+            live = [c for c in found if c.kind != "pinned"]
+            if not live:
+                continue
+            reason = ("outside the write scope (home area and its ancestors); run mem cites from that area" if area.root not in writable
+                      else None if args.include_unversioned or is_versioned(area) else "unversioned area (--include-unversioned)")
+            if reason:
+                for c in live:
+                    _emit(args, {"action": "not_rewritten", "file": str(path), "line": c.line, "text": c.text, "reason": reason},
+                          f"not rewritten {path}:{c.line}: {c.text} -- {reason}")
+                continue
+            text, changes = repointed(path, area, cited, new)
+            if not args.dry_run:
+                write_atomic(path, text)
+            for c, new_text in changes:
+                _emit(args, {"action": verb.replace(" ", "_"), "file": str(path), "line": c.line, "old": c.text, "new": new_text},
+                      f"{verb} {path}:{c.line}: {c.text} -> {new_text}")
+    return OK
+
+
 def _cites(args: argparse.Namespace) -> int:
-    cited = Path(os.path.abspath(Path(args.path).expanduser()))
+    cited = _cited_path(args.path)
     home = _area(args.area)
     areas = search_order(home, _search_root(home, args.root))
+    if args.moved_to:
+        return _repoint_citations(args, home, areas, cited)
     found = find_citations(areas, cited)
     for c in found:
         _emit(args, {"file": str(c.file), "line": c.line, "kind": c.kind, "text": c.text, "target": str(c.target)},
@@ -637,6 +679,9 @@ def _build_parser() -> argparse.ArgumentParser:
     cites = sub.add_parser("cites", parents=[common], help="where records, FOCUS.md and BACKLOG.md cite a path (relative link or area-relative path; `<sha>:path` reported as pinned) in the home area, its ancestors and all areas below --root (read-only)")
     cites.add_argument("path", help="the cited file or folder (relative to cwd; need not exist any more)")
     cites.add_argument("--root", metavar="DIR", help="where to look for areas (default: $AI_MEM_WORKSPACE_ROOT, else the parent of the home area)")
+    cites.add_argument("--moved-to", metavar="NEW", help="repoint every live citation to NEW (links re-relativised, `<sha>:path` kept); writes only in versioned areas of the home area and its ancestors, reports the rest")
+    cites.add_argument("--dry-run", action="store_true", help="with --moved-to: print what would change, write nothing")
+    cites.add_argument("--include-unversioned", action="store_true", help="with --moved-to: also rewrite in areas git does not version (no undo)")
     cites.set_defaults(handler=_cites)
 
     context = sub.add_parser("context", help="area root, records dir, INDEX/FOCUS paths")

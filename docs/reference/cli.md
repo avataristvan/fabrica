@@ -19,6 +19,7 @@ mem link SOURCE TARGET --type related [--to-area PATH]       # TARGET bare, or <
 mem unlink SOURCE TARGET [--type T]                          # TARGET as stored; every type unless --type
 mem find ID [--root DIR] [--json]                            # where an id exists (read-only); exit 1 when nowhere
 mem cites PATH [--root DIR] [--json]                         # where records, FOCUS.md and BACKLOG.md cite a path (read-only)
+mem cites OLD --moved-to NEW [--dry-run] [--include-unversioned]  # after a move: repoint those citations
 mem delete ID...                                             # also prints `dangling: REF --TYPE--> ID` per edge left pointing at it
 mem context [PATH] [--json]                                  # area root, records dir, INDEX/FOCUS paths
 mem context --map [--root DIR] [--json]                      # areas below DIR and the edges between them
@@ -39,6 +40,8 @@ Searches the home area, its ancestor areas (nearest first), then every other are
 ### `mem cites`
 
 Lists every place that cites a file or folder, in the same areas `mem find` searches: each record, `FOCUS.md` and `BACKLOG.md`. Two forms count: a relative Markdown link (resolved against the citing file) and a plain path with at least one `/` (resolved against the area root, e.g. `docs/experiments/x/README.md`). A plain path behind a commit (`<sha>:docs/handoff-x.md`) is listed as `pinned`: it names the file as it was in that commit. A folder matches every path below it. PATH is taken relative to the working directory and need not exist any more, so the command also works after a move. One line per citation: `<file>:<line>: link|path|pinned <text>`; none is not an error.
+
+With `--moved-to NEW` it repoints them after a doc or folder moved: a link is recomputed relative to its file (an anchor `#...` is kept), a plain path relative to the area root; a `pinned` citation stays as it is. It writes only in the home area and its ancestors (the archivist's write scope), and there only in areas git versions, because git is the undo; citations in other areas are listed as `not rewritten ... outside the write scope` (run it again from that area), those in unversioned areas as `not rewritten ... unversioned area` (`--include-unversioned` writes them anyway). `--dry-run` prints `would repoint` lines and writes nothing. NEW need not exist yet; a note says so. The command neither moves the file nor touches `INDEX.md`; run `mem lint` afterwards for anything else the move broke.
 
 ### `mem move-area`
 

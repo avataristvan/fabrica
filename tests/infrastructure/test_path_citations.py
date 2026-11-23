@@ -99,3 +99,82 @@ def test_cli_lists_citations_across_areas_and_needs_no_existing_file(ws, capsys)
 def test_cli_reports_none_with_the_area_count(ws, capsys):
     assert main(["cites", "docs/nothing.md"]) == 0
     assert "no citation of" in capsys.readouterr().out
+
+
+# --- --moved-to: repoint ---------------------------------------------------------------------------
+
+import subprocess  # noqa: E402
+
+
+def _git(area):
+    subprocess.run(["git", "init", "-q", str(area.root)], check=True)
+
+
+def _read(path):
+    return path.read_text(encoding="utf-8")
+
+
+def test_repoint_rewrites_links_and_paths_keeps_pinned_and_anchor(ws, capsys):
+    _root, proj, _other = ws
+    _git(proj)
+    rec = _write(proj.records_dir / "t" / "learnings" / "r.md", RECORD.format(
+        body="Evidence: [run](../../../experiments/x/README.md#run-2), `docs/experiments/x/README.md`, abc1234:docs/experiments/x/README.md"))
+    assert main(["cites", "docs/experiments/x/README.md", "--moved-to", "docs/experiments/archive/x/README.md"]) == 0
+    assert "Evidence: [run](../../../experiments/archive/x/README.md#run-2), `docs/experiments/archive/x/README.md`, " \
+           "abc1234:docs/experiments/x/README.md" in _read(rec)
+    out = capsys.readouterr().out
+    assert out.count("repointed ") == 2 and "pinned " in out
+
+
+def test_repoint_a_folder_moves_every_path_below_it(ws):
+    _root, proj, _other = ws
+    _git(proj)
+    rec = _write(proj.records_dir / "t" / "learnings" / "r.md", RECORD.format(
+        body="See docs/plans/p/chunks.md and [b](../../../plans/p/brief.md)."))
+    assert main(["cites", "docs/plans/p", "--moved-to", "docs/plans/done/p"]) == 0
+    assert "See docs/plans/done/p/chunks.md and [b](../../../plans/done/p/brief.md)." in _read(rec)
+
+
+def test_dry_run_writes_nothing(ws, capsys):
+    _root, proj, _other = ws
+    _git(proj)
+    rec = _write(proj.records_dir / "t" / "learnings" / "r.md", RECORD.format(body="docs/sources/s.md"))
+    before = _read(rec)
+    assert main(["cites", "docs/sources/s.md", "--moved-to", "docs/sources/t.md", "--dry-run"]) == 0
+    assert _read(rec) == before
+    assert "would repoint" in capsys.readouterr().out
+
+
+def test_unversioned_area_is_reported_not_rewritten_unless_included(ws, capsys):
+    _root, proj, _other = ws
+    rec = _write(proj.records_dir / "t" / "learnings" / "r.md", RECORD.format(body="docs/sources/s.md"))
+    assert main(["cites", "docs/sources/s.md", "--moved-to", "docs/sources/t.md"]) == 0
+    assert "docs/sources/s.md" in _read(rec)
+    assert "unversioned area" in capsys.readouterr().out
+    assert main(["cites", "docs/sources/s.md", "--moved-to", "docs/sources/t.md", "--include-unversioned"]) == 0
+    assert "docs/sources/t.md" in _read(rec)
+
+
+def test_sibling_area_is_outside_the_write_scope(ws, capsys):
+    _root, proj, other = ws
+    _git(proj)
+    _git(other)
+    rec = _write(other.records_dir / "t" / "learnings" / "r.md",
+                 RECORD.format(body="[s](../../../../../proj/docs/sources/s.md)"))
+    assert main(["cites", "docs/sources/s.md", "--moved-to", "docs/sources/t.md"]) == 0
+    assert "proj/docs/sources/s.md" in _read(rec)
+    assert "outside the write scope" in capsys.readouterr().out
+
+
+def test_ancestor_area_is_rewritten(ws, tmp_path):
+    root, proj, _other = ws
+    top = Area(root, root / "docs" / "records")
+    top.records_dir.mkdir(parents=True)
+    _git(top)
+    rec = _write(top.records_dir / "t" / "learnings" / "r.md", RECORD.format(body="[s](../../../../proj/docs/sources/s.md)"))
+    assert main(["cites", "docs/sources/s.md", "--moved-to", "docs/sources/t.md", "--root", str(root)]) == 0
+    assert "[s](../../../../proj/docs/sources/t.md)" in _read(rec)
+
+
+def test_moved_to_the_same_path_is_a_usage_error(ws):
+    assert main(["cites", "docs/a.md", "--moved-to", "./docs/a.md"]) == 2
