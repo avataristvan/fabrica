@@ -16,3 +16,4 @@ pseudonymised for publication, 2026-10-31
 - related: [pattern_findings_about_outside_files_go_to_their_topic_area_2026_10_13](pattern_findings_about_outside_files_go_to_their_topic_area_2026_10_13.md)
 - related: [domain_records_home_stays_for_migration_2026_10_13](domain_records_home_stays_for_migration_2026_10_13.md)
 - related: [domain_archivist_write_threshold_2026_10_19](domain_archivist_write_threshold_2026_10_19.md)
+- related: [domain_setup_gives_new_project_its_own_area_not_ancestor_2026_11_23](../../plugin/decisions/domain_setup_gives_new_project_its_own_area_not_ancestor_2026_11_23.md)

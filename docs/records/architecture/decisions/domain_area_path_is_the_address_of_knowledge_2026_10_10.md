@@ -20,3 +20,4 @@ pseudonymised for publication, 2026-10-11
 - related: [domain_repo_renamed_fabrica_folder_and_plugin_stay_2026_10_15](domain_repo_renamed_fabrica_folder_and_plugin_stay_2026_10_15.md)
 - supersedes: [arch_workspace_root_collection_naming](arch_workspace_root_collection_naming.md)
 - supersedes: [arch_expert_agent_collections](arch_expert_agent_collections.md)
+- related: [domain_setup_gives_new_project_its_own_area_not_ancestor_2026_11_23](../../plugin/decisions/domain_setup_gives_new_project_its_own_area_not_ancestor_2026_11_23.md)

@@ -39,7 +39,7 @@ records_consulted: <record paths relative to the area (`docs/records/<topic>/<ki
 record_candidates: <plain text: what from this work should become a record, or which existing record it touches or refutes, or "none">
 ```
 
-`none` is a valid value; an empty or absent field is not (`retro_check` blocks once). A candidate is plain text with its reason; the type, id, area and edges are the archivist's judgment (`docs/reference/hooks.md`, `domain_archivist_who_what_how_2026_10_10`).
+`none` is a valid value; an empty or absent field is not (`retro_check` blocks once). A candidate is plain text with its reason; the type, id, area and edges are the archivist's judgment (`docs/reference/hooks.md`, `domain_archivist_who_what_how_2026_10_10`). Name a candidate only when it is not derivable from the code, the docs or a record and would surprise someone without this session's context; a decision also needs an alternative that was weighed. What was done, what is next and ideas for another project are not candidates: next steps go to `next:`, the rest to `FOCUS.md`/`BACKLOG.md` of the area they belong to (`domain_archivist_write_threshold_2026_10_19`).
 
 ## 4. Never write records yourself
 

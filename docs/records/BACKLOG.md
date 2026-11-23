@@ -22,3 +22,4 @@ Ordered, the next candidate on top; reorder by moving lines. One line per item; 
 - mem delete warns about incoming edges and text links to the record it deletes (today only the next lint run shows dangling edges, and text links not at all before link-dead).
 - The archivist ran without Grep/Glob and with Bash limited to mem, so it could not find text that links a record it changes or deletes; check its tool grant.
 - `mem lint` flags a `done` experiment that was changed later (frozen means frozen; today unchecked).
+- Check in a real run the setup step that proposes an own docs/records for a project resolving to an ancestor area, the archivist's "searched: n of m areas" line and the write threshold in the handoff protocol (eval_setup, or a fresh setup in a project without docs/records).

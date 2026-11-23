@@ -15,3 +15,6 @@ Scope: agents/archivist.md Procedure step 1 (what is kept or dropped). Does not 
 - derived_from: [pattern_quality_at_write_time](pattern_quality_at_write_time.md)
 - related: [domain_archivist_may_retype_weak_confirms_2026_10_23](domain_archivist_may_retype_weak_confirms_2026_10_23.md)
 - related: [domain_archivist_writes_home_and_ancestors_only_2026_10_23](domain_archivist_writes_home_and_ancestors_only_2026_10_23.md)
+- related: [domain_write_threshold_also_stated_in_handoff_protocol_2026_11_23](../../plugin/decisions/domain_write_threshold_also_stated_in_handoff_protocol_2026_11_23.md)
+- related: [learning_write_threshold_held_against_retro_session_state_2026_11_23](../learnings/learning_write_threshold_held_against_retro_session_state_2026_11_23.md)
+- related: [learning_archivist_searched_only_home_area_in_step_3_2026_11_23](../learnings/learning_archivist_searched_only_home_area_in_step_3_2026_11_23.md)

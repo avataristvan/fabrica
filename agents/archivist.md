@@ -255,7 +255,7 @@ caller has to act on or check. Leave out every line that would say "none"; no fi
 Integration report
 - <candidate, a few words> -> <new|update|supersede|confirm|contradict|drop> <id> in <area>/<topic>
 - edges: <n>, back-references: <m>   (name an edge only for contradicts, a retype or an unlink)
-- searched: <areas read in steps 3 and 6, one line>
+- searched: <n> of <m> areas of the map in steps 3 and 6; left out: <area> -- <reason>
 - back-references not written: <existing id> -- <reason>
 - superseded: <old id> by <new id>
 - merge candidates: <id> in <area> and <id> in <area> -- <same id | same content>
