@@ -18,6 +18,7 @@ mem add --id current_focus --text "..."                      # writes FOCUS.md
 mem link SOURCE TARGET --type related [--to-area PATH]       # TARGET bare, or <rel-area-path>:<id>
 mem unlink SOURCE TARGET [--type T]                          # TARGET as stored; every type unless --type
 mem find ID [--root DIR] [--json]                            # where an id exists (read-only); exit 1 when nowhere
+mem cites PATH [--root DIR] [--json]                         # where records, FOCUS.md and BACKLOG.md cite a path (read-only)
 mem delete ID...                                             # also prints `dangling: REF --TYPE--> ID` per edge left pointing at it
 mem context [PATH] [--json]                                  # area root, records dir, INDEX/FOCUS paths
 mem context --map [--root DIR] [--json]                      # areas below DIR and the edges between them
@@ -34,6 +35,10 @@ Edge types for `mem link`: `contradicts`, `fixes`, `causes`, `related`, `superse
 ### `mem find`
 
 Searches the home area, its ancestor areas (nearest first), then every other area below `--root` (default `$AI_MEM_WORKSPACE_ROOT`, else the home area's parent); records, `docs/reference/` docs and sources (`docs/sources/<slug>.md`) count. Each hit is printed as the reference `mem link` accepts from the home area (bare id, else `<rel-area-path>:<id>`) plus the file path. `mem link` with a bare target missing in the home area still fails, but its error names where `mem find` would find it; it never qualifies for you.
+
+### `mem cites`
+
+Lists every place that cites a file or folder, in the same areas `mem find` searches: each record, `FOCUS.md` and `BACKLOG.md`. Two forms count: a relative Markdown link (resolved against the citing file) and a plain path with at least one `/` (resolved against the area root, e.g. `docs/experiments/x/README.md`). A plain path behind a commit (`<sha>:docs/handoff-x.md`) is listed as `pinned`: it names the file as it was in that commit. A folder matches every path below it. PATH is taken relative to the working directory and need not exist any more, so the command also works after a move. One line per citation: `<file>:<line>: link|path|pinned <text>`; none is not an error.
 
 ### `mem move-area`
 

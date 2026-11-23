@@ -51,6 +51,7 @@ from ai_mem.infrastructure.areas import (
 )
 from ai_mem.infrastructure.area_relocation import AreaRelocation, is_versioned, machine_state
 from ai_mem.infrastructure.file_repository import FileMemoryRepository
+from ai_mem.infrastructure.path_citations import find_citations
 from ai_mem.infrastructure.source_files import source_file
 
 OK, CONFLICT, USAGE = 0, 1, 2
@@ -198,6 +199,19 @@ def _find(args: argparse.Namespace) -> int:
     if not hits:
         _emit(args, {"action": "not_found", "id": entry_id, "areas": searched}, f"not found in {searched} areas")
         return CONFLICT
+    return OK
+
+
+def _cites(args: argparse.Namespace) -> int:
+    cited = Path(os.path.abspath(Path(args.path).expanduser()))
+    home = _area(args.area)
+    areas = search_order(home, _search_root(home, args.root))
+    found = find_citations(areas, cited)
+    for c in found:
+        _emit(args, {"file": str(c.file), "line": c.line, "kind": c.kind, "text": c.text, "target": str(c.target)},
+              f"{c.file}:{c.line}: {c.kind} {c.text}")
+    if not found:
+        _emit(args, {"action": "none", "path": str(cited), "areas": len(areas)}, f"no citation of {cited} in {len(areas)} areas")
     return OK
 
 
@@ -619,6 +633,11 @@ def _build_parser() -> argparse.ArgumentParser:
     find.add_argument("id")
     find.add_argument("--root", metavar="DIR", help="where to look for areas (default: $AI_MEM_WORKSPACE_ROOT, else the parent of the home area)")
     find.set_defaults(handler=_find)
+
+    cites = sub.add_parser("cites", parents=[common], help="where records, FOCUS.md and BACKLOG.md cite a path (relative link or area-relative path; `<sha>:path` reported as pinned) in the home area, its ancestors and all areas below --root (read-only)")
+    cites.add_argument("path", help="the cited file or folder (relative to cwd; need not exist any more)")
+    cites.add_argument("--root", metavar="DIR", help="where to look for areas (default: $AI_MEM_WORKSPACE_ROOT, else the parent of the home area)")
+    cites.set_defaults(handler=_cites)
 
     context = sub.add_parser("context", help="area root, records dir, INDEX/FOCUS paths")
     context.add_argument("path", nargs="?")

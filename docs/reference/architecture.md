@@ -53,6 +53,7 @@ One use case per file, each with a single public `execute()`.
 | `file_repository.py` | `FileMemoryRepository`: the store. Records are the files; `records_dir_for` resolves each area by folder |
 | `areas.py` | area resolution (nearest ancestor with `docs/records/`, linked worktrees mapped to the main checkout), area discovery, cross-area reference parsing |
 | `area_relocation.py` | path arithmetic, preflight and rename for `mem move-area`; reports what else names the old path (worktrees, editable installs, Claude Code memory, config) |
+| `path_citations.py` | where record files cite a path (`mem cites`): relative links, area-relative paths, `<sha>:path` as pinned |
 | `source_files.py` | locate a source (`mem link`, `mem find`); `mem` never writes one |
 | `adr_markdown.py`, `adr_paths.py`, `adr_index.py` | record serialisation, path conventions, INDEX.md generation ([record format](record-format.md)) |
 
