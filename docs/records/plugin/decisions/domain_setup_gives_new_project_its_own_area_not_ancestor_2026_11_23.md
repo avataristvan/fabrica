@@ -13,3 +13,4 @@ Scope: skills/setup/SKILL.md part 2 "Own area first" (uncommitted 2026-11-23). T
 
 - related: [domain_area_path_is_the_address_of_knowledge_2026_10_10](../../architecture/decisions/domain_area_path_is_the_address_of_knowledge_2026_10_10.md)
 - related: [domain_archivist_writes_home_and_ancestors_only_2026_10_23](../../architecture/decisions/domain_archivist_writes_home_and_ancestors_only_2026_10_23.md)
+- related: [learning_setup_own_area_held_in_eval_own_area_part_2026_11_23](../learnings/learning_setup_own_area_held_in_eval_own_area_part_2026_11_23.md)

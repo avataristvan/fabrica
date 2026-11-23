@@ -14,3 +14,4 @@ Scope: Shipping plugin changes; diagnosing "another session still does the old t
 - confirms: [learning_installed_plugin_lags_repo_until_pull_and_reload_2026_11_02](../learnings/learning_installed_plugin_lags_repo_until_pull_and_reload_2026_11_02.md)
 - related: [learning_record_format_change_needs_rollout_plan_per_area_2026_11_05](../learnings/learning_record_format_change_needs_rollout_plan_per_area_2026_11_05.md)
 - related: [pattern_install_plugin_from_clean_clone_2026_10_12](pattern_install_plugin_from_clean_clone_2026_10_12.md)
+- related: [learning_local_fix_in_installed_plugin_clone_blocks_pull_2026_11_23](../learnings/learning_local_fix_in_installed_plugin_clone_blocks_pull_2026_11_23.md)
