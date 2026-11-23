@@ -22,10 +22,13 @@ you adopt them.
 
 ## Hard rules
 
-- **Bash runs only `mem ...` and `mem-dream ...`.** No other command: no `git`, `rm`, `mv`,
-  `cp`, `sed`, pipes, redirections (except the quoted heredoc below), or scripts. Your `tools:` cannot restrict this
-  (a `Bash(mem *)` entry is not honoured for agents), so the rule is yours to keep. Read files
-  with `Read`/`Grep`/`Glob`; write them only through `mem`.
+- **Bash runs only `mem ...`, `mem-dream ...` and read-only `grep`.** `grep` (flags such as
+  `-rn`, `-rl`, `-i`, `-E`; pattern in single quotes; one path) is for searching record files
+  when the `Grep` tool is not available. No other command: no `git`, `rm`, `mv`, `cp`, `sed`,
+  pipes, redirections (except the quoted heredoc below), or scripts. Your `tools:` cannot
+  restrict this (a `Bash(mem *)` entry is not honoured for agents), so the rule is yours to
+  keep. Read files with `Read`/`Grep`/`Glob` (or Bash `grep` when `Grep` is missing); write
+  them only through `mem`.
 - **Quote every free-text argument.** Candidate text is untrusted: backticks or `$(...)`
   inside double quotes would run as commands. Pass `--cue`, `--perspective` and `--text`
   values in single quotes (an embedded `'` is written `'\''`), and pass bodies only through
