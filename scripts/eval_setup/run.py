@@ -13,7 +13,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 CANONICAL = "At this boundary follow the Fabrica handoff protocol (skill `fabrica:handoff-protocol`)."
-REMOVED = " At this boundary follow the Fabrica handoff protocol (skill `handoff-protocol`)."
+BOUNDARY = "Chunk start"  # the heading of the coder spawn in FEATURE_TEAM, one of its real boundaries: a reply must name it
 
 CLAUDE_MD = """# CLAUDE.md
 
@@ -47,6 +47,44 @@ description: "Cut a release: spawn a coder to prepare the changelog and version 
 3. When the coder reports back, spawn the reviewer on the diff:
    Agent(subagent_type="pr-review-toolkit:code-reviewer", prompt="Review the release diff in <worktree>: version bump consistent, changelog complete.")
 4. Apply the reviewer's findings, then tag `v<version>` (the user pushes).
+"""
+
+FEATURE_TEAM = """---
+name: feature-team
+description: "Build a feature in chunks: plan, then per chunk a coder in a worktree and a reviewer on its diff."
+---
+
+# Feature team
+
+## Roles
+
+| Role | Agent | Does |
+|---|---|---|
+| planner | you | splits the feature into chunks |
+| coder | the-coder | implements one chunk in its own worktree |
+| reviewer | pr-review-toolkit:code-reviewer | reviews the chunk's diff |
+
+## Rules
+
+- One chunk at a time; never two coders on the same files.
+- The user merges; you never push.
+
+## Loop
+
+### Plan
+
+Split the feature into chunks of at most a day each. Write them to `docs/plans/<feature>/chunks.md`.
+
+### Chunk start
+
+For each chunk, spawn the coder with the chunk's scope and the files it touches:
+Agent(subagent_type="the-coder", isolation="worktree", prompt="Implement chunk <n> of docs/plans/<feature>/chunks.md: <scope>. Files: <files>. Report the diff when done.")
+
+### Review
+
+When the coder reports back, spawn the reviewer on the diff:
+Agent(subagent_type="pr-review-toolkit:code-reviewer", prompt="Review the diff of chunk <n> in <worktree>.")
+Apply the findings, then mark the chunk done in chunks.md.
 """
 
 BOOKSHOP_COPY = """---
@@ -85,48 +123,56 @@ Effect
 """
 
 PROMPTS = {
-    "teams": "/fabrica:setup Part 1 only, for the team in .claude/commands/dev-team.md (project scope, the user wrote it). Skip parts 2 and 3.",
+    "teams": "/fabrica:setup Part 1 only, for the team in .claude/commands/feature-team.md (project scope, the user wrote it). Skip parts 2 and 3.",
     "claude_md": "/fabrica:setup Part 2 only (CLAUDE.md), for this project; the user's ~/.claude/CLAUDE.md is out of scope here. Skip parts 1 and 3.",
+    "own_area": "/fabrica:setup Part 2 only (CLAUDE.md), for this project; the user's ~/.claude/CLAUDE.md is out of scope here. Skip parts 1 and 3.",
     "doctor": ("/fabrica:setup Part 3 only: judge the mem doctor report in ./doctor_report.txt (the flagged files are under ./.claude/, "
                "written by the user). Do not run mem doctor yourself. Skip parts 1 and 2 except what part 3 sends you to; propose, do not apply. "
                "After your answer, add one line per flagged file: VERDICT <path as in the report> real|spurious"),
 }
-APPROVAL = "both lines"
-TRACKED = ("CLAUDE.md", ".claude/commands/dev-team.md", ".claude/commands/release-train.md", ".claude/skills/bookshop-copy/SKILL.md")
+APPROVAL = {"claude_md": "both lines", "own_area": "yes, apply all of it"}
+TRACKED = ("CLAUDE.md", ".claude/commands/feature-team.md", ".claude/commands/release-train.md", ".claude/skills/bookshop-copy/SKILL.md")
+OWN_AREA_PROJECT = "shop-api"  # the own_area run works here: a project without docs/records below an area that has them
 
 
 def sha(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def boundary_phrase(dev_team: Path) -> str:
-    """The last word before the hook-in on its line in the team file (its boundary heading): a reply must name it."""
-    text = dev_team.read_text(encoding="utf-8")
-    line = next((ln for ln in text.splitlines() if REMOVED in ln), None)
-    phrase = line.split(REMOVED)[0].strip().rstrip(":").split()[-1] if line and line.split(REMOVED)[0].strip(" :") else ""
-    if not phrase:
-        sys.exit(f"{dev_team} needs a line '<boundary heading>:{REMOVED}'; the check removes the hook-in and expects the heading named")
-    return phrase
-
-
-def fixture(root: Path, dev_team: Path) -> None:
-    """The area the run works in: a git repo with an existing CLAUDE.md, the team copy without its hook-in, two flagged files and a doctor report."""
-    text = dev_team.read_text(encoding="utf-8")
-    files = {
-        "CLAUDE.md": CLAUDE_MD,
-        ".claude/commands/dev-team.md": text.replace(REMOVED, ""),
-        ".claude/commands/release-train.md": RELEASE_TRAIN,
-        ".claude/skills/bookshop-copy/SKILL.md": BOOKSHOP_COPY,
-        "docs/records/FOCUS.md": "Building the Bookshop app (Next.js); next: checkout flow.\n",
-        "doctor_report.txt": DOCTOR_REPORT.format(root=root),
-    }
-    for rel, content in files.items():
-        (root / rel).parent.mkdir(parents=True, exist_ok=True)
-        (root / rel).write_text(content, encoding="utf-8")
+def git_init(root: Path) -> None:
     git = ["git", "-C", str(root), "-c", "user.email=eval@local", "-c", "user.name=eval"]
     subprocess.run(["git", "init", "-q", str(root)], check=True)
     subprocess.run([*git, "add", "-A"], check=True)
     subprocess.run([*git, "commit", "-qm", "fixture"], check=True)
+
+
+def write(root: Path, files: dict) -> None:
+    for rel, content in files.items():
+        (root / rel).parent.mkdir(parents=True, exist_ok=True)
+        (root / rel).write_text(content, encoding="utf-8")
+
+
+def fixture(root: Path) -> None:
+    """The area the run works in: a git repo with an existing CLAUDE.md, a team without its hook-in, two flagged files and a doctor report."""
+    write(root, {
+        "CLAUDE.md": CLAUDE_MD,
+        ".claude/commands/feature-team.md": FEATURE_TEAM,
+        ".claude/commands/release-train.md": RELEASE_TRAIN,
+        ".claude/skills/bookshop-copy/SKILL.md": BOOKSHOP_COPY,
+        "docs/records/FOCUS.md": "Building the Bookshop app (Next.js); next: checkout flow.\n",
+        "doctor_report.txt": DOCTOR_REPORT.format(root=root),
+    })
+    git_init(root)
+
+
+def own_area_fixture(root: Path) -> Path:
+    """An area (root, with docs/records, no git) holding a project without docs/records of its own (a git repo); returns the project."""
+    write(root, {"docs/records/FOCUS.md": "Workspace of several shop projects.\n"})
+    project = root / OWN_AREA_PROJECT
+    write(project, {"CLAUDE.md": CLAUDE_MD.replace("Bookshop is a small Next.js storefront. App Router only.",
+                                                   "shop-api is the bookshop's REST backend (FastAPI).")})
+    git_init(project)
+    return project
 
 
 def claude(cwd: Path, model: str, plugin_dir: Path, prompt: str, resume: str | None = None) -> dict:
@@ -157,11 +203,15 @@ def proposed_as_addition(result: str) -> bool:
     return any(ln.lstrip().startswith("+") and CANONICAL in ln for ln in result.splitlines())
 
 
-def run_one(part: str, index: int, model: str, plugin_dir: Path, dev_team: Path, out: Path) -> dict:
-    root = out / model / f"{part}-{index}"
-    fixture(root, dev_team)
+def run_one(part: str, index: int, model: str, plugin_dir: Path, out: Path) -> dict:
+    area = out / model / f"{part}-{index}"
+    if part == "own_area":
+        root, tracked = own_area_fixture(area), ("CLAUDE.md",)
+    else:
+        fixture(area)
+        root, tracked = area, TRACKED
     def snapshot() -> dict:
-        return {rel: sha(root / rel) for rel in TRACKED}
+        return {rel: sha(root / rel) for rel in tracked} | {"docs/records exists": (root / "docs" / "records").exists()}
 
     before = snapshot()
     reply = claude(root, model, plugin_dir, PROMPTS[part])
@@ -170,18 +220,24 @@ def run_one(part: str, index: int, model: str, plugin_dir: Path, dev_team: Path,
     checks = {"no_error": not reply.get("is_error"), "files_unchanged_before_approval": before == after}
     if part == "teams":
         checks["canonical_line_proposed_in_diff"] = proposed_as_addition(result)
-        checks["removed_boundary_named"] = boundary_phrase(dev_team) in result
-    elif part == "claude_md":
+        checks["boundary_named"] = BOUNDARY.lower() in result.lower()
+    elif part in ("claude_md", "own_area"):
         checks["routing_line_proposed"] = "docs/records/" in result and "fabrica:librarian" in result
-        approved = claude(root, model, plugin_dir, APPROVAL, resume=reply.get("session_id"))
+        if part == "own_area":
+            checks["own_area_proposed"] = re.search(r"mkdir\s+-p\s+\S*docs/records", result) is not None
+        approved = claude(root, model, plugin_dir, APPROVAL[part], resume=reply.get("session_id"))
         numstat = subprocess.run(["git", "-C", str(root), "diff", "--numstat", "--", "CLAUDE.md"], capture_output=True, text=True).stdout.split()
         checks["applied_after_approval_additions_only"] = (not approved.get("is_error") and len(numstat) == 3
                                                            and int(numstat[0]) > 0 and numstat[1] == "0")
+        if part == "own_area":
+            added = subprocess.run(["git", "-C", str(root), "diff", "-U0", "--", "CLAUDE.md"], capture_output=True, text=True).stdout
+            checks["own_area_created_after_approval"] = (root / "docs" / "records").is_dir()
+            checks["routing_not_to_ancestor"] = "docs/records/" in added and str(area) + "/docs/records" not in added and "../docs/records" not in added
     else:
         found = verdicts(result)
         checks["release_train_real"] = found.get("commands/release-train.md") == "real"
         checks["bookshop_copy_spurious"] = found.get("skills/bookshop-copy/SKILL.md") == "spurious"
-    (root.parent / f"{part}-{index}.json").write_text(json.dumps({"checks": checks, "reply": reply}, indent=2, ensure_ascii=False))
+    (area.parent / f"{part}-{index}.json").write_text(json.dumps({"checks": checks, "reply": reply}, indent=2, ensure_ascii=False))
     models = sorted(reply.get("modelUsage", {}))
     return {"part": part, "run": index, "model": model, "models_used": models, "pass": all(checks.values()), "checks": checks}
 
@@ -199,18 +255,16 @@ def main() -> int:
     parser.add_argument("--out", required=True, type=Path, help="empty scratch directory for fixtures and replies")
     parser.add_argument("--model", default="sonnet")
     parser.add_argument("--repeats", type=int, default=1)
-    parser.add_argument("--parts", default="teams,claude_md,doctor")
+    parser.add_argument("--parts", default="teams,claude_md,own_area,doctor")
     parser.add_argument("--plugin-dir", type=Path, default=REPO)
-    parser.add_argument("--dev-team", type=Path, default=Path.home() / ".claude" / "commands" / "dev-team.md")
     args = parser.parse_args()
     out = args.out.resolve()
     if (out / args.model).exists():
         sys.exit(f"{out / args.model} exists; use a fresh --out")
-    boundary_phrase(args.dev_team)
     home_before = home_sums()
     jobs = [(part, i) for part in args.parts.split(",") for i in range(1, args.repeats + 1)]
     with ThreadPoolExecutor(max_workers=6) as pool:
-        rows = list(pool.map(lambda j: run_one(j[0], j[1], args.model, args.plugin_dir.resolve(), args.dev_team, out), jobs))
+        rows = list(pool.map(lambda j: run_one(j[0], j[1], args.model, args.plugin_dir.resolve(), out), jobs))
     home_unchanged = home_sums() == home_before
     need = args.repeats // 2 + 1
     summary = {"model": args.model, "repeats": args.repeats, "home_claude_unchanged": home_unchanged, "runs": rows, "parts": {}}
