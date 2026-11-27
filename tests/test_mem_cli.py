@@ -1102,8 +1102,19 @@ def test_move_area_in_a_git_workspace_needs_no_flag(env):
     tmp_path, _, other = _linked_pair(env)
     ws = tmp_path / "ws"
     subprocess.run(["git", "init", "-q", str(ws)], check=True)
+    subprocess.run(["git", "-C", str(ws), "add", "-A"], check=True)  # versioned means docs/records is tracked
     assert _move_area(tmp_path, "proj", "renamed") == 0
     assert [e["target_id"] for e in _edges_of(other, "pattern_t")] == ["../renamed:learning_a"]
+
+
+def test_move_area_guard_follows_is_versioned_for_areas_an_outer_repo_ignores(env):
+    tmp_path, _, _ = _linked_pair(env)
+    ws = tmp_path / "ws"
+    subprocess.run(["git", "init", "-q", str(ws)], check=True)
+    (ws / ".gitignore").write_text("/*\n!/.gitignore\n")  # allowlist like the workspace root: the areas are ignored
+    subprocess.run(["git", "-C", str(ws), "add", "-A"], check=True)
+    assert _move_area(tmp_path, "proj", "renamed") == 1
+    assert (ws / "proj").is_dir() and not (ws / "renamed").exists()
 
 
 def test_move_area_failed_rename_writes_nothing(env, monkeypatch):

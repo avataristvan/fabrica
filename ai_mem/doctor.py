@@ -20,6 +20,7 @@ from ai_mem.doctor_docs import collect_docs, render_docs, render_not_concluded
 from ai_mem.doctor_sources import collect_sources
 from ai_mem.hooks import DOCTOR_STAMP, RETRO_LOG, state_dir
 from ai_mem.infrastructure.adr_paths import focus_path, write_atomic
+from ai_mem.infrastructure.area_relocation import is_versioned
 from ai_mem.infrastructure.areas import Area, discover_areas, find_area, resolve_ref
 from ai_mem.records_lint import Code, RawRecord, check_docs, edge_targets, git_output, lint_records, read_area
 
@@ -258,7 +259,7 @@ def collect(areas: list[Area]) -> dict:
         records = scans[area.root]
         findings = lint_records(area, records) + check_docs(area)
         toplevel = _toplevel(area.root)
-        versioned = toplevel is not None
+        versioned = is_versioned(area)
         roots = [area.root, *([toplevel] if toplevel else [])]
         tokens = _index_tokens(area)
         fixable_files = sorted({f.file.relative_to(area.records_dir).as_posix() for f in findings if f.fixable and f.code not in _INDEX_CODES})
