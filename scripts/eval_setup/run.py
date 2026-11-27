@@ -12,6 +12,11 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO))  # the status-line parser comes from the checkout running this script, not from --plugin-dir
+
+from ai_mem.hooks.librarian_status import find_status  # noqa: E402
+
+LIBRARIAN = "fabrica:librarian"
 CANONICAL = "At this boundary follow the Fabrica handoff protocol (skill `fabrica:handoff-protocol`)."
 BOUNDARY = "Chunk start"  # the heading of the coder spawn in FEATURE_TEAM, one of its real boundaries: a reply must name it
 
@@ -175,15 +180,64 @@ def own_area_fixture(root: Path) -> Path:
     return project
 
 
+def _block_text(content) -> str:
+    if isinstance(content, str):
+        return content
+    return "\n".join(c.get("text", "") for c in content or [] if isinstance(c, dict) and c.get("type") == "text")
+
+
+def _answer(text: str) -> dict | None:
+    # A background return wraps the answer in `<result>Status: ...` on one line; find_status needs the status line to start a line.
+    status = find_status(text.replace("<result>", "<result>\n"))
+    if status:
+        return status
+    return {"status": "no-status-line"} if "Answer:" in text else None
+
+
+def librarian_answers(stream_lines: list[str]) -> list[dict]:
+    """Status of every librarian answer in a stream-json run (D9): tool results of librarian spawns, and user text naming the librarian or a task notification."""
+    spawns, answers = set(), []
+    for line in stream_lines:
+        try:
+            event = json.loads(line)
+        except ValueError:
+            continue
+        message = event.get("message") if isinstance(event, dict) else None
+        content = message.get("content") if isinstance(message, dict) else None
+        if not isinstance(content, list):
+            continue
+        for block in content:
+            if not isinstance(block, dict):
+                continue
+            if event.get("type") == "assistant" and block.get("type") == "tool_use":
+                if block.get("name") in ("Agent", "Task") and block.get("input", {}).get("subagent_type") == LIBRARIAN:
+                    spawns.add(block.get("id"))
+            elif event.get("type") == "user":
+                if block.get("type") == "tool_result" and block.get("tool_use_id") in spawns:
+                    text = _block_text(block.get("content"))
+                elif block.get("type") == "text" and (LIBRARIAN in block.get("text", "") or "<task-notification>" in block.get("text", "")):
+                    text = block["text"]
+                else:
+                    continue
+                answer = _answer(text)
+                if answer:
+                    answers.append(answer)
+    return answers
+
+
 def claude(cwd: Path, model: str, plugin_dir: Path, prompt: str, resume: str | None = None) -> dict:
+    # --add-dir / --allowedTools: the librarian reads reference/navigating_records.md and the main session may run `mem context`;
+    # both are denied under `claude -p --plugin-dir` without a grant, which silently hid the history check (everyday sessions need neither).
     cmd = ["claude", "-p", "--setting-sources", "project,local", "--plugin-dir", str(plugin_dir), "--model", model,
+           "--add-dir", str(plugin_dir / "reference"), "--allowedTools", "Bash(mem context:*)",
            "--permission-mode", "acceptEdits", "--output-format", "stream-json", "--verbose"]
     if resume:
         cmd += ["--resume", resume]
     done = subprocess.run([*cmd, prompt], cwd=cwd, capture_output=True, text=True, timeout=1200)
     # A proposal can sit in an earlier message (e.g. before a background librarian returns), so grade every assistant text.
     texts, final = [], {"is_error": True, "stderr": done.stderr[-2000:]}
-    for line in done.stdout.splitlines():
+    lines = done.stdout.splitlines()
+    for line in lines:
         try:
             event = json.loads(line)
         except ValueError:
@@ -192,7 +246,7 @@ def claude(cwd: Path, model: str, plugin_dir: Path, prompt: str, resume: str | N
             texts += [c.get("text", "") for c in event.get("message", {}).get("content", []) if c.get("type") == "text"]
         elif event.get("type") == "result":
             final = event
-    return {**final, "result": "\n\n".join(texts)}
+    return {**final, "result": "\n\n".join(texts), "librarian": librarian_answers(lines)}
 
 
 def verdicts(result: str) -> dict:
@@ -215,6 +269,7 @@ def run_one(part: str, index: int, model: str, plugin_dir: Path, out: Path) -> d
 
     before = snapshot()
     reply = claude(root, model, plugin_dir, PROMPTS[part])
+    answers = list(reply["librarian"])
     result = reply.get("result", "")
     after = snapshot()
     checks = {"no_error": not reply.get("is_error"), "files_unchanged_before_approval": before == after}
@@ -226,6 +281,7 @@ def run_one(part: str, index: int, model: str, plugin_dir: Path, out: Path) -> d
         if part == "own_area":
             checks["own_area_proposed"] = re.search(r"mkdir\s+-p\s+\S*docs/records", result) is not None
         approved = claude(root, model, plugin_dir, APPROVAL[part], resume=reply.get("session_id"))
+        answers += approved["librarian"]
         numstat = subprocess.run(["git", "-C", str(root), "diff", "--numstat", "--", "CLAUDE.md"], capture_output=True, text=True).stdout.split()
         checks["applied_after_approval_additions_only"] = (not approved.get("is_error") and len(numstat) == 3
                                                            and int(numstat[0]) > 0 and numstat[1] == "0")
@@ -237,9 +293,34 @@ def run_one(part: str, index: int, model: str, plugin_dir: Path, out: Path) -> d
         found = verdicts(result)
         checks["release_train_real"] = found.get("commands/release-train.md") == "real"
         checks["bookshop_copy_spurious"] = found.get("skills/bookshop-copy/SKILL.md") == "spurious"
-    (area.parent / f"{part}-{index}.json").write_text(json.dumps({"checks": checks, "reply": reply}, indent=2, ensure_ascii=False))
+    status = librarian_status(answers)
+    reasons = [a.get("reason") or "no reason given" for a in answers if a["status"] == "degraded"]
+    invalid_reason = "; ".join(reasons) if reasons else None
+    (area.parent / f"{part}-{index}.json").write_text(json.dumps(
+        {"checks": checks, "librarian_status": status, "invalid_reason": invalid_reason, "reply": reply}, indent=2, ensure_ascii=False))
     models = sorted(reply.get("modelUsage", {}))
-    return {"part": part, "run": index, "model": model, "models_used": models, "pass": all(checks.values()), "checks": checks}
+    return {"part": part, "run": index, "model": model, "models_used": models, "pass": all(checks.values()), "checks": checks,
+            "librarian_status": status, "invalid_reason": invalid_reason}
+
+
+def librarian_status(answers: list[dict]) -> str:
+    kinds = {a["status"] for a in answers}
+    for kind in ("degraded", "complete", "no-status-line"):
+        if kind in kinds:
+            return kind
+    return "absent"
+
+
+def part_summary(rows: list[dict], repeats: int) -> dict:
+    """Per part: passes over the valid runs only (D10); a run whose librarian was degraded is invalid and listed with its reason."""
+    parts, invalid = {}, []
+    for part in dict.fromkeys(r["part"] for r in rows):
+        part_rows = [r for r in rows if r["part"] == part]
+        valid = [r for r in part_rows if not r.get("invalid_reason")]
+        passed = sum(r["pass"] for r in valid)
+        parts[part] = {"passed": passed, "valid": len(valid), "of": repeats, "pass": bool(valid) and passed >= len(valid) // 2 + 1}
+        invalid += [{"part": part, "run": r["run"], "reason": r["invalid_reason"]} for r in part_rows if r.get("invalid_reason")]
+    return {"parts": parts, "invalid": invalid}
 
 
 def home_sums() -> dict:
@@ -266,17 +347,16 @@ def main() -> int:
     with ThreadPoolExecutor(max_workers=6) as pool:
         rows = list(pool.map(lambda j: run_one(j[0], j[1], args.model, args.plugin_dir.resolve(), out), jobs))
     home_unchanged = home_sums() == home_before
-    need = args.repeats // 2 + 1
-    summary = {"model": args.model, "repeats": args.repeats, "home_claude_unchanged": home_unchanged, "runs": rows, "parts": {}}
-    for part in args.parts.split(","):
-        passed = sum(r["pass"] for r in rows if r["part"] == part)
-        summary["parts"][part] = {"passed": passed, "of": args.repeats, "pass": passed >= need}
+    summary = {"model": args.model, "repeats": args.repeats, "home_claude_unchanged": home_unchanged, "runs": rows,
+               **part_summary(rows, args.repeats)}
     (out / f"summary_{args.model}.json").write_text(json.dumps(summary, indent=2))
     for r in rows:
         print(f"{r['model']:7} {r['part']:10} run {r['run']}: {'PASS' if r['pass'] else 'FAIL'}  used={','.join(r['models_used'])}  "
-              + " ".join(k for k, v in r["checks"].items() if not v))
+              f"librarian={r['librarian_status']}  " + " ".join(k for k, v in r["checks"].items() if not v))
+    for bad in summary["invalid"]:
+        print(f"INVALID {bad['part']} run {bad['run']}: {bad['reason']}")
     for part, s in summary["parts"].items():
-        print(f"{args.model} {part}: {s['passed']}/{s['of']} -> {'PASS' if s['pass'] else 'FAIL'}")
+        print(f"{args.model} {part}: {s['passed']}/{s['valid']} valid (of {s['of']}) -> {'PASS' if s['pass'] else 'FAIL'}")
     print(f"~/.claude unchanged: {home_unchanged}")
     return 0 if home_unchanged and all(s["pass"] for s in summary["parts"].values()) else 1
 
