@@ -1,7 +1,7 @@
 type: user
 topic: architecture
 perspective: user
-created: 1795819309.98388
+created: 1795819480.413233
 cue: I question whether a Fabrica mechanism is still needed with a newer model, or I am asked why Fabrica exists.
 ---
 
