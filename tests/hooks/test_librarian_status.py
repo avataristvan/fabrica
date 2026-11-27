@@ -33,7 +33,7 @@ def test_degraded_is_a_system_message_without_decision() -> None:
 
 
 def test_degraded_text_is_capped() -> None:
-    out = ls.handle(_event("Status: degraded (" + "r" * 5000 + "), areas: /x"))
+    out = ls.handle(_event("Status: degraded (" + "r" * 1500 + "), areas: /x"))
     assert len(out["systemMessage"]) < 1000
 
 

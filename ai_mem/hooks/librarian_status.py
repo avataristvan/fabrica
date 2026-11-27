@@ -28,7 +28,7 @@ _MISSING_REASON = (
 
 
 def _match(line: str) -> dict | None:
-    match = _STATUS.match(line[:_LINE_LIMIT])  # the cap bounds the regex's backtracking on a hostile line
+    match = _STATUS.match(line) if len(line) <= _LINE_LIMIT else None  # bounds the regex's backtracking on a hostile line
     if not match:
         return None
     degraded = match.group("status").lower().startswith("degraded")
