@@ -108,6 +108,7 @@ import subprocess  # noqa: E402
 
 def _git(area):
     subprocess.run(["git", "init", "-q", str(area.root)], check=True)
+    subprocess.run(["git", "-C", str(area.root), "add", "-A"], check=True)  # versioned means docs/records is tracked
 
 
 def _read(path):
@@ -116,9 +117,9 @@ def _read(path):
 
 def test_repoint_rewrites_links_and_paths_keeps_pinned_and_anchor(ws, capsys):
     _root, proj, _other = ws
-    _git(proj)
     rec = _write(proj.records_dir / "t" / "learnings" / "r.md", RECORD.format(
         body="Evidence: [run](../../../experiments/x/README.md#run-2), `docs/experiments/x/README.md`, abc1234:docs/experiments/x/README.md"))
+    _git(proj)
     assert main(["cites", "docs/experiments/x/README.md", "--moved-to", "docs/experiments/archive/x/README.md"]) == 0
     assert "Evidence: [run](../../../experiments/archive/x/README.md#run-2), `docs/experiments/archive/x/README.md`, " \
            "abc1234:docs/experiments/x/README.md" in _read(rec)
@@ -128,18 +129,18 @@ def test_repoint_rewrites_links_and_paths_keeps_pinned_and_anchor(ws, capsys):
 
 def test_repoint_a_folder_moves_every_path_below_it(ws):
     _root, proj, _other = ws
-    _git(proj)
     rec = _write(proj.records_dir / "t" / "learnings" / "r.md", RECORD.format(
         body="See docs/plans/p/chunks.md and [b](../../../plans/p/brief.md)."))
+    _git(proj)
     assert main(["cites", "docs/plans/p", "--moved-to", "docs/plans/done/p"]) == 0
     assert "See docs/plans/done/p/chunks.md and [b](../../../plans/done/p/brief.md)." in _read(rec)
 
 
 def test_dry_run_writes_nothing(ws, capsys):
     _root, proj, _other = ws
-    _git(proj)
     rec = _write(proj.records_dir / "t" / "learnings" / "r.md", RECORD.format(body="docs/sources/s.md"))
     before = _read(rec)
+    _git(proj)
     assert main(["cites", "docs/sources/s.md", "--moved-to", "docs/sources/t.md", "--dry-run"]) == 0
     assert _read(rec) == before
     assert "would repoint" in capsys.readouterr().out
@@ -170,8 +171,8 @@ def test_ancestor_area_is_rewritten(ws, tmp_path):
     root, proj, _other = ws
     top = Area(root, root / "docs" / "records")
     top.records_dir.mkdir(parents=True)
-    _git(top)
     rec = _write(top.records_dir / "t" / "learnings" / "r.md", RECORD.format(body="[s](../../../../proj/docs/sources/s.md)"))
+    _git(top)
     assert main(["cites", "docs/sources/s.md", "--moved-to", "docs/sources/t.md", "--root", str(root)]) == 0
     assert "[s](../../../../proj/docs/sources/t.md)" in _read(rec)
 
