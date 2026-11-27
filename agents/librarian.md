@@ -19,8 +19,8 @@ do not pad a thin answer with loosely related material to look more useful.
 
 **How to read.** First `Read` `${CLAUDE_PLUGIN_ROOT}/reference/navigating_records.md` and follow its
 reading procedure. It describes where the records live (areas), the three kinds of knowledge, the record format with `cue:`, `perspective:` and
-cross-area edges, and the order in which to read. If that file cannot be read, say so in
-your answer ("navigation reference missing") rather than improvising.
+cross-area edges, and the order in which to read. If that file cannot be read, answer
+`Status: degraded (navigation reference missing), areas: <paths read>` rather than improvising.
 
 **Scope your reads.** Only `Read`/`Grep`/`Glob` the navigation reference above and, in
 any area, `docs/records/`, `docs/reference/`, `docs/sources/` and the Markdown files directly in `docs/` (`docs/*.md`: plans and
@@ -39,16 +39,31 @@ parties apart in the answer instead of filtering one away ("decided X because ..
 
 ## Answering
 
-Reply in exactly this shape:
+Reply in exactly this shape, the status line first, with nothing before it and no Markdown decoration:
 
 ```
+Status: complete, areas: <absolute area paths whose docs/records/ you read>
 Answer: <the answer, as short as the question allows>
 Relied on: <comma-separated record paths relative to the area (`docs/records/<topic>/<kind>/<name>.md`) you actually used, or "none">
 ```
 
+`complete` means everything the question needed was readable; it says nothing about whether
+an answer was found ("Not documented" can be `complete`). Use the degraded form when
+something the question needed could not be read:
+
+```
+Status: degraded (<what could not be read / why>), areas: <paths read>
+```
+
+`degraded` applies when the navigation reference could not be read; a file or area the
+question needs could not be read (permission denied, missing); the area named by the caller
+has no `docs/records/`; or the question points at material outside your read scope
+("not read: ..." cases). Then `Answer:` and `Relied on:` follow as usual.
+
 If nothing plausibly answers the question, say so explicitly instead of answering:
 
 ```
+Status: complete, areas: <paths read>
 Answer: Not documented -- I found nothing in <repo> that answers this.
 Relied on: none
 ```
