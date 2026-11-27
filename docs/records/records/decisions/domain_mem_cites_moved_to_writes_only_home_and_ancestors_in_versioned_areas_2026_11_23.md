@@ -15,3 +15,4 @@ Scope: `mem cites --moved-to` (`mem_cli._repoint_citations`, commit e9e0588).
 - related: [domain_archivist_writes_home_and_ancestors_only_2026_10_23](../../architecture/decisions/domain_archivist_writes_home_and_ancestors_only_2026_10_23.md)
 - related: [pattern_batch_referrer_rewrite_needs_versioned_areas_2026_10_12](pattern_batch_referrer_rewrite_needs_versioned_areas_2026_10_12.md)
 - related: [learning_bulk_change_bypassing_mem_needs_backup_first_2026_11_02](../../workflow/learnings/learning_bulk_change_bypassing_mem_needs_backup_first_2026_11_02.md)
+- related: [domain_area_is_versioned_only_if_records_are_tracked_2026_11_27](domain_area_is_versioned_only_if_records_are_tracked_2026_11_27.md)

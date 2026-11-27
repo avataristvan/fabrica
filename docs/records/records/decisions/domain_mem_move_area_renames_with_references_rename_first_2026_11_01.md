@@ -15,3 +15,4 @@ Scope: area and repo folder renames. Evidence: edaebd7; verified on a copy of th
 - derived_from: [learning_area_move_invalidates_relative_edges_and_editable_install_2026_10_23](../learnings/learning_area_move_invalidates_relative_edges_and_editable_install_2026_10_23.md)
 - related: [learning_lint_and_doctor_check_edge_fields_only_body_ids_go_stale_2026_10_31](../learnings/learning_lint_and_doctor_check_edge_fields_only_body_ids_go_stale_2026_10_31.md)
 - related: [learning_folder_rename_orphans_linked_worktrees_run_git_worktree_repair_2026_10_31](../../workflow/learnings/learning_folder_rename_orphans_linked_worktrees_run_git_worktree_repair_2026_10_31.md)
+- related: [domain_area_is_versioned_only_if_records_are_tracked_2026_11_27](domain_area_is_versioned_only_if_records_are_tracked_2026_11_27.md)

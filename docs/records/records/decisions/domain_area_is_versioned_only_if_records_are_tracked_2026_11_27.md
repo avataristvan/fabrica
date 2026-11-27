@@ -1,0 +1,18 @@
+type: domain
+topic: records
+perspective: the-coder
+created: 1795819850.432304
+cue: You rely on "is this area under git" (undo guard, doctor flag) and the area sits in a repo that ignores or does not track its docs/records.
+---
+
+Decision: An area counts as versioned only if its docs/records is really tracked: inside a git work tree, `docs/records` not ignored (`git check-ignore`), and at least one file listed by `git ls-files -- docs/records`. The single rule is `is_versioned(area)` in `ai_mem/infrastructure/area_relocation.py`; `mem doctor` (versioned flag), `mem move-area` and `mem cites --moved-to` (no-undo guard) all use it.
+Why: The old check trusted any enclosing repo (`git rev-parse --show-toplevel`). Once the workspace root went under local git with an allowlist .gitignore (2026-11-27), project areas without their own git (ExoDeck-project, filmproduction, ...) counted as versioned although ignored: the guard was skipped and doctor stopped listing them. Repos that ignore their docs/records were already misjudged before.
+Scope: Limit: staged-only files count as versioned (ls-files reads the index). Evidence: merge f40c88a, tests/test_is_versioned.py.
+
+## Edges
+
+- related: [pattern_batch_referrer_rewrite_needs_versioned_areas_2026_10_12](pattern_batch_referrer_rewrite_needs_versioned_areas_2026_10_12.md)
+- related: [domain_mem_cites_moved_to_writes_only_home_and_ancestors_in_versioned_areas_2026_11_23](domain_mem_cites_moved_to_writes_only_home_and_ancestors_in_versioned_areas_2026_11_23.md)
+- related: [learning_bulk_change_bypassing_mem_needs_backup_first_2026_11_02](../../workflow/learnings/learning_bulk_change_bypassing_mem_needs_backup_first_2026_11_02.md)
+- related: [domain_mem_move_area_renames_with_references_rename_first_2026_11_01](domain_mem_move_area_renames_with_references_rename_first_2026_11_01.md)
+- related: [learning_git_init_on_parent_folder_changes_versioned_check_of_nested_projects_2026_11_27](../../../../../../docs/records/tooling/learnings/learning_git_init_on_parent_folder_changes_versioned_check_of_nested_projects_2026_11_27.md)

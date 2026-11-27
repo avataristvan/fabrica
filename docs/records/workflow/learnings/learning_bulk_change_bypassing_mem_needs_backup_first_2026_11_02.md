@@ -12,3 +12,4 @@ Evidence: backup of the 74 deleted todos in ~/.local/share/ai-mem.bak-todos-2026
 ## Edges
 
 - related: [domain_mem_cites_moved_to_writes_only_home_and_ancestors_in_versioned_areas_2026_11_23](../../records/decisions/domain_mem_cites_moved_to_writes_only_home_and_ancestors_in_versioned_areas_2026_11_23.md)
+- related: [domain_area_is_versioned_only_if_records_are_tracked_2026_11_27](../../records/decisions/domain_area_is_versioned_only_if_records_are_tracked_2026_11_27.md)
