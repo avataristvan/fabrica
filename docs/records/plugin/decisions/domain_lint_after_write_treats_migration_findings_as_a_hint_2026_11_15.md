@@ -13,3 +13,4 @@ Evidence: aee0f7c:docs/plans/documentation-map/chunks.md (P0); ai_mem/hooks/lint
 ## Edges
 
 - derived_from: [learning_record_format_change_needs_rollout_plan_per_area_2026_11_05](../learnings/learning_record_format_change_needs_rollout_plan_per_area_2026_11_05.md)
+- related: [domain_librarian_status_hook_blocks_once_on_missing_line_never_on_degraded_2026_11_27](domain_librarian_status_hook_blocks_once_on_missing_line_never_on_degraded_2026_11_27.md)

@@ -36,3 +36,4 @@ Addendum 2026-10-31, in effect (done in 3c64e27, pushed): the clause "the migrat
 - supersedes: [pattern_persistence_migration_bypasses_mcp](../../workflow/decisions/pattern_persistence_migration_bypasses_mcp.md)
 - supersedes: [learning_autoinject_disable_never_took_effect_2026_09_13](../learnings/learning_autoinject_disable_never_took_effect_2026_09_13.md)
 - supersedes: [learning_pretool_push_dominated_context_footprint_2026_09_12](../learnings/learning_pretool_push_dominated_context_footprint_2026_09_12.md)
+- related: [domain_external_installation_check_dropped_tag_is_the_path_2026_11_27](domain_external_installation_check_dropped_tag_is_the_path_2026_11_27.md)

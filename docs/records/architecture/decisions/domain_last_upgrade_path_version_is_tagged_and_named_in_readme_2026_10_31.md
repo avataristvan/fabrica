@@ -14,3 +14,4 @@ Evidence: tag v1-last-upgrade-path; README.md "Upgrading from the earlier versio
 
 - related: [domain_cutover_removed_mcp_server_and_chroma_stack_2026_10_12](domain_cutover_removed_mcp_server_and_chroma_stack_2026_10_12.md)
 - related: [domain_repo_renamed_fabrica_folder_and_plugin_stay_2026_10_15](domain_repo_renamed_fabrica_folder_and_plugin_stay_2026_10_15.md)
+- related: [domain_external_installation_check_dropped_tag_is_the_path_2026_11_27](domain_external_installation_check_dropped_tag_is_the_path_2026_11_27.md)

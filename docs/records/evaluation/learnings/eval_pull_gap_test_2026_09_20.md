@@ -52,3 +52,4 @@ pseudonymised for publication, 2026-10-11
 - related: [eval_seniority_main_run_result_2026_10_18](eval_seniority_main_run_result_2026_10_18.md)
 - related: [pattern_status_markers_rot_in_memory](../../workflow/decisions/pattern_status_markers_rot_in_memory.md)
 - related: [learning_recall_moment_missed_librarian_asked_only_at_start_2026_10_23](learning_recall_moment_missed_librarian_asked_only_at_start_2026_10_23.md)
+- related: [domain_setup_eval_degraded_librarian_run_is_invalid_not_rerun_2026_11_27](../decisions/domain_setup_eval_degraded_librarian_run_is_invalid_not_rerun_2026_11_27.md)

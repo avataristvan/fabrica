@@ -14,3 +14,4 @@ Evidence: This session (2026-10-31), the coder's chunk start. The rule that foll
 - related: [learning_recall_at_boundaries_stopped_a_destructive_change_across_sessions_2026_10_31](../../architecture/learnings/learning_recall_at_boundaries_stopped_a_destructive_change_across_sessions_2026_10_31.md)
 - related: [domain_librarian_at_review_handoff_2026_10_10](../../retrieval/decisions/domain_librarian_at_review_handoff_2026_10_10.md)
 - related: [learning_recall_moment_missed_librarian_asked_only_at_start_2026_10_23](../../evaluation/learnings/learning_recall_moment_missed_librarian_asked_only_at_start_2026_10_23.md)
+- related: [domain_librarian_status_reaction_rule_lives_once_in_handoff_protocol_2026_11_27](../../plugin/decisions/domain_librarian_status_reaction_rule_lives_once_in_handoff_protocol_2026_11_27.md)

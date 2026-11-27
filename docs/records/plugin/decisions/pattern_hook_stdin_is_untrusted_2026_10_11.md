@@ -16,3 +16,4 @@ Evidence: ai_mem/hooks/{__init__,reflect_reminder,retro_check}.py and the doctor
 - related: [learning_glob_id_injection_missed_by_review_2026_10_04](../../architecture/learnings/learning_glob_id_injection_missed_by_review_2026_10_04.md)
 - related: [pattern_untrusted_json_catch_recursionerror_2026_10_11](pattern_untrusted_json_catch_recursionerror_2026_10_11.md)
 - related: [domain_hooks_enforce_that_roles_decide_how_2026_10_10](../../architecture/decisions/domain_hooks_enforce_that_roles_decide_how_2026_10_10.md)
+- related: [domain_librarian_status_hook_blocks_once_on_missing_line_never_on_degraded_2026_11_27](domain_librarian_status_hook_blocks_once_on_missing_line_never_on_degraded_2026_11_27.md)

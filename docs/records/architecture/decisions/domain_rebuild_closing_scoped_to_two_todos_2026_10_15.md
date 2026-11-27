@@ -2,6 +2,7 @@ type: domain
 topic: architecture
 perspective: user
 created: 1792061273.883129
+valid_until: 1795791475.155492
 cue: You are asked what is still needed to call the rebuild done, or you pick the next todo.
 ---
 
@@ -12,3 +13,4 @@ Scope: the choice of the next todo and the statement "rebuild done". Follows dom
 ## Edges
 
 - supersedes: [domain_rebuild_closing_scoped_to_three_todos_2026_10_15](domain_rebuild_closing_scoped_to_three_todos_2026_10_15.md)
+- superseded_by: [domain_external_installation_check_dropped_tag_is_the_path_2026_11_27](domain_external_installation_check_dropped_tag_is_the_path_2026_11_27.md)

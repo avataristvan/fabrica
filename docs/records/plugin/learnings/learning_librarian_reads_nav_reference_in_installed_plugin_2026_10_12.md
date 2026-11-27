@@ -12,3 +12,5 @@ Evidence: check after the setup chunk, 2026-10-12; answers the closed todo todo_
 ## Edges
 
 - related: [learning_plugin_mechanics_verified_claude_2_1_296_2026_10_12](learning_plugin_mechanics_verified_claude_2_1_296_2026_10_12.md)
+- related: [domain_librarian_answer_starts_with_machine_checkable_status_line_2026_11_27](../decisions/domain_librarian_answer_starts_with_machine_checkable_status_line_2026_11_27.md)
+- related: [learning_add_dir_plugin_reference_removes_librarian_nav_denial_in_claude_p_2026_11_27](learning_add_dir_plugin_reference_removes_librarian_nav_denial_in_claude_p_2026_11_27.md)

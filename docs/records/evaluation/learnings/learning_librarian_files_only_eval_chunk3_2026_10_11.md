@@ -14,3 +14,4 @@ Evidence: scripts/eval_librarian/files_only_2026_10_11.json; baseline [eval_libr
 - related: [eval_librarian_2026_09_26](eval_librarian_2026_09_26.md)
 - related: [learning_librarian_read_plan_and_handoff_outside_scope_2026_10_12](learning_librarian_read_plan_and_handoff_outside_scope_2026_10_12.md)
 - related: [domain_internal_material_judged_by_content_and_references_2026_10_31](../../records/decisions/domain_internal_material_judged_by_content_and_references_2026_10_31.md)
+- related: [domain_librarian_answer_starts_with_machine_checkable_status_line_2026_11_27](../../plugin/decisions/domain_librarian_answer_starts_with_machine_checkable_status_line_2026_11_27.md)

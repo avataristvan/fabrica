@@ -12,3 +12,4 @@ Scope: skills/handoff-protocol/SKILL.md line 42 (uncommitted 2026-11-23); builds
 ## Edges
 
 - related: [domain_archivist_write_threshold_2026_10_19](../../architecture/decisions/domain_archivist_write_threshold_2026_10_19.md)
+- related: [domain_librarian_status_reaction_rule_lives_once_in_handoff_protocol_2026_11_27](domain_librarian_status_reaction_rule_lives_once_in_handoff_protocol_2026_11_27.md)

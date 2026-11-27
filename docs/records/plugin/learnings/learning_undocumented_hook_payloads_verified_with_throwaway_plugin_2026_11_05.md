@@ -13,3 +13,4 @@ Evidence: ai_mem/hooks/focus_gate.py; the focus_gate row in docs/reference/hooks
 
 - related: [learning_plugin_mechanics_verified_claude_2_1_296_2026_10_12](learning_plugin_mechanics_verified_claude_2_1_296_2026_10_12.md)
 - related: [domain_focus_change_requires_reflect_hook_denies_focus_write_2026_11_15](../decisions/domain_focus_change_requires_reflect_hook_denies_focus_write_2026_11_15.md)
+- related: [learning_claude_p_plugin_dir_runs_showed_no_subagentstop_event_unconfirmed_2026_11_27](learning_claude_p_plugin_dir_runs_showed_no_subagentstop_event_unconfirmed_2026_11_27.md)

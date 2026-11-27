@@ -13,3 +13,4 @@ Scope: `ai_mem/hooks/retro_check.py` DEFAULT_ROLES, `.claude-plugin/plugin.json`
 
 - derived_from: [domain_agents_learn_environment_never_edit_external_2026_10_11](../../architecture/decisions/domain_agents_learn_environment_never_edit_external_2026_10_11.md)
 - related: [domain_plugin_renamed_fabrica_package_and_cli_keep_names_2026_10_31](../../architecture/decisions/domain_plugin_renamed_fabrica_package_and_cli_keep_names_2026_10_31.md)
+- related: [domain_librarian_status_hook_blocks_once_on_missing_line_never_on_degraded_2026_11_27](domain_librarian_status_hook_blocks_once_on_missing_line_never_on_degraded_2026_11_27.md)

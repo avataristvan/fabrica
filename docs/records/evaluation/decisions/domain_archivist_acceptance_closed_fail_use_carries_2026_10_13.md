@@ -12,3 +12,4 @@ Scope: scripts/eval_archivist/ (result.md, README.md as evidence). Open levers f
 ## Edges
 
 - related: [domain_archivist_who_what_how_2026_10_10](../../architecture/decisions/domain_archivist_who_what_how_2026_10_10.md)
+- related: [domain_setup_eval_degraded_librarian_run_is_invalid_not_rerun_2026_11_27](domain_setup_eval_degraded_librarian_run_is_invalid_not_rerun_2026_11_27.md)
