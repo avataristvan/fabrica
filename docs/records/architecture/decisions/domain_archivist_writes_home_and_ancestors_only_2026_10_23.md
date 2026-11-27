@@ -18,3 +18,4 @@ pseudonymised for publication, 2026-10-31
 - related: [domain_archivist_write_threshold_2026_10_19](domain_archivist_write_threshold_2026_10_19.md)
 - related: [domain_setup_gives_new_project_its_own_area_not_ancestor_2026_11_23](../../plugin/decisions/domain_setup_gives_new_project_its_own_area_not_ancestor_2026_11_23.md)
 - related: [domain_mem_cites_moved_to_writes_only_home_and_ancestors_in_versioned_areas_2026_11_23](../../records/decisions/domain_mem_cites_moved_to_writes_only_home_and_ancestors_in_versioned_areas_2026_11_23.md)
+- related: [domain_area_model_agent_experience_at_root_plugin_design_in_plugin_area_stack_by_language_2026_11_27](domain_area_model_agent_experience_at_root_plugin_design_in_plugin_area_stack_by_language_2026_11_27.md)

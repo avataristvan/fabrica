@@ -2,13 +2,13 @@ type: domain
 topic: plugin
 perspective: user
 created: 1795791442.607175
-cue: I am writing a skill or agent step that reacts to the librarian answer, or the librarian came back degraded or without a status line.
+cue: I am writing a skill or agent step that reacts to the librarian answer, or the librarian answer has no Areas read line or the wrong area.
 ---
 
-Decision: The reaction rule lives once, in skills/handoff-protocol/SKILL.md section 1 ("Reacting to the status line"). On degraded, a missing status line, or areas not matching the asked area: re-ask once if the cause may be transient, then tell the user and ask whether to continue without the history check. A complete status with "Not documented" means go on. skills/setup/SKILL.md only points to it.
-Why: One home for boundary rules; a failed librarian call is retried or reported before any edit, never worked around.
+Decision: The reaction rule lives once, in skills/handoff-protocol/SKILL.md section 1 ("Reacting to the areas line"). When the areas do not include the asked area, the line is missing, or `not read:` names something the question depends on: re-ask once if the cause may be transient, then tell the user and ask whether to continue without the history check. "Not documented" with a correct areas line means go on. skills/setup/SKILL.md only points to it.
+Why: One home for boundary rules; a failed librarian call is retried or reported before any edit, never worked around. Section was named "Reacting to the status line" until merge 0a09147 (degraded dropped, see the areas-read decision).
 Scope: every skill or team that asks the librarian.
-Evidence: merge 97c56eb. Decided in the briefing (user) and shaped in review.
+Evidence: merge 97c56eb, reworded in merge 0a09147. Decided in the briefing (user) and shaped in review.
 
 ## Edges
 

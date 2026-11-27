@@ -5,10 +5,10 @@ created: 1795791443.197253
 cue: I am changing the SubagentStop librarian_status hook or adding a hook that checks a subagent answer.
 ---
 
-Decision: The SubagentStop hook ai_mem.hooks.librarian_status blocks once when the status line is missing (stop_hook_active guard). A degraded status, or a line still missing after the retry, gets a user-visible systemMessage, never a block. It writes no state, acts only for agent_type fabrica:librarian, and counts a non-string message of the checked agent as a missing line, not as silence. Ratification pending (D2, planner/agent).
-Why: Retrying cannot fix an unreadable file, so blocking on degraded would only loop; a missing line may be a one-off lapse, so one retry is worth it.
+Decision: The SubagentStop hook ai_mem.hooks.librarian_status blocks once when the `Areas read:` line is missing (stop_hook_active guard). A line still missing after the retry gets a user-visible systemMessage, never a second block. It writes no state, acts only for agent_type fabrica:librarian, and counts a non-string message of the checked agent as a missing line, not as silence. Since 2026-11-27 (user) there is no degraded status to check; `not read:` is handled by the caller's reaction rule.
+Why: A missing line may be a one-off lapse, so one retry is worth it; blocking again would only loop. Retrying cannot fix an unreadable file, which is why that case was never a block.
 Scope: ai_mem/hooks/librarian_status.py.
-Evidence: ai_mem/hooks/librarian_status.py; docs/reference/hooks.md; merge 7892b3f.
+Evidence: ai_mem/hooks/librarian_status.py; docs/reference/hooks.md; merge 7892b3f; format change in merge 0a09147.
 
 ## Edges
 

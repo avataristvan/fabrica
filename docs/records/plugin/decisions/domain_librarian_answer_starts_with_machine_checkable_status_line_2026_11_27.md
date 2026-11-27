@@ -2,6 +2,7 @@ type: domain
 topic: plugin
 perspective: user
 created: 1795791441.442737
+valid_until: 1795817311.399267
 cue: I am changing the librarian's answer format or code that parses its first line (status, areas read).
 ---
 
@@ -14,3 +15,4 @@ Evidence: agents/librarian.md; merge 97c56eb.
 
 - related: [learning_librarian_reads_nav_reference_in_installed_plugin_2026_10_12](../learnings/learning_librarian_reads_nav_reference_in_installed_plugin_2026_10_12.md)
 - related: [learning_librarian_files_only_eval_chunk3_2026_10_11](../../evaluation/learnings/learning_librarian_files_only_eval_chunk3_2026_10_11.md)
+- superseded_by: [domain_librarian_answer_starts_with_areas_read_line_degraded_dropped_2026_11_27](domain_librarian_answer_starts_with_areas_read_line_degraded_dropped_2026_11_27.md)

@@ -21,3 +21,4 @@ pseudonymised for publication, 2026-10-11
 - supersedes: [arch_workspace_root_collection_naming](arch_workspace_root_collection_naming.md)
 - supersedes: [arch_expert_agent_collections](arch_expert_agent_collections.md)
 - related: [domain_setup_gives_new_project_its_own_area_not_ancestor_2026_11_23](../../plugin/decisions/domain_setup_gives_new_project_its_own_area_not_ancestor_2026_11_23.md)
+- related: [domain_area_model_agent_experience_at_root_plugin_design_in_plugin_area_stack_by_language_2026_11_27](domain_area_model_agent_experience_at_root_plugin_design_in_plugin_area_stack_by_language_2026_11_27.md)

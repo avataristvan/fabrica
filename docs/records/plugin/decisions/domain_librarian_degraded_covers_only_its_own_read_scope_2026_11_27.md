@@ -2,6 +2,7 @@ type: domain
 topic: plugin
 perspective: agent
 created: 1795791442.027521
+valid_until: 1795817312.365693
 cue: I am deciding which librarian answers count as degraded, e.g. when asked about code, CLAUDE.md or a doctor report.
 ---
 
@@ -15,3 +16,4 @@ Evidence: merge 2f3d587; chunk 3 and 4 smoke runs.
 - related: [domain_librarian_answer_starts_with_machine_checkable_status_line_2026_11_27](domain_librarian_answer_starts_with_machine_checkable_status_line_2026_11_27.md)
 - related: [learning_librarian_complete_on_citations_weak_on_completeness_2026_11_05](../../evaluation/learnings/learning_librarian_complete_on_citations_weak_on_completeness_2026_11_05.md)
 - related: [learning_chunk_premise_visible_only_in_real_run_needs_smoke_run_in_exit_criterion_2026_11_27](../../workflow/learnings/learning_chunk_premise_visible_only_in_real_run_needs_smoke_run_in_exit_criterion_2026_11_27.md)
+- superseded_by: [domain_librarian_answer_starts_with_areas_read_line_degraded_dropped_2026_11_27](domain_librarian_answer_starts_with_areas_read_line_degraded_dropped_2026_11_27.md)

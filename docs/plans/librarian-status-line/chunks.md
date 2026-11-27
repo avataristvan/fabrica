@@ -167,6 +167,29 @@ The user is AFK; the planner's own decisions are listed under "Planner decisions
 
 **Exit criterion:** pytest green (pass count); smoke run per-run JSON `librarian_status` ≠ `degraded` (quoted), or blocked with the reason; `grep -c "outside the records scope" agents/librarian.md` ≥ 1; `grep -c "Status: degraded (not read:" agents/librarian.md` = 0.
 
+### Chunk 5: Roll the status line back to `Areas read:` (user decision)
+
+**Status:** done (merge 0a09147); smoke run doctor valid, areas line parsed
+**Base:** 7b3e65464f0776699c3890ca1436ec1f5fab2ca7
+**Origin:** User decision after the run (2026-11-27): `degraded` is dropped. Its value was marginal: the real everyday failure (ExoDeck) was a wrong area, which the areas list shows; unreadable in-scope files occurred practically only in `claude -p` evals; the SubagentStop notice was never observed under `--plugin-dir`. Kept: the areas line, the hook that checks it exists, the reaction rule, the eval's invalid-run handling (with a new criterion).
+**Scope:** `agents/librarian.md`, `skills/handoff-protocol/SKILL.md`, `skills/setup/SKILL.md` (only if it mentions degraded or the status line), `ai_mem/hooks/librarian_status.py`, `tests/hooks/test_librarian_status.py`, `tests/hooks/test_hooks_robustness.py` (only payload text if needed), `tests/test_librarian_status_contract.py`, `docs/reference/hooks.md`, `docs/reference/glossary.md`, `scripts/eval_setup/run.py`, `scripts/eval_setup/README.md`, `tests/test_eval_setup_status.py`.
+**Depends on:** Chunks 1–4 (merged)
+**Parallelizable with:** nothing
+**Model:** sonnet
+**Do not touch:** `docs/records/` (the archivist supersedes the degraded records afterwards), `hooks/hooks.json` (registration stays), the canonical hook-in line, other evals.
+
+**New contract (pinned):**
+- The librarian's answer starts with exactly one line `Areas read: <comma-separated absolute area paths>` (or `Areas read: none`), then `Answer:` and `Relied on:`. Tolerated around the line as before: whitespace and Markdown decoration (`*`, `` ` ``, `>`), case-insensitive `areas read`. The line-length cap stays (reject over 2000 chars).
+- Anything the question needed that could not be read (navigation reference, a record, permission denied, the asked area has no `docs/records/`) and anything outside its scope is named inside `Answer:` as `not read: <what> (<why>)`. No `Status:`, no `complete`/`degraded` anywhere.
+- `ai_mem/hooks/librarian_status.py` (keep the module name): `parse_areas(message) -> list[str] | None` (first non-empty line only) and `find_areas(text) -> list[str] | None` (first matching line anywhere; also matches right after a `<result>` tag on the same line, so the eval needs no normalisation hack). `handle`: other agent / non-str agent_type → None; line present → None; missing and not `stop_hook_active` → block once with a reason naming the line format; missing and `stop_hook_active` → `systemMessage` "librarian answered without an Areas read line; treat its history check as unverified". A non-str message of the librarian counts as missing. No degraded branch.
+- Reaction rule (handoff-protocol §1, heading renamed "Reacting to the areas line"): if `Areas read:` does not include the area you asked about, or the line is missing, or `Answer:` says `not read:` about something your question depends on: re-ask once if the cause may be transient, then tell the user and ask whether to continue without the history check. Otherwise go on ("Not documented" is a valid result).
+- Eval (`scripts/eval_setup/run.py`): a run is invalid when (a) the stream's result event lists `permission_denials` for `Read`, `Grep` or `Glob` (reason: the denied paths), or (b) a librarian answer has no `Areas read:` line or says `Areas read: none` (reason: "librarian areas line missing" / "none"). `librarian_status` per run becomes `areas` / `missing` / `absent` (plus the merged areas list); `invalid_reason` as before; `part_summary` / D10 majority unchanged. Keep the `--add-dir` and `Bash(mem context:*)` flags. Drop the `<result>` newline hack if `find_areas` handles it.
+- Glossary: one row **areas line**: "The first line of every librarian answer, `Areas read: <paths>`. It shows the caller whether the right area was searched; what could not be read is named in the answer as `not read:`." Not to be confused with: "a verdict on the answer". No `degraded` row.
+
+**Implementation steps:** rewrite the files above to the contract; remove every `Status: complete` / `Status: degraded` / `degraded` mention in scope (grep). Update the tests: an accepted/rejected table for `parse_areas`; `find_areas` on `<result>Areas read: /x` (same line) and on line 3; eval: permission-denial invalid, missing-line invalid, valid run. One required smoke run as in Chunk 4 (`--parts doctor --repeats 1 --plugin-dir <worktree>`, foreground, tee the raw stream) and grep the raw stream for SubagentStop/systemMessage again.
+
+**Exit criterion:** pytest green (pass count); `grep -rn -i "degraded" agents skills ai_mem scripts docs/reference tests` empty; `grep -c "Areas read:" agents/librarian.md` ≥ 2; smoke run valid with a non-empty areas list (quoted), or blocked with the reason.
+
 ## Spawn Order
 
 Sequential (dependencies):
