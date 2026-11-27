@@ -13,3 +13,4 @@ Evidence: ai_mem/infrastructure/areas.py.
 ## Edges
 
 - related: [domain_area_path_is_the_address_of_knowledge_2026_10_10](../../architecture/decisions/domain_area_path_is_the_address_of_knowledge_2026_10_10.md)
+- related: [domain_librarian_reads_whole_ancestor_chain_not_siblings_2026_11_28](../../architecture/decisions/domain_librarian_reads_whole_ancestor_chain_not_siblings_2026_11_28.md)

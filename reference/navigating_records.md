@@ -21,8 +21,10 @@ not by a collection name, a git repo or a CLAUDE.md.
   the area of the topic they describe.
 - **The root area** is the outermost area above the asked one (`<workspace root>/docs/records/`).
   It holds the agents' own experience (how agents, subagents, hooks, worktrees and Claude Code
-  behave) and what pays off in every project. It is read on every question, beside the asked area
-  (reading procedure, steps 1–2).
+  behave) and what pays off in every project.
+- **The chain upward** is the asked area and every area above it, up to and including the root
+  area. It is read on every question (reading procedure, steps 1–2); more general knowledge sits
+  higher up the chain. Areas beside or below the asked one are read only along an edge.
 - **Looking up an id:** `mem find <id>` (read-only) lists every area that holds a record or
   `docs/reference/` doc with that id, as the reference `mem link` accepts from your area. Use it
   before concluding that an id does not exist.
@@ -106,12 +108,12 @@ Work from cheap and broad to expensive and narrow. Judgment happens at every ste
 choose candidates because their *meaning* plausibly bears on the question, not because a
 string matched.
 
-1. **Catalogue.** Read the area's `INDEX.md`, and the root area's `INDEX.md` too (when it
-   is not the asked area itself). If the question is about the current state
+1. **Catalogue.** Read the `INDEX.md` of every area in the chain upward, the asked area
+   first, the root last. If the question is about the current state
    or what comes next, read `FOCUS.md` and `BACKLOG.md` (and the newest `docs/handoff-*.md`
    if there is one).
-2. **Situation cues.** `Grep` for `^cue:` under the area's `docs/records/` and the root
-   area's `docs/records/`. If the situation at hand matches a cue, it points straight at the
+2. **Situation cues.** `Grep` for `^cue:` under the `docs/records/` of every area in the
+   chain upward. If the situation at hand matches a cue, it points straight at the
    record to read.
 3. **Pick candidates by judgment.** From titles and cues, decide which records could
    plausibly bear on the question. Prefer records whose title *means* the same thing over

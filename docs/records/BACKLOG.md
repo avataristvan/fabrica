@@ -27,4 +27,3 @@ Ordered, the next candidate on top; reorder by moving lines. One line per item; 
 - scripts/eval_setup/run.py: optional `--keep-stream` so a run's raw stream-json is kept for hook checks.
 - Define what the handoff protocol's reaction rule (librarian areas line missing or wrong area → ask the user) does in an unattended `claude -p` run, where nobody can answer.
 - docs/fabrica/core.md still lists the Third-Time Rule plainly under Troy; README calls it Fabrica's own rule after her idea. Align core.md.
-- The librarian reads the asked area and the root area; the areas in between (e.g. ai-architecture above fabrica) are not part of its reading procedure. Decide whether it reads at least their INDEX.md and cues once the workspace reorganisation has settled what stays there.
