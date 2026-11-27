@@ -21,32 +21,32 @@ def _user_text(text):
     return json.dumps({"type": "user", "message": {"content": [{"type": "text", "text": text}]}})
 
 
-def test_string_result_degraded():
-    out = run.librarian_answers([_spawn(), _result("Status: degraded (navigation reference missing), areas: /x\nAnswer: -")])
-    assert out == [{"status": "degraded", "reason": "navigation reference missing", "areas": "/x"}]
+def test_string_result_areas():
+    out = run.librarian_answers([_spawn(), _result("Areas read: /x, /y\nAnswer: -")])
+    assert out == [{"status": "areas", "areas": ["/x", "/y"]}]
 
 
-def test_list_result_with_wrapper_line_complete():
-    content = [{"type": "text", "text": "agentId: abc\nStatus: complete, areas: /x\nAnswer: yes"}]
+def test_list_result_with_wrapper_line():
+    content = [{"type": "text", "text": "agentId: abc\nAreas read: /x\nAnswer: yes"}]
     out = run.librarian_answers([_spawn(), _result(content)])
-    assert [a["status"] for a in out] == ["complete"]
+    assert out == [{"status": "areas", "areas": ["/x"]}]
 
 
-def test_background_same_line_shape():
-    text = "<task-notification><status>completed</status><result>Status: degraded (x), areas: /y\nAnswer: -</result></task-notification>"
-    out = run.librarian_answers([_user_text(text)])
-    assert [(a["status"], a["reason"]) for a in out] == [("degraded", "x")]
+def test_background_same_line_shape_needs_no_normalisation():
+    text = "<task-notification><status>completed</status><result>Areas read: /y\nAnswer: -</result></task-notification>"
+    assert run.librarian_answers([_user_text(text)]) == [{"status": "areas", "areas": ["/y"]}]
 
 
-def test_task_tool_name_and_resumed_status_priority():
-    out = run.librarian_answers([_spawn(name="Task"), _result("Status: complete, areas: /x")])
-    assert [a["status"] for a in out] == ["complete"]
-    assert run.librarian_status(out + [{"status": "degraded", "reason": "r", "areas": "/y"}]) == "degraded"
+def test_task_tool_name_and_status_priority():
+    out = run.librarian_answers([_spawn(name="Task"), _result("Areas read: /x")])
+    assert [a["status"] for a in out] == ["areas"]
+    assert run.librarian_status(out + [{"status": "missing"}]) == "missing"
+    assert run.librarian_status(out) == "areas"
     assert run.librarian_status([]) == "absent"
 
 
 def test_assistant_quote_ignored():
-    line = json.dumps({"type": "assistant", "message": {"content": [{"type": "text", "text": "Status: degraded (a), areas: /z"}]}})
+    line = json.dumps({"type": "assistant", "message": {"content": [{"type": "text", "text": "Areas read: /z"}]}})
     assert run.librarian_answers([line]) == []
 
 
@@ -54,8 +54,8 @@ def test_other_tool_result_ignored():
     assert run.librarian_answers([_spawn("r1", "Read", "Read"), _result("Answer: foo", "r1")]) == []
 
 
-def test_answer_without_status_line():
-    assert run.librarian_answers([_spawn(), _result("Answer: nothing\nRelied on: none")]) == [{"status": "no-status-line"}]
+def test_answer_without_areas_line():
+    assert run.librarian_answers([_spawn(), _result("Answer: nothing\nRelied on: none")]) == [{"status": "missing"}]
 
 
 def test_odd_event_shapes_are_skipped():
@@ -86,5 +86,24 @@ def test_part_summary_all_invalid_fails():
 
 
 def test_user_text_naming_librarian_is_ignored():
-    text = "Agent fabrica:librarian prompt example:\nStatus: degraded (x), areas: /y\nAnswer: -"
+    text = "Agent fabrica:librarian prompt example:\nAreas read: /y\nAnswer: -"
     assert run.librarian_answers([_user_text(text)]) == []
+
+
+def test_permission_denial_makes_a_run_invalid():
+    denials = [{"tool_name": "Read", "tool_input": {"file_path": "/p/reference/navigating_records.md"}}]
+    reason = run.invalid_reason_of([{"status": "areas", "areas": ["/x"]}], denials)
+    assert "/p/reference/navigating_records.md" in reason
+    assert run.invalid_reason_of([], [{"tool_name": "Bash", "tool_input": {"command": "x"}}]) is None
+
+
+def test_missing_or_none_areas_line_makes_a_run_invalid():
+    assert run.invalid_reason_of([{"status": "missing"}], []) == "librarian areas line missing"
+    assert run.invalid_reason_of([{"status": "areas", "areas": []}], []) == "librarian areas line none"
+
+
+def test_valid_run_has_no_reason_and_merged_areas():
+    answers = [{"status": "areas", "areas": ["/x", "/y"]}, {"status": "areas", "areas": ["/y"]}]
+    assert run.invalid_reason_of(answers, []) is None
+    assert run.merged_areas(answers) == ["/x", "/y"]
+    assert run.invalid_reason_of([], []) is None

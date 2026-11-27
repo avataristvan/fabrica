@@ -7,7 +7,7 @@ description: "Wire the user's teams and CLAUDE.md to ai-mem: team by team, find 
 
 You set up the user's own configuration so that it uses ai-mem at the right moments. You propose; the user decides. Arguments (`$ARGUMENTS`) may name files, a directory, a `mem doctor` report, or one of the five parts below; then work only on what they name.
 
-At this boundary follow the Fabrica handoff protocol (skill `fabrica:handoff-protocol`). Ask the librarian once, before the first proposal, with the area path and the teams you are about to examine: which records concern these teams' boundaries, and was a hook-in here tried or rejected before? If the librarian's status line says `degraded` or names another area, react as the handoff protocol's §1 says before the first proposal.
+At this boundary follow the Fabrica handoff protocol (skill `fabrica:handoff-protocol`). Ask the librarian once, before the first proposal, with the area path and the teams you are about to examine: which records concern these teams' boundaries, and was a hook-in here tried or rejected before? If the librarian's areas line names another area or is missing, or its answer says `not read:` about the teams, react as the handoff protocol's §1 says before the first proposal.
 
 ## Rules
 

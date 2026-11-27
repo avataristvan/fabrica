@@ -26,6 +26,7 @@ This page is state, like `FOCUS.md`: a session that coins a term or changes what
 | **cue** | One sentence naming the situation in which someone would need a record without knowing to ask. | a keyword; a summary |
 | **perspective** | Whose knowledge or experience a record is: the user, an agent, a role. | |
 | **librarian** | The read-only agent that answers 1–3 questions by judgment over the records. | a search index |
+| **areas line** | The first line of every librarian answer, `Areas read: <paths>`. It shows the caller whether the right area was searched; what could not be read is named in the answer as `not read:`. | a verdict on the answer |
 | **archivist** | The default writer: integrates candidates on write (edges, supersede, area). | the only writer |
 | **orchestrator** | The main session. It runs `/reflect` and writes state directly. | |
 | **retro** | The block a subagent ends with: learned, blocked, next, record candidates, records consulted. | `/reflect` |
