@@ -29,4 +29,4 @@ Ordered, the next candidate on top; reorder by moving lines. One line per item; 
 - A PostToolUse hook on the Agent tool, the documented way to put the librarian's `degraded` notice into the parent model's context (SubagentStop's systemMessage reaches only the user).
 - `mem doctor` reports how often the librarian answered `degraded` (needs the hook to log, which it does not today).
 - docs/fabrica/core.md still lists the Third-Time Rule plainly under Troy; README calls it Fabrica's own rule after her idea. Align core.md.
-- The librarian reads only the area it is asked about (plus one hop along edges, the root area only for workspace-wide questions); the areas in between (e.g. ai-architecture above fabrica), where the archivist files general lessons by topic, are not part of its reading procedure. Decide whether it reads at least their INDEX.md and cues.
+- The librarian reads the asked area and the root area; the areas in between (e.g. ai-architecture above fabrica) are not part of its reading procedure. Decide whether it reads at least their INDEX.md and cues once the workspace reorganisation has settled what stays there.

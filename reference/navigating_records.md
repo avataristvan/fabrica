@@ -18,14 +18,17 @@ not by a collection name, a git repo or a CLAUDE.md.
   area is not part of the outer one; its records are not the outer area's records.
 - **The caller names the area** as a path. A collection name (`repo.<name>`, `global`,
   `workspace`, `subagent.<name>`) is not an address any more: records that lived there now sit in
-  the area of the topic they describe. Workspace-wide tooling and environment knowledge sits in the
-  root area `<workspace root>/docs/records/`.
+  the area of the topic they describe.
+- **The root area** is the outermost area above the asked one (`<workspace root>/docs/records/`).
+  It holds the agents' own experience (how agents, subagents, hooks, worktrees and Claude Code
+  behave) and what pays off in every project. It is read on every question, beside the asked area
+  (reading procedure, steps 1–2).
 - **Looking up an id:** `mem find <id>` (read-only) lists every area that holds a record or
   `docs/reference/` doc with that id, as the reference `mem link` accepts from your area. Use it
   before concluding that an id does not exist.
-- **Cross-project knowledge:** general practice sits in the area of the topic (for example
-  `ai-architecture`) or in the root area `<workspace root>/docs/records/`; check the root area too
-  when the question is about the workspace as a whole.
+- **Where knowledge goes:** agents' own experience in the root area; a plugin's own design in
+  the plugin's repo area; coding know-how by language or stack; project knowledge in the
+  project's area. A role (`perspective:`) never decides the area.
 
 ## Three kinds of knowledge
 
@@ -103,11 +106,12 @@ Work from cheap and broad to expensive and narrow. Judgment happens at every ste
 choose candidates because their *meaning* plausibly bears on the question, not because a
 string matched.
 
-1. **Catalogue.** Read the area's `INDEX.md`. If the question is about the current state
+1. **Catalogue.** Read the area's `INDEX.md`, and the root area's `INDEX.md` too (when it
+   is not the asked area itself). If the question is about the current state
    or what comes next, read `FOCUS.md` and `BACKLOG.md` (and the newest `docs/handoff-*.md`
    if there is one).
-2. **Situation cues.** `Grep` for `^cue:` under the area's `docs/records/` (and `global`
-   when relevant). If the situation at hand matches a cue, it points straight at the
+2. **Situation cues.** `Grep` for `^cue:` under the area's `docs/records/` and the root
+   area's `docs/records/`. If the situation at hand matches a cue, it points straight at the
    record to read.
 3. **Pick candidates by judgment.** From titles and cues, decide which records could
    plausibly bear on the question. Prefer records whose title *means* the same thing over
