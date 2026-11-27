@@ -44,6 +44,7 @@ def test_hooks_json_runs_every_enforcing_module_through_the_runner() -> None:
     every = [group["hooks"][0]["command"] for groups in hooks.values() for group in groups]
     assert all(c.startswith('python3 "${CLAUDE_PLUGIN_ROOT}/hooks/run.py" ai_mem.') for c in every)
     assert commands["SubagentStop"].endswith("ai_mem.hooks.retro_check")
+    assert hooks["SubagentStop"][1]["hooks"][0]["command"].endswith("ai_mem.hooks.librarian_status")
     assert hooks["PostToolUse"][0]["matcher"] == "Write|Edit"
     gate = [(event, group.get("matcher")) for event, groups in hooks.items() for group in groups
             if group["hooks"][0]["command"].endswith("ai_mem.hooks.focus_gate")]

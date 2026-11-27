@@ -4,7 +4,8 @@
       {"hooks": [{"type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/run.py\" ai_mem.hook", "timeout": 10}]}
     ],
     "SubagentStop": [
-      {"hooks": [{"type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/run.py\" ai_mem.hooks.retro_check", "timeout": 10}]}
+      {"hooks": [{"type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/run.py\" ai_mem.hooks.retro_check", "timeout": 10}]},
+      {"hooks": [{"type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/run.py\" ai_mem.hooks.librarian_status", "timeout": 10}]}
     ],
     "UserPromptExpansion": [
       {"hooks": [{"type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/run.py\" ai_mem.hooks.focus_gate", "timeout": 10}]}
