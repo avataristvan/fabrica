@@ -36,6 +36,8 @@ flowchart LR
 
 The name is the *fabrica ecclesiae*, the workshop that built and kept a cathedral across generations, with a lodge book each generation handed to the next — not a factory. Fabrica has the shape of Kaizen (reflect after the work, spread a lesson sideways, replace standard work when something better is found): [the core](docs/fabrica/core.md) · [the patterns](docs/fabrica/patterns/README.md), each with its status and evidence.
 
+The charter, the handoff that carries only conclusions and the third-time rule come from Chelsea Troy's talk [*The Curse of Unbounded Contexts: Using Domains as LLM Consumers*](https://www.youtube.com/watch?v=J6OZhCTVgHI) (DDD Europe 2026). Her handoff keeps the state of the work and leaves out the history on purpose; the record is a second layer beside it, for the reasons. Fabrica's third-time rule is its own rule after her idea: a lesson confirmed a third time was relearned instead of remembered, so its cue gets sharper.
+
 ## How the plugin works
 
 The plugin remembers the way an organisation does: through rituals at boundaries, not through a smarter index.
