@@ -14,7 +14,7 @@ At this boundary follow the Fabrica handoff protocol (skill `fabrica:handoff-pro
 - **Propose, never overwrite.** Every change is shown first as a diff of the exact lines. Apply it only after the user approves it in this session, or when a standing instruction the user gave (in a CLAUDE.md or a message) says proposed changes of this kind are applied without asking; then quote that instruction when you apply. Silence, a question back, or approval of a different change is not approval. Without approval the file stays byte-identical.
 - **Additions only.** Add lines; never reword, reorder or delete the user's existing text. Where a line already says the same thing in other words, propose nothing for it. One exception, in part 5 only: a record named by its bare name becomes its path or link, word for word otherwise.
 - **Only files the user owns.** A file is the user's when it is a regular file in their `~/.claude/` or in a project's `.claude/` or CLAUDE.md, written by them. Never edit what ships with a plugin or a marketplace (anything under `~/.claude/plugins/`, a symlink into another checkout, a file whose frontmatter or header names another author or package), ai-mem's own agents and skills included. For such a file, report the boundary you found and leave it; there is no exclusion list, the judgment is made per file.
-- **No records.** You do not run `mem add` or `mem link` and do not edit `docs/records/`. The one command that writes there is the format migration `mem lint --fix` in part 5, run only on approval. What should become a record goes into `record_candidates` for `/fabrica:reflect`, which hands it to the archivist.
+- **No records.** You do not run `mem add` or `mem link` and do not edit `docs/records/`. The one command that writes there is the format migration `mem lint --fix` in part 5, run only on approval. Project knowledge that should become a record goes into `record_candidates` for `/fabrica:reflect`, which hands it to the archivist. Findings about Fabrica itself (`mem doctor`, wiring, hooks, this skill) are never record candidates of the project.
 - **No settings, no installer.** You do not edit `settings.json`; when one of them is the fix, name the command for the user to run.
 
 ## 1. Teams: one hook-in per real boundary
@@ -64,7 +64,7 @@ Give a verdict for every flagged file: path, real or spurious, the evidence (the
 
 **Wiring, hooks.** "plugin enabled" is the target. Hooks still registered in `settings.json` next to the plugin fire twice: tell the user to remove the old hook entries from `settings.json` by hand, or to check out the tag `v1-last-upgrade-path` and run its `install.py --plugin-switch`.
 
-**Records, Sources, State, Effect.** Lint findings, dangling edges, dead-weight candidates, unadopted hand-written records, sources awaiting the archivist, a stale `FOCUS.md`: none of these is yours to fix. Turn each into a plain-text record candidate (what the doctor reported, where, and why it matters) for the archivist via `/fabrica:reflect`, or point the user to `/fabrica:reflect` when the fix is a handoff. Effect rates near zero for a role are a question for the user (has the step become ritual?), not a finding against the team.
+**Records, Sources, State, Effect.** Lint findings, dangling edges, dead-weight candidates, unadopted hand-written records, sources awaiting the archivist, a stale `FOCUS.md`: none of these is yours to fix, and none is a record candidate. List them for the archivist's maintenance run in that area (it works the `mem doctor` findings in its write scope), or point the user to `/fabrica:reflect` when the fix is a handoff. Effect rates near zero for a role are a question for the user (has the step become ritual?), not a finding against the team.
 
 ## 4. Docs layout (after installing into a project)
 
@@ -100,5 +100,5 @@ learned: <what surprised you, or "nothing">
 blocked: <what got in the way, or "nothing">
 next: <suggested next step, or "nothing">
 records_consulted: <paths of the records the librarian named that carried a decision, or "none">
-record_candidates: <plain text: the doctor's record findings, boundaries that were judged and why, or "none">
+record_candidates: <plain text: project knowledge that surfaced (e.g. why a team's boundary is where it is), or "none"; doctor findings and findings about Fabrica itself go to `next:`>
 ```
