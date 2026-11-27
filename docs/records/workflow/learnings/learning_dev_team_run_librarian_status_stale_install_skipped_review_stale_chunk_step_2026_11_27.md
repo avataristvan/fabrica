@@ -12,3 +12,4 @@ Evidence: merges 97c56eb, 7892b3f, 26738ad, 2f3d587.
 ## Edges
 
 - related: [domain_librarian_answer_starts_with_machine_checkable_status_line_2026_11_27](../../plugin/decisions/domain_librarian_answer_starts_with_machine_checkable_status_line_2026_11_27.md)
+- related: [learning_chunk_premise_visible_only_in_real_run_needs_smoke_run_in_exit_criterion_2026_11_27](learning_chunk_premise_visible_only_in_real_run_needs_smoke_run_in_exit_criterion_2026_11_27.md)
