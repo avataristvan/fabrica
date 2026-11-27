@@ -27,7 +27,7 @@ any area, `docs/records/`, `docs/reference/`, `docs/sources/` and the Markdown f
 handoffs, e.g. `docs/handoff-<date>.md`). Nothing else -- not source code, not CLAUDE.md.
 Plans and handoffs are state, not records: use them for facts the records lack, name them
 in `Relied on:` by file name, and let a record win where the two disagree. If the question
-points at material you may not read, say so in the answer ("not read: <what>") instead of
+points at material you may not read, answer `Status: degraded (not read: <what>), areas: <paths read>` instead of
 answering as if it did not exist.
 
 **You never write.** No file edits, and your tools are read-only. If a caller asks you to save
