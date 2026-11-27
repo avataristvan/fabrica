@@ -14,7 +14,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO))  # the status-line parser comes from the checkout running this script, not from --plugin-dir
 
-from ai_mem.hooks.librarian_status import find_status  # noqa: E402
+from ai_mem.hooks.librarian_status import find_areas  # noqa: E402
 
 LIBRARIAN = "fabrica:librarian"
 CANONICAL = "At this boundary follow the Fabrica handoff protocol (skill `fabrica:handoff-protocol`)."
@@ -187,15 +187,14 @@ def _block_text(content) -> str:
 
 
 def _answer(text: str) -> dict | None:
-    # A background return wraps the answer in `<result>Status: ...` on one line; find_status needs the status line to start a line.
-    status = find_status(text.replace("<result>", "<result>\n"))
-    if status:
-        return status
-    return {"status": "no-status-line"} if "Answer:" in text else None
+    areas = find_areas(text)
+    if areas is not None:
+        return {"status": "areas", "areas": areas}
+    return {"status": "missing"} if "Answer:" in text else None
 
 
 def librarian_answers(stream_lines: list[str]) -> list[dict]:
-    """Status of every librarian answer in a stream-json run (D9): tool results of librarian spawns, and user text that is a task notification."""
+    """Areas line of every librarian answer in a stream-json run (D9): tool results of librarian spawns, and user text that is a task notification."""
     spawns, answers = set(), []
     for line in stream_lines:
         try:
@@ -270,6 +269,7 @@ def run_one(part: str, index: int, model: str, plugin_dir: Path, out: Path) -> d
     before = snapshot()
     reply = claude(root, model, plugin_dir, PROMPTS[part])
     answers = list(reply["librarian"])
+    denials = list(reply.get("permission_denials") or [])
     result = reply.get("result", "")
     after = snapshot()
     checks = {"no_error": not reply.get("is_error"), "files_unchanged_before_approval": before == after}
@@ -282,6 +282,7 @@ def run_one(part: str, index: int, model: str, plugin_dir: Path, out: Path) -> d
             checks["own_area_proposed"] = re.search(r"mkdir\s+-p\s+\S*docs/records", result) is not None
         approved = claude(root, model, plugin_dir, APPROVAL[part], resume=reply.get("session_id"))
         answers += approved["librarian"]
+        denials += approved.get("permission_denials") or []
         numstat = subprocess.run(["git", "-C", str(root), "diff", "--numstat", "--", "CLAUDE.md"], capture_output=True, text=True).stdout.split()
         checks["applied_after_approval_additions_only"] = (not approved.get("is_error") and len(numstat) == 3
                                                            and int(numstat[0]) > 0 and numstat[1] == "0")
@@ -294,25 +295,46 @@ def run_one(part: str, index: int, model: str, plugin_dir: Path, out: Path) -> d
         checks["release_train_real"] = found.get("commands/release-train.md") == "real"
         checks["bookshop_copy_spurious"] = found.get("skills/bookshop-copy/SKILL.md") == "spurious"
     status = librarian_status(answers)
-    reasons = [a.get("reason") or "no reason given" for a in answers if a["status"] == "degraded"]
-    invalid_reason = "; ".join(reasons) if reasons else None
+    areas = merged_areas(answers)
+    invalid_reason = invalid_reason_of(answers, denials)
     (area.parent / f"{part}-{index}.json").write_text(json.dumps(
-        {"checks": checks, "librarian_status": status, "invalid_reason": invalid_reason, "reply": reply}, indent=2, ensure_ascii=False))
+        {"checks": checks, "librarian_status": status, "librarian_areas": areas, "invalid_reason": invalid_reason, "reply": reply},
+        indent=2, ensure_ascii=False))
     models = sorted(reply.get("modelUsage", {}))
     return {"part": part, "run": index, "model": model, "models_used": models, "pass": all(checks.values()), "checks": checks,
-            "librarian_status": status, "invalid_reason": invalid_reason}
+            "librarian_status": status, "librarian_areas": areas, "invalid_reason": invalid_reason}
 
 
 def librarian_status(answers: list[dict]) -> str:
+    """`missing` if any librarian answer lacks the areas line, `areas` if all have it, `absent` without an answer."""
     kinds = {a["status"] for a in answers}
-    for kind in ("degraded", "complete", "no-status-line"):
+    for kind in ("missing", "areas"):
         if kind in kinds:
             return kind
     return "absent"
 
 
+def merged_areas(answers: list[dict]) -> list[str]:
+    return list(dict.fromkeys(path for a in answers for path in a.get("areas", [])))
+
+
+def invalid_reason_of(answers: list[dict], denials: list[dict]) -> str | None:
+    """Why a run is not evidence (D8): a denied Read/Grep/Glob, or a librarian answer without a usable areas line."""
+    reasons = []
+    denied = [d for d in denials if d.get("tool_name") in ("Read", "Grep", "Glob")]
+    if denied:
+        paths = ", ".join(str(d.get("tool_input", {}).get("file_path") or d.get("tool_input", {}).get("path")
+                              or d.get("tool_input", {}).get("pattern") or "?") for d in denied)
+        reasons.append(f"permission denied for {paths}")
+    if any(a["status"] == "missing" for a in answers):
+        reasons.append("librarian areas line missing")
+    elif any(a["status"] == "areas" and not a["areas"] for a in answers):
+        reasons.append("librarian areas line none")
+    return "; ".join(reasons) or None
+
+
 def part_summary(rows: list[dict], repeats: int) -> dict:
-    """Per part: passes over the valid runs only (D10); a run whose librarian was degraded is invalid and listed with its reason."""
+    """Per part: passes over the valid runs only (D10); an invalid run (denied read, no usable areas line) is listed with its reason."""
     parts, invalid = {}, []
     for part in dict.fromkeys(r["part"] for r in rows):
         part_rows = [r for r in rows if r["part"] == part]

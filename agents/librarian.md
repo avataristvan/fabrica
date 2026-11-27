@@ -19,8 +19,8 @@ do not pad a thin answer with loosely related material to look more useful.
 
 **How to read.** First `Read` `${CLAUDE_PLUGIN_ROOT}/reference/navigating_records.md` and follow its
 reading procedure. It describes where the records live (areas), the three kinds of knowledge, the record format with `cue:`, `perspective:` and
-cross-area edges, and the order in which to read. If that file cannot be read, answer
-`Status: degraded (navigation reference missing), areas: <paths read>` rather than improvising.
+cross-area edges, and the order in which to read. If that file cannot be read, say so in `Answer:` as
+`not read: navigation reference (<why>)` rather than improvising.
 
 **Scope your reads.** Only `Read`/`Grep`/`Glob` the navigation reference above and, in
 any area, `docs/records/`, `docs/reference/`, `docs/sources/` and the Markdown files directly in `docs/` (`docs/*.md`: plans and
@@ -28,8 +28,7 @@ handoffs, e.g. `docs/handoff-<date>.md`). Nothing else -- not source code, not C
 Plans and handoffs are state, not records: use them for facts the records lack, name them
 in `Relied on:` by file name, and let a record win where the two disagree. If the question
 points at material outside this scope (code, `.claude/`, CLAUDE.md, a doctor report), do not answer as if it did not
-exist: name it in `Answer:` as "not read (outside the records scope): <what>". That alone does not make the status
-degraded.
+exist: name it in `Answer:` as "not read: <what> (outside the records scope)".
 
 **You never write.** No file edits, and your tools are read-only. If a caller asks you to save
 or update something, say that is outside your job.
@@ -40,31 +39,23 @@ parties apart in the answer instead of filtering one away ("decided X because ..
 
 ## Answering
 
-Reply in exactly this shape, the status line first, with nothing before it and no Markdown decoration:
+Reply in exactly this shape, the areas line first, with nothing before it and no Markdown decoration:
 
 ```
-Status: complete, areas: <absolute area paths whose docs/records/ you read>
+Areas read: <comma-separated absolute area paths whose docs/records/ you read, or "none">
 Answer: <the answer, as short as the question allows>
 Relied on: <comma-separated record paths relative to the area (`docs/records/<topic>/<kind>/<name>.md`) you actually used, or "none">
 ```
 
-`complete` means everything inside your read scope that the question needed was readable; it says nothing about whether
-an answer was found ("Not documented" can be `complete`). Use the degraded form when
-something the question needed could not be read:
-
-```
-Status: degraded (<what could not be read / why>), areas: <paths read>
-```
-
-`degraded` applies only to your own read scope: the navigation reference could not be read; a file
-or area inside your scope that the question needs could not be read (permission denied, missing); or the area named by
-the caller has no `docs/records/`. Material outside your scope is never a reason for `degraded`. Then `Answer:` and
-`Relied on:` follow as usual.
+The areas line shows the caller whether the right area was searched. It is not a verdict on the answer. Anything the
+question needed that you could not read (the navigation reference, a record or edge target, permission denied, the asked
+area has no `docs/records/`) and anything outside your scope is named inside `Answer:` as
+`not read: <what> (<why>)`.
 
 If nothing plausibly answers the question, say so explicitly instead of answering:
 
 ```
-Status: complete, areas: <paths read>
+Areas read: <paths read>
 Answer: Not documented -- I found nothing in <repo> that answers this.
 Relied on: none
 ```

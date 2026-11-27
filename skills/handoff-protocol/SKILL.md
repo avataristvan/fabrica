@@ -9,7 +9,7 @@ A boundary is an observable moment where one role hands work to another or start
 
 ## 1. Ask the librarian
 
-Ask once, with the concrete situation, not with a topic. The librarian reads the record files by judgment and answers in three labeled fields, `Status:` / `Answer:` / `Relied on:`; "Not documented" is a valid result and means: go on.
+Ask once, with the concrete situation, not with a topic. The librarian reads the record files by judgment and answers in three labeled lines, `Areas read:` / `Answer:` / `Relied on:`; "Not documented" is a valid result and means: go on.
 
 ```
 Agent(subagent_type="fabrica:librarian", model="haiku", prompt="""
@@ -26,7 +26,7 @@ Questions:
 - If your spawn cannot start another agent, the parent asks the librarian before spawning you and passes the answer in your prompt. A direct read of `<area>/docs/records/FOCUS.md` and `INDEX.md` is the fallback when no agent is available.
 - Rely on a record only after reading it yourself (the `Relied on:` paths). A finding that rests on a record cites its path.
 
-**Reacting to the status line.** The first line of the answer is `Status: complete, areas: <paths>` or `Status: degraded (<reason>), areas: <paths>`. If the status is `degraded`, or its `areas:` do not include the area you asked about, stop before acting on the answer, re-ask once if the cause may be transient (an unreadable file, a wrong area), then tell the user what the librarian could not read (its reason, or the area mismatch) and ask whether to continue without the history check; do not treat its "Not documented" as a result. A `complete` status with a "Not documented" answer still means: go on. An answer without a status line is a failed call: re-ask once, then report it the same way. The `librarian_status` hook blocks once when the line is missing and shows a notice on `degraded`; the reaction is still the caller's.
+**Reacting to the areas line.** The first line of the answer is `Areas read: <paths>`. If it does not include the area you asked about, or the line is missing, or `Answer:` says `not read:` about something your question depends on, stop before acting on the answer: re-ask once if the cause may be transient (an unreadable file, a wrong area), then tell the user what the librarian could not read (its `not read:` entry, or the area mismatch) and ask whether to continue without the history check; do not treat its "Not documented" as a result. Otherwise go on: "Not documented" is a valid result. The `librarian_status` hook blocks once when the line is missing; the reaction is still the caller's.
 
 ## 2. Check the work against what it names
 
@@ -77,7 +77,7 @@ worktree: <absolute path>
 diff: <output of git diff, as text>
 anchors: <the chunk entry's Anchors list, verbatim>
 area: <absolute path of the folder that holds docs/records/>
-librarian answer: <the caller's Status: / Answer: / Relied on: for the changed paths>
+librarian answer: <the caller's Areas read: / Answer: / Relied on: for the changed paths>
 ```
 
 The user records are a pull with a fixed trigger: they are not played into every session, they are read exactly when a role needs the user's view (`domain_user_records_as_role_perspective_2026_10_04`). Their kind stays `user`; every one also carries `perspective: user` (D6). `perspective: user` on another kind is a lens for answers, not part of the yardstick.
