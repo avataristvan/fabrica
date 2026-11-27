@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-MODULES = ["retro_check", "lint_after_write", "reflect_reminder"]
+MODULES = ["retro_check", "librarian_status", "lint_after_write", "reflect_reminder"]
 HOSTILE_STDIN = [
     b"",
     b"not json",
@@ -16,6 +16,8 @@ HOSTILE_STDIN = [
     b'{"agent_type": 5, "last_assistant_message": ["x"], "session_id": {}, "tool_input": "x", "transcript_path": 7}',
     b'{"agent_type": "the-coder", "session_id": "../../etc", "agent_id": "../x", "last_assistant_message": null}',
     b'{"tool_input": {"file_path": "../../docs/records/x/y/z.md"}, "session_id": "a/../b", "transcript_path": "/dev/zero"}',
+    b'{"agent_type": "fabrica:librarian", "last_assistant_message": ["x"], "stop_hook_active": "yes"}',
+    b'{"agent_type": "fabrica:librarian", "last_assistant_message": 5}',
     b"\xff\xfe\x00",
 ]
 
@@ -52,7 +54,7 @@ def test_exit_zero_when_state_dir_is_unwritable(module: str, tmp_path: Path) -> 
 def test_hook_modules_import_nothing_beyond_the_stdlib() -> None:
     code = (
         "import sys; sys.path.insert(0, %r); "
-        "import ai_mem.hooks.retro_check, ai_mem.hooks.lint_after_write, ai_mem.hooks.reflect_reminder; "
+        "import ai_mem.hooks.retro_check, ai_mem.hooks.librarian_status, ai_mem.hooks.lint_after_write, ai_mem.hooks.reflect_reminder; "
         "bad = [m for m in ('chromadb', 'mcp') if m in sys.modules]; assert not bad, bad"
     ) % str(Path(__file__).parents[2])
     result = subprocess.run([sys.executable, "-I", "-S", "-c", code], capture_output=True, timeout=20)
