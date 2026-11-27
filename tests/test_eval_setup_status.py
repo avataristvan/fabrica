@@ -83,3 +83,8 @@ def test_part_summary_two_of_two_valid_passes():
 def test_part_summary_all_invalid_fails():
     rows = [_row("p", 1, True, "x"), _row("p", 2, True, "y")]
     assert run.part_summary(rows, 2)["parts"]["p"]["pass"] is False
+
+
+def test_user_text_naming_librarian_is_ignored():
+    text = "Agent fabrica:librarian prompt example:\nStatus: degraded (x), areas: /y\nAnswer: -"
+    assert run.librarian_answers([_user_text(text)]) == []
