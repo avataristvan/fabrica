@@ -195,7 +195,7 @@ def _answer(text: str) -> dict | None:
 
 
 def librarian_answers(stream_lines: list[str]) -> list[dict]:
-    """Status of every librarian answer in a stream-json run (D9): tool results of librarian spawns, and user text naming the librarian or a task notification."""
+    """Status of every librarian answer in a stream-json run (D9): tool results of librarian spawns, and user text that is a task notification."""
     spawns, answers = set(), []
     for line in stream_lines:
         try:
@@ -215,7 +215,7 @@ def librarian_answers(stream_lines: list[str]) -> list[dict]:
             elif event.get("type") == "user":
                 if block.get("type") == "tool_result" and block.get("tool_use_id") in spawns:
                     text = _block_text(block.get("content"))
-                elif block.get("type") == "text" and (LIBRARIAN in block.get("text", "") or "<task-notification>" in block.get("text", "")):
+                elif block.get("type") == "text" and "<task-notification>" in block.get("text", ""):
                     text = block["text"]
                 else:
                     continue

@@ -24,3 +24,9 @@ def test_setup_points_to_the_rule_without_restating_it():
     text = _read("skills/setup/SKILL.md")
     assert any("degraded" in line and "§1" in line for line in text.splitlines())
     assert "continue without the history check" not in text
+
+
+def test_librarian_degraded_covers_only_its_own_scope():
+    text = _read("agents/librarian.md")
+    assert "outside the records scope" in text
+    assert "Status: degraded (not read:" not in text
