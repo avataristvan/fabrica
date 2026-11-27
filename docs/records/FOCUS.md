@@ -3,7 +3,6 @@ Fabrica 0.1.0: the method (docs/fabrica/) and the plugin fabrica@fabrica that im
 Now: the rollout the galaxy pilot produced (plugin pull, /fabrica:setup update, /fabrica:tidy) for the remaining areas (ai-architecture, briefing-interviewer, …); tidy repoints moved docs with `mem cites --moved-to` instead of grep, so its first real run there is also the test of that command. The documentation map is done; its decisions are records ([domain_documentation_map_one_place_one_lifecycle_per_kind_of_content_2026_11_15](workflow/decisions/domain_documentation_map_one_place_one_lifecycle_per_kind_of_content_2026_11_15.md)).
 
 Next:
-- Ratify or reverse the two decisions taken while the user was away in the librarian status line work: the degraded notice is user-visible only, and degraded covers only the librarian's own read scope (both records say ratification is pending).
 - README for the first impression: the problem first, then the practice, the plugin and the honest measurement report ([domain_public_face_experience_report_not_launch_2026_10_24](architecture/decisions/domain_public_face_experience_report_not_launch_2026_10_24.md)).
 - Keep docs/explanation/how-fabrica-built-itself.md current when a new chain is worth showing.
 

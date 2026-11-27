@@ -13,3 +13,4 @@ Evidence: merges 26738ad (chunk 3) and 2f3d587 (chunk 4); [domain_librarian_degr
 
 - related: [domain_librarian_degraded_covers_only_its_own_read_scope_2026_11_27](../../plugin/decisions/domain_librarian_degraded_covers_only_its_own_read_scope_2026_11_27.md)
 - related: [learning_dev_team_run_librarian_status_stale_install_skipped_review_stale_chunk_step_2026_11_27](learning_dev_team_run_librarian_status_stale_install_skipped_review_stale_chunk_step_2026_11_27.md)
+- related: [learning_reviews_check_plan_against_itself_user_question_on_premise_was_the_most_useful_check_2026_11_27](learning_reviews_check_plan_against_itself_user_question_on_premise_was_the_most_useful_check_2026_11_27.md)
