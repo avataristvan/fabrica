@@ -15,3 +15,4 @@ Evidence: user decision, 2026-11-27.
 - supersedes: [pattern_generic_coding_knowledge_goes_to_the_role_area_2026_11_10](../../workflow/decisions/pattern_generic_coding_knowledge_goes_to_the_role_area_2026_11_10.md)
 - related: [domain_archivist_writes_home_and_ancestors_only_2026_10_23](domain_archivist_writes_home_and_ancestors_only_2026_10_23.md)
 - related: [domain_area_path_is_the_address_of_knowledge_2026_10_10](domain_area_path_is_the_address_of_knowledge_2026_10_10.md)
+- related: [learning_larger_model_shifts_fabrica_value_to_history_and_yardsticks_write_side_is_weak_2026_11_27](../learnings/learning_larger_model_shifts_fabrica_value_to_history_and_yardsticks_write_side_is_weak_2026_11_27.md)
