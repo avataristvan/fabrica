@@ -26,7 +26,9 @@ python3 scripts/eval_plain_path/run.py --questions scripts/eval_plain_path/quest
 | `--pilot` | off | q1 × every arm × 1 run, outside the results: prints both total-token sources, whether the user's `CLAUDE.md` shows in the stream, the tools offered, the models used and every permission denial split into main session and subagent |
 
 A run already present in the results file (same arm, question and run number) is skipped, so an interrupted
-measurement is resumed by running the same command again. Results are written after every run.
+measurement is resumed by running the same command again; invalid runs are present too, so they are never rerun.
+A resume whose flags differ from an arm's stored `setup` is refused. A process that cannot start (no `claude` on
+the PATH) is reported and not recorded. Results are written after every run.
 
 ## Arms
 
@@ -55,9 +57,9 @@ written as `Read(//<absolute path>/**)`.
 A run is invalid (kept in the results with `invalid_reason`, excluded by the scorer, never rerun) when:
 
 - the `claude` process exits non-zero, times out or leaves no `result` event (`crashed: <exit code>`);
-- any `tool_use` in the stream, including the librarian subagent's, has a `file_path`, `path`, `pattern` or `glob`
-  argument under one of the denied paths (relative ones resolved against the tool's `path`), or a Grep result lists
-  a file there (`answer-key path touched`);
+- any `tool_use` in the stream, including the librarian subagent's, has a `file_path`, `path`, `glob` or (Glob only)
+  `pattern` argument under one of the denied paths (relative ones resolved against the tool's `path`), or a Grep
+  result lists a file there, match or context line (`answer-key path touched`);
 - a plain-path arm calls `Agent` or `Task` (`agent-spawn in plain-path arm`);
 - a Read, Grep or Glob outside the denied paths was denied (`corpus read denied`: the run could not read the corpus);
 - the answer has no `Areas read:` line (`no-areas-line`) or says `Areas read: none` (`areas-none`).

@@ -20,6 +20,7 @@ _RELIED = re.compile(r"^[\s>*_`#-]*relied\s+on[\s*_`]*:(?P<names>.*)$", re.IGNOR
 _PLUS_DOCS = re.compile(r"\(\s*plus\s+non-record\s+docs\s*:\s*([^)]*)\)", re.IGNORECASE)
 _PARENS = re.compile(r"\([^)]*\)")
 _RESULT_TAG = re.compile(r"<result>(.*?)(?:</result>|$)", re.DOTALL)
+_GREP_CONTEXT = re.compile(r"^(.+?)-\d+-")
 _DENIAL_TEXT = re.compile(r"permission|denied|not allowed", re.IGNORECASE)
 
 
@@ -36,9 +37,11 @@ def events(lines: list[str]) -> list[dict]:
 
 
 def blocks(event: dict) -> list[dict]:
-    """Content blocks of an event; [] when `message` or its content is a plain string."""
+    """Content blocks of an event; string content counts as one text block, a plain-string `message` as none."""
     message = event.get("message")
     content = message.get("content") if isinstance(message, dict) else None
+    if isinstance(content, str):
+        return [{"type": "text", "text": content}]
     return [b for b in content if isinstance(b, dict)] if isinstance(content, list) else []
 
 
@@ -76,18 +79,17 @@ def librarian_handbacks(evs: list[dict]) -> list[str]:
     return texts
 
 
-def asking_texts(evs: list[dict]) -> str:
-    return "\n\n".join(b.get("text", "") for e in evs if e.get("type") == "assistant" and not e.get("parent_tool_use_id")
-                       for b in blocks(e) if b.get("type") == "text")
+def asking_texts(evs: list[dict]) -> list[str]:
+    return [b.get("text", "") for e in evs if e.get("type") == "assistant" and not e.get("parent_tool_use_id")
+            for b in blocks(e) if b.get("type") == "text"]
 
 
 def answer_text(evs: list[dict], family: str) -> str:
-    """Control: the librarian's handback (the last one with an areas line, else the last one); P arms: the asking session's texts."""
-    if family != "control":
-        return asking_texts(evs)
-    handbacks = librarian_handbacks(evs)
-    with_areas = [t for t in handbacks if find_areas(t) is not None]
-    return (with_areas or handbacks or [""])[-1]
+    """The last text with an areas line, else the last text: of the librarian's handbacks (control) or of the
+    asking session's own texts (P arms), so narration before the answer neither feeds the areas line nor the answer."""
+    texts = librarian_handbacks(evs) if family == "control" else asking_texts(evs)
+    with_areas = [t for t in texts if find_areas(t) is not None]
+    return (with_areas or texts or [""])[-1]
 
 
 def _name(raw: str) -> str:
@@ -130,10 +132,13 @@ def denied_hit(path: str | None, denied: dict) -> bool:
 
 
 def tool_paths(tool: dict) -> list[str]:
+    """Path-like arguments, resolved; a Grep `pattern` is a regex, not a path, and is left out."""
     args = tool.get("input") or {}
     base = args.get("path") if isinstance(args.get("path"), str) else None
     paths = []
     for key in PATH_ARGS:
+        if key == "pattern" and tool.get("name") == "Grep":
+            continue
         value = args.get(key)
         if isinstance(value, str) and value:
             resolved = _resolve(value, None if key == "path" else base)
@@ -152,10 +157,13 @@ def _grep_leaks(evs: list[dict], denied: dict) -> list[str]:
             if not tool:
                 continue
             base = (tool.get("input") or {}).get("path")
+            base = base if isinstance(base, str) else None
             for line in block_text(block.get("content")).splitlines():
-                candidate = _resolve(line.split(":", 1)[0], base if isinstance(base, str) else None) if line.strip() else None
-                if denied_hit(candidate, denied):
-                    leaks.append(candidate)
+                context = _GREP_CONTEXT.match(line)  # `path-12-text`, a context line of -A/-B/-C
+                for raw in {line.split(":", 1)[0], context.group(1) if context else ""} - {""}:
+                    candidate = _resolve(raw, base) if raw.strip() else None
+                    if denied_hit(candidate, denied):
+                        leaks.append(candidate)
     return leaks
 
 
@@ -195,7 +203,7 @@ def invalid_reasons(evs: list[dict], family: str, denied: dict, returncode: int 
     if family != "control" and any(tool.get("name") in SPAWN_TOOLS for tool, _ in tool_uses(evs)):
         reasons.append("agent-spawn in plain-path arm")
     blocked = [d for d in denials(evs) if d["tool_name"] in CORPUS_TOOLS
-               and not any(denied_hit(p, denied) for p in tool_paths({"input": d["tool_input"]}))]
+               and not any(denied_hit(p, denied) for p in tool_paths({"name": d["tool_name"], "input": d["tool_input"]}))]
     if blocked:
         reasons.append("corpus read denied: " + ", ".join(
             str(d["tool_input"].get("file_path") or d["tool_input"].get("path") or d["tool_input"].get("pattern") or "?") for d in blocked))
@@ -222,19 +230,20 @@ def asking_tokens(evs: list[dict]) -> int:
 
 
 def total_tokens_events(evs: list[dict]) -> int:
-    """input + cache_read + cache_creation + output over every model call, subagents included; one count per message id."""
-    total, seen = 0, set()
+    """input + cache_read + cache_creation + output over every model call, subagents included. The events of one message
+    id repeat its usage; output_tokens may grow across them, so each id counts once with its largest value."""
+    per_message, anonymous = {}, 0
     for e in evs:
         message = e.get("message")
         if e.get("type") != "assistant" or not isinstance(message, dict) or not isinstance(message.get("usage"), dict):
             continue
+        count = _context(message["usage"]) + int(message["usage"].get("output_tokens") or 0)
         key = message.get("id")
-        if key is not None:
-            if key in seen:
-                continue
-            seen.add(key)
-        total += _context(message["usage"]) + int(message["usage"].get("output_tokens") or 0)
-    return total
+        if key is None:
+            anonymous += count
+        else:
+            per_message[key] = max(per_message.get(key, 0), count)
+    return sum(per_message.values()) + anonymous
 
 
 def total_tokens_modelusage(evs: list[dict]) -> int | None:

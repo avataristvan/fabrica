@@ -169,6 +169,9 @@ def run_all(questions: list[dict], arms: list[str], repeats: int, cfg: Config, r
             questions_file: Path, workers: int = 4) -> dict:
     """Run every missing (arm, question, run) and write the results after each one; present runs are skipped (resumable)."""
     results = load_results(results_path, cfg, questions_file)
+    changed = [a["arm"] for a in results["arms"] if a["arm"] in arms and a["setup"] != setup_of(a["arm"], cfg)]
+    if changed:
+        sys.exit(f"{results_path}: setup of {', '.join(changed)} differs from this run's flags; use a fresh --results")
     lock = threading.Lock()
     jobs = []
     for arm in arms:
@@ -178,7 +181,11 @@ def run_all(questions: list[dict], arms: list[str], repeats: int, cfg: Config, r
 
     def work(job: tuple) -> None:
         arm, question, index = job
-        run = run_one(arm, question, index, cfg)
+        try:
+            run = run_one(arm, question, index, cfg)
+        except OSError as exc:  # e.g. no `claude` on PATH: nothing ran, so nothing is recorded and a resume runs it
+            print(f"{arm:9} {question['id']}-{index}: NOT RUN {exc}", flush=True)
+            return
         with lock:
             runs = slot(results, arm, question, cfg)["runs"]
             runs.append(run)

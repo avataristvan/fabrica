@@ -251,3 +251,69 @@ def test_help_lists_flags(capsys):
         assert exc.code == 0
     out = capsys.readouterr().out
     assert all(flag in out for flag in ("--pilot", "--total-source", "--questions"))
+
+
+# review fixes
+
+def test_grep_regex_pattern_is_not_a_path():
+    out = score([assistant(tool("Grep", pattern="scripts", path=AREA)), assistant(text(GOOD)), result()])
+    assert not out["invalid"]
+
+
+def test_grep_context_line_leak_invalid():
+    evs = [assistant(tool("Grep", pattern="gold", path=AREA, **{"-C": 1})),
+           user(tool_result(f"{AREA}/docs/plans/x/chunks.md-12-some context")), assistant(text(GOOD)), result()]
+    assert "answer-key path touched" in score(evs)["invalid_reason"]
+
+
+def test_p_arm_answer_is_the_last_text_with_an_areas_line():
+    evs = [assistant(text("Plan: write `Areas read: /narrated` at the end.")), assistant(text(GOOD)),
+           assistant(text("Done.")), result()]
+    out = score(evs)
+    assert out["areas_read"] == ["/ws/fabrica", "/ws"] and out["answer"] == GOOD
+
+
+def test_task_notification_as_string_content():
+    note = f"<task-notification><result>{GOOD}</result></task-notification>"
+    out = score([{"type": "user", "message": {"content": note}}, result()], arm="control")
+    assert out["relied_on"] == ["rec_a", "arch_overview"]
+
+
+def test_events_total_takes_largest_output_per_message():
+    early = {"input_tokens": 10, "output_tokens": 1}
+    late = {"input_tokens": 10, "output_tokens": 40}
+    evs = stream.events(lines(assistant(text("a"), usage=early, msg_id="m1"), assistant(text("b"), usage=late, msg_id="m1")))
+    assert stream.total_tokens_events(evs) == 50
+
+
+def _fake_ok(calls):
+    def fake_run(cmd, cwd, **_):  # mock
+        calls.append(cmd)
+        return subprocess.CompletedProcess(cmd, 0, stdout="\n".join(lines(assistant(text(GOOD)), result())), stderr="")
+    return fake_run
+
+
+def test_resume_refuses_changed_setup(tmp_path, monkeypatch):
+    calls = []
+    monkeypatch.setattr(run.subprocess, "run", _fake_ok(calls))
+    questions = [{"id": "q1", "question": "Why?", "asked_area": AREA}]
+    cfg = run.Config(area=AREA, chain_root="/ws", plugin_dir="/ws/fabrica", out=tmp_path)
+    run.run_all(questions, ["p1-haiku"], 1, cfg, tmp_path / "r.json", tmp_path / "q.json", workers=1)
+    other = run.Config(area=AREA, chain_root="/ws", plugin_dir="/ws/fabrica", out=tmp_path, total_source="modelusage")
+    try:
+        run.run_all(questions, ["p1-haiku"], 2, other, tmp_path / "r.json", tmp_path / "q.json", workers=1)
+    except SystemExit as exc:
+        assert "differs" in str(exc)
+    else:
+        raise AssertionError("resume with a changed setup must refuse")
+    assert len(calls) == 1
+
+
+def test_process_that_cannot_start_is_not_recorded(tmp_path, monkeypatch):
+    def missing(cmd, cwd, **_):  # mock: no claude binary
+        raise FileNotFoundError("claude")
+    monkeypatch.setattr(run.subprocess, "run", missing)
+    cfg = run.Config(area=AREA, chain_root="/ws", plugin_dir="/ws/fabrica", out=tmp_path)
+    data = run.run_all([{"id": "q1", "question": "Why?", "asked_area": AREA}], ["p1-haiku"], 1, cfg,
+                       tmp_path / "r.json", tmp_path / "q.json", workers=1)
+    assert data["arms"][0]["questions"][0]["runs"] == []
