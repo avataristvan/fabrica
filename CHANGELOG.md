@@ -4,6 +4,10 @@
 
 Entries are newest first; a later entry can remove what an earlier one kept.
 
+### Changed: retro_check and focus_gate remind instead of blocking
+
+- `retro_check` no longer blocks a subagent stop: it still logs every checked stop and now returns a user-visible `systemMessage` naming the missing `[retro]` fields. `focus_gate` no longer denies a Write/Edit of `FOCUS.md`: a `PostToolUse` reminder (`additionalContext`) names `/fabrica:reflect` and the write stands; its `PreToolUse` and `Stop` registrations are gone and the reflect marker now lasts for the session. Only `librarian_status` still blocks (once).
+
 ### Changed: frontmatter key `topic:` replaces `area:`
 
 - The record key that names the topic folder (`docs/records/<topic>/<kind>/<id>.md`) is now `topic:`; `area:` was easily mistaken for an area (a folder holding `docs/records/`). The reader accepts both, the writer writes `topic:` at the old position, and the INDEX.md column is `topic`. `mem lint` reports a legacy `area:` as the fixable finding `legacy-topic-key` and `mem lint --fix` renames it and changes nothing else; both keys present with different values is `topic-conflict` (not fixable).

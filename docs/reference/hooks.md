@@ -1,6 +1,6 @@
 # Hooks
 
-Reference for the Claude Code lifecycle hooks ai-mem registers: the SessionStart routing hook and five enforcing modules (`retro_check`, `librarian_status`, `lint_after_write`, `focus_gate`, `reflect_reminder`). All are silent on failure (wrapped in try/except, exit 0, nothing on stderr) so they never interrupt a session. None of them injects record content: they route, check, or remind. Why: [Organisational memory](../explanation/organisational-memory.md), "Pull, not push".
+Reference for the Claude Code lifecycle hooks ai-mem registers: the SessionStart routing hook and five hook modules (`retro_check`, `librarian_status`, `lint_after_write`, `focus_gate`, `reflect_reminder`). All are silent on failure (wrapped in try/except, exit 0, nothing on stderr) so they never interrupt a session. None of them injects record content: they route, check, or remind. Why: [Organisational memory](../explanation/organisational-memory.md), "Pull, not push".
 
 ## SessionStart (`ai_mem/hook.py`)
 
@@ -22,21 +22,21 @@ If no part is generated, the hook exits silently.
 
 ## Enforcing hooks (`ai_mem/hooks/`)
 
-Hooks enforce THAT a ritual happens; roles decide HOW (`domain_hooks_enforce_that_roles_decide_how_2026_10_10`). Each module is a `python -m ai_mem.hooks.<name>` entry point, stdlib only, exit 0 and no stderr on any stdin. Ids and paths from stdin are untrusted: session ids are accepted only as `[A-Za-z0-9_-]{1,128}` before they become a file name, paths are normalised before the area walk, and a transcript that is not a regular file is never opened.
+Hooks check or remind THAT a ritual happens; roles decide HOW (`domain_hooks_enforce_that_roles_decide_how_2026_10_10`). Only `librarian_status` blocks, and only once; the others return a reminder. Each module is a `python -m ai_mem.hooks.<name>` entry point, stdlib only, exit 0 and no stderr on any stdin. Ids and paths from stdin are untrusted: session ids are accepted only as `[A-Za-z0-9_-]{1,128}` before they become a file name, paths are normalised before the area walk, and a transcript that is not a regular file is never opened.
 
 | Event | Module | Does |
 |---|---|---|
-| `SubagentStop` | `retro_check` | For listed roles only: is there a `[retro]` block with non-empty `records_consulted` and `record_candidates` (`none` counts)? First miss: `{"decision":"block","reason":...}` once; with `stop_hook_active` it only logs, so it cannot loop. |
+| `SubagentStop` | `retro_check` | For listed roles only: is there a `[retro]` block with non-empty `records_consulted` and `record_candidates` (`none` counts)? Every checked stop is logged; a miss returns a user-visible `systemMessage` naming the missing fields, never a block. |
 | `SubagentStop` | `librarian_status` | Only `fabrica:librarian`: the first non-empty line must be the areas line (`Areas read: <comma-separated paths>` or `Areas read: none`; case and `*`, `` ` ``, `>` decoration around the whole line or after the colon tolerated; `**Areas read**:` is a miss). Missing: `{"decision":"block","reason":...}` once; with `stop_hook_active` (still missing) a user-visible `systemMessage` instead, so it cannot loop. Writes no state. The reaction (check the areas, ask the user whether to go on without the history check) lives in the handoff protocol, not here. |
 | `PostToolUse` (`Write\|Edit`) | `lint_after_write` | When `tool_input.file_path` is a record file under some area's `docs/records/`, runs `records_lint` on that one record plus INDEX.md; findings come back as a `block` reason (the tool already ran), clean files produce nothing. When every finding is a migration finding (`legacy-refs`, `bare-id`, `link-stale`: an older record format), it returns a hint as `additionalContext` instead, so a project keeps editing until `mem lint --fix` migrates it. An experiment (`docs/experiments/<slug>/README.md`) or a handoff (`docs/handoff-<date>.md`) of an area is checked by the documentation map the same way. Never `--fix`. |
-| `UserPromptExpansion`, `PreToolUse` (`Write\|Edit`), `PostToolUse` (`Skill`), `Stop` | `focus_gate` | Changing the focus means a reflect. A typed `/fabrica:reflect` (`UserPromptExpansion`, `command_name`) or a model-invoked one (`PostToolUse` `Skill`, `tool_input.skill`) writes `$AI_MEM_PATH/reflect_started/<session_id>`. `PreToolUse` denies a Write/Edit of an area's `docs/records/FOCUS.md` without that marker (`permissionDecision: "deny"`, the reason names `/fabrica:reflect`); an allowed write is noted in the marker, and the next `Stop` removes it, so the next focus change needs the next reflect. A reflect that asks questions spans turns; its marker stays until FOCUS.md is written. Writes through Bash bypass it (`mem doctor`, Not concluded). Payloads verified with a fresh `claude -p` run (2026-11-05). |
+| `UserPromptExpansion`, `PostToolUse` (`Write\|Edit\|Skill`) | `focus_gate` | Changing the focus means a reflect. A typed `/fabrica:reflect` (`UserPromptExpansion`, `command_name`) or a model-invoked one (`PostToolUse` `Skill`, `tool_input.skill`) writes `$AI_MEM_PATH/reflect_started/<session_id>`. A `PostToolUse` Write/Edit of an area's `docs/records/FOCUS.md` without that marker gets `additionalContext` naming `/fabrica:reflect`; the write stands. The marker stays for the session (week-old markers are pruned when a new one is written), so one reflect silences the reminder for later FOCUS writes of that session. Writes through Bash bypass it (`mem doctor`, Not concluded). The `additionalContext` channel is the one `lint_after_write` uses. |
 | `Stop` | `reflect_reminder` | When the transcript shows a Write/Edit/MultiEdit and no `/reflect`, returns a user-visible `systemMessage` once per session (marker `$AI_MEM_PATH/reminded/<session_id>`). Never `block`. Scans incrementally: `$AI_MEM_PATH/reflect_scan/<session_id>.json` keeps the byte offset after the last complete line, so each Stop reads only what was appended; a shrunk or replaced transcript is rescanned. |
 
 `SubagentStop` also fires for subagents spawned by subagents (verified 2026-10-11: an `Explore` started by `the-coder` produced its own event), so a reviewer inside the-coder is checked directly.
 
 ### Retro roles
 
-The roles come from the plugin option `retro_roles`, else `$AI_MEM_PATH/retro_roles.json` (a JSON list of agent types); both missing or malformed means the default `["fabrica:anchor-lint"]`: the plugin enforces only the agents it ships; your own teams (e.g. `the-coder`) are added through the option. Other agent types produce no output and no log line.
+The roles come from the plugin option `retro_roles`, else `$AI_MEM_PATH/retro_roles.json` (a JSON list of agent types); both missing or malformed means the default `["fabrica:anchor-lint"]`: the plugin checks only the agents it ships; your own teams (e.g. `the-coder`) are added through the option. Other agent types produce no output and no log line.
 
 ### Retro log (`$AI_MEM_PATH/retro_log.jsonl`)
 
@@ -47,11 +47,11 @@ One JSON object per checked stop (the contract with `mem doctor`):
  "missing": ["records_consulted", "record_candidates"], "records_consulted": null, "record_candidates": null, "learned": null}
 ```
 
-`has_retro` is whether a `[retro]` marker was found; `missing` lists the required fields that are absent or empty; the three text fields hold the raw field text (`"none"` stays `"none"`, absent or empty is `null`), capped at 2000 characters. An agent that was blocked and then complied appears twice with the same `agent_id`: first with the miss, then with the complete block.
+`has_retro` is whether a `[retro]` marker was found; `missing` lists the required fields that are absent or empty; the three text fields hold the raw field text (`"none"` stays `"none"`, absent or empty is `null`), capped at 2000 characters.
 
 ### Registration
 
-The plugin registers its hooks in its own `hooks/hooks.json` (six modules on six events), each as `python3 "${CLAUDE_PLUGIN_ROOT}/hooks/run.py" <module>` (timeout 10). `run.py` puts the plugin root on `sys.path`, runs the module as `__main__` and always exits 0 with nothing on stderr, so a hook needs neither an installed package nor `|| true`. The modules use only the standard library, so the system `python3` suffices.
+The plugin registers its hooks in its own `hooks/hooks.json` (six modules on five events), each as `python3 "${CLAUDE_PLUGIN_ROOT}/hooks/run.py" <module>` (timeout 10). `run.py` puts the plugin root on `sys.path`, runs the module as `__main__` and always exits 0 with nothing on stderr, so a hook needs neither an installed package nor `|| true`. The modules use only the standard library, so the system `python3` suffices.
 
 Two plugin options reach the hooks as environment variables, `CLAUDE_PLUGIN_OPTION_RETRO_ROLES` (comma-separated agent types, read by `retro_check`) and `CLAUDE_PLUGIN_OPTION_DOCTOR_CADENCE_DAYS` (read by SessionStart). A variable that is unset or blank means the file or default named above; Claude Code exports an option only once a value is set. Runtime state stays in `$AI_MEM_PATH` (default `~/.local/share/ai-mem`), not in `${CLAUDE_PLUGIN_DATA}`: that variable is not in the Bash tool's environment, so `mem doctor` run by an agent could not find it.
 

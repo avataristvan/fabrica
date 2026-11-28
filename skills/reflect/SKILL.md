@@ -1,6 +1,6 @@
 ---
 name: reflect
-description: "Lightweight end-of-session standup at a context boundary. Run after completing a task. Writes the handoff (state) and hands record candidates to the archivist. Closes the Plan → Code → Reflect loop. Subagents: always append a [retro] block at the end of your response (learned: / blocked: / next:)."
+description: "Lightweight end-of-session standup at a context boundary. Run after completing a task. Writes the handoff (state) and hands record candidates to the archivist. Closes the Plan → Code → Reflect loop. Subagents: always append a [retro] block at the end of your response (learned: / blocked: / next: / records_consulted: / record_candidates:)."
 ---
 
 Lightweight end-of-session standup. Run after completing a task, or at any other context boundary (chunk handoff, change of mode). Closes the Plan → Code → Reflect loop.
@@ -67,7 +67,7 @@ Every item lives in exactly one place: `FOCUS.md` (now and next) or `BACKLOG.md`
 
 ## Step 5 — Handoff (state)
 
-Ask: **"What is your next focus?"** (or derive it from Step 4 if obvious). A focus changes only here: before a new focus, `/reflect` runs, and a hook denies writing `FOCUS.md` in a session where no reflect has started (the focus gate).
+Ask: **"What is your next focus?"** (or derive it from Step 4 if obvious). A focus changes only here: before a new focus, `/reflect` runs (a hook reminds when `FOCUS.md` is written in a session where no reflect has started).
 
 Write the handoff yourself, as plain files in the area — this is state, overwritten each time; git keeps the history, so no dates or status words that will rot inside the text:
 
@@ -139,7 +139,8 @@ When spawning subagents for non-trivial tasks, add this to the end of their prom
 > learned: <what was surprising or did not work — or "nothing">
 > blocked: <what got in your way — or "nothing">
 > next: <a suggestion for a next step — or "nothing">
+> records_consulted: <record paths relative to the area that carried a decision or a finding — or "none">
 > record_candidates: <decisions or learnings that should stay as a record, in plain text — or "none">
 > ```
 
-The main agent reads this block in Step 1; `learned:` and `record_candidates:` lines become record candidates in Step 6 and `next:` lines next-step suggestions in Step 4. Subagents never write records themselves — they deliver candidates. This makes subagent observations (silent fallbacks, tool failures, dead ends) visible without requiring transcript review.
+The main agent reads this block in Step 1; `learned:` and `record_candidates:` lines become record candidates in Step 6 and `next:` lines next-step suggestions in Step 4. Subagents never write records themselves — they deliver candidates. This makes subagent observations (silent fallbacks, tool failures, dead ends) visible without requiring transcript review. The canonical text of the block is handoff-protocol §3 (skill `fabrica:handoff-protocol`).

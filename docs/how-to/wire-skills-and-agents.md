@@ -75,7 +75,7 @@ records_consulted: <ids that carried a decision or a finding, or "none">
 record_candidates: <plain text: what should become a record, or which record is touched or refuted, or "none">
 ```
 
-The enforcing `SubagentStop` hook ([hooks](../reference/hooks.md)) checks `records_consulted` and `record_candidates` for the roles in the plugin option `retro_roles` (default only `fabrica:anchor-lint`; add your own teams with `/plugin configure fabrica@fabrica`). The orchestrator reads the blocks during `/reflect` (Step 1); `learned:` and `record_candidates:` become candidates for the archivist.
+The `SubagentStop` hook ([hooks](../reference/hooks.md)) checks `records_consulted` and `record_candidates` for the roles in the plugin option `retro_roles` (default only `fabrica:anchor-lint`; add your own teams with `/plugin configure fabrica@fabrica`) and reminds when one is missing. The orchestrator reads the blocks during `/reflect` (Step 1); `learned:` and `record_candidates:` become candidates for the archivist.
 
 **Reference implementation (shipped with this repo):** `examples/agents/example-agent-with-memory.md` — copy it to `~/.claude/agents/<name>.md`, rename, and fill in the actual job.
 
