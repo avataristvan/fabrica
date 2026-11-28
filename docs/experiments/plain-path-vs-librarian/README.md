@@ -55,7 +55,7 @@ The runs use the runner [run.py](../../../scripts/eval_plain_path/run.py), with 
 Every arm answers in the librarian's shape ([domain_librarian_answer_starts_with_areas_read_line_degraded_dropped_2026_11_27](../../records/plugin/decisions/domain_librarian_answer_starts_with_areas_read_line_degraded_dropped_2026_11_27.md)). The first line is `Areas read: …`, then `Answer:`, then `Relied on:`.
 
 Environment, the same for every arm:
-- cwd is a fresh empty scratch dir, with `--setting-sources project,local` and `--add-dir /home/istvan/workspace` (the chain root). Nothing comes from the user's home config ([domain_evals_ship_own_fixtures_read_nothing_from_user_home_2026_11_23](../../records/evaluation/decisions/domain_evals_ship_own_fixtures_read_nothing_from_user_home_2026_11_23.md)).
+- cwd is a fresh empty scratch dir, with `--setting-sources project,local` and `--add-dir /home/istvan/workspace` (the chain root). The intent is that nothing comes from the user's home config; whether `~/.claude/CLAUDE.md` still loads under these flags is checked in the pilot and named in the setup line ([domain_evals_ship_own_fixtures_read_nothing_from_user_home_2026_11_23](../../records/evaluation/decisions/domain_evals_ship_own_fixtures_read_nothing_from_user_home_2026_11_23.md)).
 - Tools are Read, Grep and Glob. The control arm also gets Agent, plus `--plugin-dir <main checkout>` and `--add-dir <main checkout>/reference`.
 - The answer keys are denied by read-deny rules on the area's `scripts/**`, `docs/experiments/**`, `docs/plans/**` and `docs/handoff-*.md`.
 - Output comes as stream-json, which is graded instead of the `result` text ([learning_claude_p_json_result_is_last_message_grade_stream_json_2026_10_12](../../records/plugin/learnings/learning_claude_p_json_result_is_last_message_grade_stream_json_2026_10_12.md)).
@@ -63,7 +63,7 @@ Environment, the same for every arm:
 A run is **invalid** (excluded, listed with its reason, never rerun) when:
 - any `tool_use` in its stream, the subagent's included, has a path or pattern under a denied path;
 - it is a plain-path run with an `Agent` or `Task` tool_use;
-- the result event lists a Read, Grep or Glob permission denial outside the denied paths;
+- the result event lists a Read, Grep or Glob permission denial outside the denied paths (whether denials inside the librarian subagent show up there is unverified; the pilot checks it and the setup line names the outcome);
 - the answer has no `Areas read:` line, or that line says `Areas read: none`;
 - the `claude` process crashed or left no `result` event.
 
@@ -95,7 +95,7 @@ There are seven real past questions, each with a confirmed answer. Each question
 | q6 | `docs/plans/plain-path-and-pruning/chunks.md`, Chunk 6; `4d78ee6:docs/handoff-2026-11-28.md`, Conclusions 2 and 6 | 8 | 2 |
 | q7 | `docs/plans/plain-path-and-pruning/chunks.md`, Chunk 2 | 6 | 1 |
 
-Records written after a question was answered may answer it too; citing them is neither a hit nor a penalty, since only gold ids count. One record carries three questions (q1, q3, q4). This is accepted because each question was asked separately in real work.
+Records written after a question was answered may answer it too; citing them is neither a hit nor a penalty, since only gold ids count. Some gold records recur across questions (two of them in three questions each). This is accepted because each question was asked separately in real work.
 
 ## Cost estimate (not built)
 
