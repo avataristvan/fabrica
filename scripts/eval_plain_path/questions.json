@@ -1,0 +1,119 @@
+{
+  "date": "2026-11-28",
+  "area": "/home/istvan/workspace/ai-architecture/fabrica",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "A librarian lookup can fail silently: it answers \"not documented\" although it could not read its navigation reference or searched the wrong area. We want every librarian answer to start with a fixed line naming the areas it read, and the rule for how the caller reacts to that line stated in one place. Which recorded decisions, learnings or invariants bear on this?",
+      "asked_area": "/home/istvan/workspace/ai-architecture/fabrica",
+      "origin": "10496a7:docs/plans/librarian-status-line/chunks.md (Chunk 1, Decisions and Anchors)",
+      "gold": [
+        "learning_librarian_reads_nav_reference_in_installed_plugin_2026_10_12",
+        "learning_librarian_complete_on_citations_weak_on_completeness_2026_11_05",
+        "learning_librarian_answer_must_be_in_before_first_edit_at_chunk_start_2026_10_31",
+        "domain_write_threshold_also_stated_in_handoff_protocol_2026_11_23",
+        "domain_hooks_enforce_that_roles_decide_how_2026_10_10",
+        "pattern_duties_belong_in_enforcing_mechanisms_not_learnings_2026_10_18"
+      ],
+      "carriers": [
+        "learning_librarian_complete_on_citations_weak_on_completeness_2026_11_05",
+        "learning_librarian_reads_nav_reference_in_installed_plugin_2026_10_12"
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "We want a SubagentStop hook that checks the librarian's answer for a required first line: block once when the line is missing, otherwise only notify. Which recorded decisions or learnings constrain how such a hook may behave and which agents it may match?",
+      "asked_area": "/home/istvan/workspace/ai-architecture/fabrica",
+      "origin": "10496a7:docs/plans/librarian-status-line/chunks.md (Chunk 2, Decisions and Anchors)",
+      "gold": [
+        "domain_hooks_enforce_that_roles_decide_how_2026_10_10",
+        "learning_subagentstop_fires_for_nested_subagents_2026_10_11",
+        "domain_retro_default_roles_only_plugin_shipped_agents_2026_10_12",
+        "pattern_hook_stdin_is_untrusted_2026_10_11",
+        "domain_lint_after_write_treats_migration_findings_as_a_hint_2026_11_15"
+      ],
+      "carriers": [
+        "domain_hooks_enforce_that_roles_decide_how_2026_10_10"
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Our setup eval drives a session through `claude -p --plugin-dir` that spawns the librarian. We want to grant the librarian read access to the plugin's reference folder for the eval run only, and mark a run invalid when the librarian could not read what it needed. What is recorded about the librarian's read permissions under `claude -p`, grading `claude -p` output, keeping eval runs free of the user's home configuration, and handling invalid runs?",
+      "asked_area": "/home/istvan/workspace/ai-architecture/fabrica",
+      "origin": "10496a7:docs/plans/librarian-status-line/chunks.md (Chunk 3, Decisions and Anchors)",
+      "gold": [
+        "learning_librarian_reads_nav_reference_in_installed_plugin_2026_10_12",
+        "learning_claude_p_json_result_is_last_message_grade_stream_json_2026_10_12",
+        "domain_evals_ship_own_fixtures_read_nothing_from_user_home_2026_11_23",
+        "learning_setting_sources_drops_user_claude_md_for_claude_p_2026_10_12",
+        "domain_archivist_acceptance_closed_fail_use_carries_2026_10_13"
+      ],
+      "carriers": [
+        "learning_librarian_reads_nav_reference_in_installed_plugin_2026_10_12"
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Sessions reported permission denials when the librarian tried to read its navigation reference. Do everyday interactive sessions with the installed plugin need a permission change, or does the cause lie elsewhere?",
+      "asked_area": "/home/istvan/workspace/ai-architecture/fabrica",
+      "origin": "af88daf:docs/handoff-2026-11-27.md (Conclusion 1)",
+      "gold": [
+        "learning_librarian_reads_nav_reference_in_installed_plugin_2026_10_12"
+      ],
+      "carriers": [
+        "learning_librarian_reads_nav_reference_in_installed_plugin_2026_10_12"
+      ]
+    },
+    {
+      "id": "q5",
+      "question": "Before building a trace log for hooks, we want to check whether a `claude -p --plugin-dir` run with hook events in stream-json and hook debug logging already shows which plugin hooks fire. What is recorded about hooks firing, or not showing up, in such runs, and how were undocumented hook payloads verified before?",
+      "asked_area": "/home/istvan/workspace/ai-architecture/fabrica",
+      "origin": "docs/plans/plain-path-and-pruning/chunks.md (Chunk 5, Decisions; planned 2026-11-28 at 8b29961)",
+      "gold": [
+        "learning_claude_p_plugin_dir_runs_showed_no_subagentstop_event_unconfirmed_2026_11_27",
+        "learning_undocumented_hook_payloads_verified_with_throwaway_plugin_2026_11_05",
+        "learning_subagentstop_fires_for_nested_subagents_2026_10_11"
+      ],
+      "carriers": [
+        "learning_claude_p_plugin_dir_runs_showed_no_subagentstop_event_unconfirmed_2026_11_27"
+      ]
+    },
+    {
+      "id": "q6",
+      "question": "We plan a pruning pass over the Fabrica hooks that block or deny (the retro check, the librarian answer check, the focus gate): each is kept only where a documented failure justifies blocking instead of a reminder. What is recorded about what hooks are allowed to do, and what is on record about each of these three hooks: its decision, its scope, a documented failure, or evidence of its effect?",
+      "asked_area": "/home/istvan/workspace/ai-architecture/fabrica",
+      "origin": "docs/plans/plain-path-and-pruning/chunks.md (Chunk 6, Decisions; planned 2026-11-28 at 8b29961) and 4d78ee6:docs/handoff-2026-11-28.md (Conclusions 2 and 6)",
+      "gold": [
+        "domain_hooks_are_automatic_reminders_only_blocking_hooks_need_observed_failure_2026_11_28",
+        "domain_hooks_enforce_that_roles_decide_how_2026_10_10",
+        "pattern_convention_enforcement_gap",
+        "learning_hook_effect_never_measured_retro_fields_missing_2026_11_28",
+        "learning_doctor_effect_retro_missing_signal_unreliable_2026_10_12",
+        "domain_librarian_status_hook_blocks_once_on_missing_line_never_on_degraded_2026_11_27",
+        "domain_focus_change_requires_reflect_hook_denies_focus_write_2026_11_15",
+        "domain_retro_default_roles_only_plugin_shipped_agents_2026_10_12"
+      ],
+      "carriers": [
+        "domain_hooks_are_automatic_reminders_only_blocking_hooks_need_observed_failure_2026_11_28",
+        "domain_hooks_enforce_that_roles_decide_how_2026_10_10"
+      ]
+    },
+    {
+      "id": "q7",
+      "question": "We want to measure whether an agent that follows the plain record-reading procedure itself, without spawning the librarian, finds the same records as the librarian, in fresh `claude -p` runs. What is recorded that constrains how such an eval must be set up: where answer keys may live, what the runs may read, how their output is graded, and how the librarian's answer is shaped and extracted from the stream?",
+      "asked_area": "/home/istvan/workspace/ai-architecture/fabrica",
+      "origin": "docs/plans/plain-path-and-pruning/chunks.md (Chunk 2, Decisions; planned 2026-11-28 at 8b29961)",
+      "gold": [
+        "pattern_eval_artifacts_outside_agent_readable_corpus",
+        "domain_evals_ship_own_fixtures_read_nothing_from_user_home_2026_11_23",
+        "learning_claude_p_json_result_is_last_message_grade_stream_json_2026_10_12",
+        "domain_librarian_answer_starts_with_areas_read_line_degraded_dropped_2026_11_27",
+        "learning_setup_eval_librarian_extractor_counts_only_agent_results_and_guards_message_shape_2026_11_27",
+        "learning_eval_permission_denials_of_librarian_subagent_unverified_2026_11_27"
+      ],
+      "carriers": [
+        "pattern_eval_artifacts_outside_agent_readable_corpus"
+      ]
+    }
+  ]
+}
