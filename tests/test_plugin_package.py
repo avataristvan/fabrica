@@ -90,11 +90,12 @@ def test_runner_session_start_prints_the_area_line(tmp_path: Path) -> None:
     assert f"Area: {area}" in result.stdout
 
 
-def test_runner_retro_check_blocks_once(tmp_path: Path) -> None:
+def test_runner_retro_check_reminds(tmp_path: Path) -> None:
     event = {"agent_type": "fabrica:anchor-lint", "agent_id": "a1", "session_id": "s1", "last_assistant_message": "no retro"}
     result = _run_hook(tmp_path, "ai_mem.hooks.retro_check", json.dumps(event), tmp_path)
     assert result.returncode == 0 and result.stderr == ""
-    assert json.loads(result.stdout)["decision"] == "block"
+    out = json.loads(result.stdout)
+    assert "systemMessage" in out and "decision" not in out
 
 
 def test_runner_is_silent_and_exits_zero_on_hostile_input(tmp_path: Path) -> None:
