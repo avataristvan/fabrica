@@ -14,4 +14,3 @@ Scope: packaging of ai-mem's own plugin. How a team plugin is packaged is knowle
 - derived_from: [domain_review_is_skill_with_anchor_lint_agent_2026_10_12](../../workflow/decisions/domain_review_is_skill_with_anchor_lint_agent_2026_10_12.md)
 - related: [pattern_generic_core_selective_agent_activation](pattern_generic_core_selective_agent_activation.md)
 - related: [domain_dev_team_requires_fabrica_no_reduced_team_2026_11_01](../../../../../docs/records/workflow/decisions/domain_dev_team_requires_fabrica_no_reduced_team_2026_11_01.md)
-- related: [domain_ai_architecture_is_collection_of_teams_tools_rituals_2026_11_28](../../../../../docs/records/workflow/decisions/domain_ai_architecture_is_collection_of_teams_tools_rituals_2026_11_28.md)
