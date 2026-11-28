@@ -22,7 +22,7 @@ If no part is generated, the hook exits silently.
 
 ## Enforcing hooks (`ai_mem/hooks/`)
 
-Hooks check or remind THAT a ritual happens; roles decide HOW (`domain_hooks_enforce_that_roles_decide_how_2026_10_10`). Only `librarian_status` blocks, and only once; the others return a reminder. Each module is a `python -m ai_mem.hooks.<name>` entry point, stdlib only, exit 0 and no stderr on any stdin. Ids and paths from stdin are untrusted: session ids are accepted only as `[A-Za-z0-9_-]{1,128}` before they become a file name, paths are normalised before the area walk, and a transcript that is not a regular file is never opened.
+Hooks check or remind THAT a ritual happens; roles decide HOW (`domain_hooks_enforce_that_roles_decide_how_2026_10_10`). Only `librarian_status` blocks a stop, and only once; `lint_after_write` reports after the tool ran, the others remind. Each module is a `python -m ai_mem.hooks.<name>` entry point, stdlib only, exit 0 and no stderr on any stdin. Ids and paths from stdin are untrusted: session ids are accepted only as `[A-Za-z0-9_-]{1,128}` before they become a file name, paths are normalised before the area walk, and a transcript that is not a regular file is never opened.
 
 | Event | Module | Does |
 |---|---|---|
