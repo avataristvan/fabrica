@@ -1,7 +1,7 @@
 """SubagentStop hook: does a listed role's last answer end in a `[retro]` block with the two memory fields?
 
-The first miss blocks once with a one-line reason (the subagent continues and adds the block); with
-`stop_hook_active` the hook only logs, so it can never loop. Every checked stop appends one line to
+A miss never stops the subagent: the hook returns one user-visible `systemMessage` naming the missing
+fields. Every checked stop appends one line to
 `$AI_MEM_PATH/retro_log.jsonl` (schema in docs/reference/hooks.md, read by `mem doctor`). Roles are listed in
 the plugin option `CLAUDE_PLUGIN_OPTION_RETRO_ROLES` (comma-separated agent types), else
 `$AI_MEM_PATH/retro_roles.json` (a JSON list); other agent types produce no output and no log.
@@ -69,7 +69,7 @@ def _log(entry: dict) -> None:
         with open(directory / RETRO_LOG, "a", encoding="utf-8") as handle:
             handle.write(json.dumps(entry, ensure_ascii=False) + "\n")
     except OSError:
-        pass  # an unwritable log must not turn off the block
+        pass  # an unwritable log must not turn off the reminder
 
 
 def handle(event: dict) -> dict | None:
@@ -91,11 +91,10 @@ def handle(event: dict) -> dict | None:
         "record_candidates": _field(present, "record_candidates"),
         "learned": _field(present, "learned"),
     })
-    if not missing or event.get("stop_hook_active") is True:
+    if not missing:
         return None
     return {
-        "decision": "block",
-        "reason": f"Your [retro] block is missing: {', '.join(missing)}. Add it as the last part of your answer.",
+        "systemMessage": f"{agent_type} ended without a complete [retro] block (missing: {', '.join(missing)}); its record candidates may be incomplete.",
     }
 
 

@@ -44,23 +44,25 @@ def test_complete_retro_passes_and_logs_the_schema(state: Path) -> None:
     assert entry["learned"] == "nothing new" and isinstance(entry["ts"], float)
 
 
-def test_missing_retro_blocks_once_and_logs(state: Path) -> None:
+def test_missing_retro_reminds_and_logs(state: Path) -> None:
     out = retro_check.handle(_event("Done, no retro."))
-    assert out["decision"] == "block"
-    assert "records_consulted" in out["reason"] and "record_candidates" in out["reason"]
+    assert "decision" not in out
+    assert "fabrica:anchor-lint" in out["systemMessage"]
+    assert "records_consulted" in out["systemMessage"] and "record_candidates" in out["systemMessage"]
     (entry,) = _log(state)
     assert entry["has_retro"] is False and entry["missing"] == ["records_consulted", "record_candidates"]
     assert entry["records_consulted"] is None
 
 
-def test_stop_hook_active_logs_without_blocking(state: Path) -> None:
-    assert retro_check.handle(_event("still no retro", stop_hook_active=True)) is None
+def test_stop_hook_active_gives_the_same_reminder_and_logs(state: Path) -> None:
+    out = retro_check.handle(_event("still no retro", stop_hook_active=True))
+    assert out == retro_check.handle(_event("still no retro"))
     assert _log(state)[0]["has_retro"] is False
 
 
 def test_partial_retro_names_only_the_missing_field(state: Path) -> None:
     out = retro_check.handle(_event("[retro]\nlearned: x\nrecords_consulted: id_a, id_b\n"))
-    assert "record_candidates" in out["reason"] and "records_consulted" not in out["reason"]
+    assert "record_candidates" in out["systemMessage"] and "records_consulted" not in out["systemMessage"]
     entry = _log(state)[0]
     assert entry["has_retro"] is True and entry["missing"] == ["record_candidates"]
     assert entry["records_consulted"] == "id_a, id_b"
@@ -74,7 +76,7 @@ def test_multiline_candidates_and_markdown_keys() -> None:
 
 def test_empty_field_counts_as_missing() -> None:
     out = retro_check.handle(_event("[retro]\nrecords_consulted:\nrecord_candidates: none\n"))
-    assert "records_consulted" in out["reason"]
+    assert "records_consulted" in out["systemMessage"]
 
 
 def test_unlisted_role_produces_no_output_and_no_log(state: Path) -> None:
@@ -84,13 +86,13 @@ def test_unlisted_role_produces_no_output_and_no_log(state: Path) -> None:
 
 def test_roles_come_from_the_config_file(state: Path) -> None:
     (state / "retro_roles.json").write_text('["Explore"]')
-    assert retro_check.handle(_event("no retro", agent_type="Explore"))["decision"] == "block"
+    assert retro_check.handle(_event("no retro", agent_type="Explore"))["systemMessage"]
     assert retro_check.handle(_event("no retro", agent_type="the-coder")) is None
 
 
 def test_malformed_roles_file_falls_back_to_default(state: Path) -> None:
     (state / "retro_roles.json").write_text("{not json")
-    assert retro_check.handle(_event("no retro"))["decision"] == "block"
+    assert retro_check.handle(_event("no retro"))["systemMessage"]
 
 
 def test_log_values_are_capped(state: Path) -> None:
@@ -99,26 +101,33 @@ def test_log_values_are_capped(state: Path) -> None:
     assert len(entry["records_consulted"]) == 2000 and len(entry["agent_id"]) == 200
 
 
-def test_unwritable_log_still_blocks(state: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_unwritable_log_still_reminds(state: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     blocker = state / "file"
     blocker.write_text("x")
     monkeypatch.setenv("AI_MEM_PATH", str(blocker))
-    assert retro_check.handle(_event("no retro"))["decision"] == "block"
+    assert retro_check.handle(_event("no retro"))["systemMessage"]
 
 
 def test_anchor_lint_is_a_default_retro_role(state: Path) -> None:
     assert "fabrica:anchor-lint" in retro_check.DEFAULT_ROLES
-    assert retro_check.handle(_event("no retro", agent_type="fabrica:anchor-lint"))["decision"] == "block"
+    assert retro_check.handle(_event("no retro", agent_type="fabrica:anchor-lint"))["systemMessage"]
 
 
 def test_plugin_option_beats_the_config_file(state: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     (state / "retro_roles.json").write_text('["the-coder"]')
     monkeypatch.setenv("CLAUDE_PLUGIN_OPTION_RETRO_ROLES", "Explore, fabrica:anchor-lint")
-    assert retro_check.handle(_event("no retro", agent_type="Explore"))["decision"] == "block"
+    assert retro_check.handle(_event("no retro", agent_type="Explore"))["systemMessage"]
     assert retro_check.handle(_event("no retro", agent_type="the-coder")) is None
+
+
+def test_no_output_ever_carries_a_decision(state: Path) -> None:
+    for message in ("no retro", "[retro]\nlearned: x\n", FULL, None):
+        for extra in ({}, {"stop_hook_active": True}):
+            out = retro_check.handle(_event(message, **extra))
+            assert out is None or "decision" not in out
 
 
 def test_blank_plugin_option_falls_back_to_the_config_file(state: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     (state / "retro_roles.json").write_text('["Explore"]')
     monkeypatch.setenv("CLAUDE_PLUGIN_OPTION_RETRO_ROLES", " , ")
-    assert retro_check.handle(_event("no retro", agent_type="Explore"))["decision"] == "block"
+    assert retro_check.handle(_event("no retro", agent_type="Explore"))["systemMessage"]
