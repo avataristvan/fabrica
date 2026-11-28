@@ -15,3 +15,4 @@ Scope: Librarian reading, as written in reference/navigating_records.md (same co
 - related: [pattern_bubble_up_lookup_stops_at_root_2026_10_11](../../plugin/decisions/pattern_bubble_up_lookup_stops_at_root_2026_10_11.md)
 - related: [domain_archivist_writes_home_and_ancestors_only_2026_10_23](domain_archivist_writes_home_and_ancestors_only_2026_10_23.md)
 - related: [domain_dev_team_usage_knowledge_lives_in_workspace_root_2026_11_28](domain_dev_team_usage_knowledge_lives_in_workspace_root_2026_11_28.md)
+- related: [learning_librarian_skipped_ancestor_chain_after_reload_2026_11_28](../learnings/learning_librarian_skipped_ancestor_chain_after_reload_2026_11_28.md)

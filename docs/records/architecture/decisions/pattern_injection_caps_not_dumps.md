@@ -11,3 +11,4 @@ Why: Capped designs cost the same at 77 or 770 entries (e.g. the-coder's session
 ## Edges
 
 - derived_from: [learning_pretool_push_dominated_context_footprint_2026_09_12](../learnings/learning_pretool_push_dominated_context_footprint_2026_09_12.md)
+- related: [domain_hooks_are_automatic_reminders_only_blocking_hooks_need_observed_failure_2026_11_28](domain_hooks_are_automatic_reminders_only_blocking_hooks_need_observed_failure_2026_11_28.md)

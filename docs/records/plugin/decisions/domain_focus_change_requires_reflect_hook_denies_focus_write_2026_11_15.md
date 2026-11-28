@@ -15,3 +15,4 @@ Evidence: aee0f7c:docs/plans/documentation-map/chunks.md (P5c).
 - related: [domain_doctor_docs_and_not_concluded_sections_detect_skipped_reflect_2026_11_15](domain_doctor_docs_and_not_concluded_sections_detect_skipped_reflect_2026_11_15.md)
 - related: [learning_undocumented_hook_payloads_verified_with_throwaway_plugin_2026_11_05](../learnings/learning_undocumented_hook_payloads_verified_with_throwaway_plugin_2026_11_05.md)
 - related: [learning_focus_gate_denies_second_focus_write_after_reflect_2026_11_22](../learnings/learning_focus_gate_denies_second_focus_write_after_reflect_2026_11_22.md)
+- related: [domain_hooks_are_automatic_reminders_only_blocking_hooks_need_observed_failure_2026_11_28](../../architecture/decisions/domain_hooks_are_automatic_reminders_only_blocking_hooks_need_observed_failure_2026_11_28.md)

@@ -17,3 +17,4 @@ Concrete instance: The Plan->Code->Reflect loop and ai-mem practices have no cod
 - related: [pattern_duties_belong_in_enforcing_mechanisms_not_learnings_2026_10_18](../../architecture/decisions/pattern_duties_belong_in_enforcing_mechanisms_not_learnings_2026_10_18.md)
 - related: [domain_hooks_enforce_that_roles_decide_how_2026_10_10](../../architecture/decisions/domain_hooks_enforce_that_roles_decide_how_2026_10_10.md)
 - related: [pattern_pre_action_rules_go_to_claude_md_cue_names_the_moment_2026_11_05](../../workflow/decisions/pattern_pre_action_rules_go_to_claude_md_cue_names_the_moment_2026_11_05.md)
+- related: [domain_hooks_are_automatic_reminders_only_blocking_hooks_need_observed_failure_2026_11_28](../../architecture/decisions/domain_hooks_are_automatic_reminders_only_blocking_hooks_need_observed_failure_2026_11_28.md)

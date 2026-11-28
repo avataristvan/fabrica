@@ -13,3 +13,4 @@ Evidence: `mem doctor --root .` on 2026-10-12 (Effect section); the coder report
 
 - related: [domain_doctor_diagnoses_ritual_erosion_2026_10_10](../decisions/domain_doctor_diagnoses_ritual_erosion_2026_10_10.md)
 - related: [domain_doctor_retired_system_check_is_keyword_heuristic_2026_10_12](../decisions/domain_doctor_retired_system_check_is_keyword_heuristic_2026_10_12.md)
+- related: [learning_hook_effect_never_measured_retro_fields_missing_2026_11_28](learning_hook_effect_never_measured_retro_fields_missing_2026_11_28.md)

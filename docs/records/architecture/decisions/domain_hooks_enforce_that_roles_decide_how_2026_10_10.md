@@ -22,3 +22,5 @@ Scope: plugin hooks/, the [retro] contract, `mem lint`; see docs/reference/hooks
 - related: [domain_coder_tests_run_by_subagentstop_hook_2026_10_19](../../../../../../docs/records/architecture/decisions/domain_coder_tests_run_by_subagentstop_hook_2026_10_19.md)
 - derived_from: [pattern_convention_enforcement_gap](../../general/decisions/pattern_convention_enforcement_gap.md)
 - related: [domain_librarian_status_reaction_rule_lives_once_in_handoff_protocol_2026_11_27](../../plugin/decisions/domain_librarian_status_reaction_rule_lives_once_in_handoff_protocol_2026_11_27.md)
+- related: [domain_hooks_are_automatic_reminders_only_blocking_hooks_need_observed_failure_2026_11_28](domain_hooks_are_automatic_reminders_only_blocking_hooks_need_observed_failure_2026_11_28.md)
+- related: [learning_hook_effect_never_measured_retro_fields_missing_2026_11_28](../learnings/learning_hook_effect_never_measured_retro_fields_missing_2026_11_28.md)
