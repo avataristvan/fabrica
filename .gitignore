@@ -11,3 +11,6 @@ build/
 
 # Sources with personal or private matter stay local until the user releases them (chunk 5b-1).
 docs/sources/origin_story.md
+
+# Raw eval streams (plain-path-vs-librarian); never committed, never referenced from docs.
+data/
