@@ -41,7 +41,7 @@ records_consulted: <record paths relative to the area (`docs/records/<topic>/<ki
 record_candidates: <plain text: what from this work should become a record, or which existing record it touches or refutes, or "none">
 ```
 
-`none` is a valid value; an empty or absent field is not (`retro_check` blocks once). A candidate is plain text with its reason; the type, id, area and edges are the archivist's judgment (`docs/reference/hooks.md`, `domain_archivist_who_what_how_2026_10_10`). Name a candidate only when it is not derivable from the code, the docs or a record and would surprise someone without this session's context; a decision also needs an alternative that was weighed. What was done, what is next and ideas for another project are not candidates: next steps go to `next:`, the rest to `FOCUS.md`/`BACKLOG.md` of the area they belong to (`domain_archivist_write_threshold_2026_10_19`).
+`none` is a valid value; an empty or absent field is not (`retro_check` logs it and reminds). A candidate is plain text with its reason; the type, id, area and edges are the archivist's judgment (`docs/reference/hooks.md`, `domain_archivist_who_what_how_2026_10_10`). Name a candidate only when it is not derivable from the code, the docs or a record and would surprise someone without this session's context; a decision also needs an alternative that was weighed. What was done, what is next and ideas for another project are not candidates: next steps go to `next:`, the rest to `FOCUS.md`/`BACKLOG.md` of the area they belong to (`domain_archivist_write_threshold_2026_10_19`).
 
 ## 4. Never write records yourself
 
@@ -56,7 +56,7 @@ If `records_consulted` stays `none` over many boundaries, the step has become ri
 
 ## 5. Where the rest of the work goes
 
-What a team writes besides record candidates has a fixed place, `${CLAUDE_PLUGIN_ROOT}/reference/documentation_map.md`: a team that keeps a plan keeps it at `docs/plans/<slug>/` of the area (`brief.md`, `chunks.md`; progress lives in the chunks file), runs and results go into `docs/experiments/<slug>/README.md` while the work runs, never into a handoff, and raw data stays out of `docs/` and out of git. How a team makes its plans is its own business; the place is not. The focus changes only through `/fabrica:reflect` (a hook denies other writes to `FOCUS.md`); a team's progress lives in its plan, not in the focus.
+What a team writes besides record candidates has a fixed place, `${CLAUDE_PLUGIN_ROOT}/reference/documentation_map.md`: a team that keeps a plan keeps it at `docs/plans/<slug>/` of the area (`brief.md`, `chunks.md`; progress lives in the chunks file), runs and results go into `docs/experiments/<slug>/README.md` while the work runs, never into a handoff, and raw data stays out of `docs/` and out of git. How a team makes its plans is its own business; the place is not. The focus changes only through `/fabrica:reflect` (a hook reminds on other writes to `FOCUS.md`); a team's progress lives in its plan, not in the focus.
 
 ## Who calls when
 
@@ -69,7 +69,7 @@ What a team writes besides record candidates has a fixed place, `${CLAUDE_PLUGIN
 
 ## What a caller passes to `anchor-lint`
 
-Used by the coder (or any caller) at the code-to-review boundary, for the anchors of its own chunk. The agent's fixed *how* (verdict per anchor, user records, librarian question, `[retro]`) lives in `examples/agents/anchor-lint.md`; the caller passes only the *what*:
+Used by the coder (or any caller) at the code-to-review boundary, for the anchors of its own chunk. The agent's fixed *how* (verdict per anchor, user records, librarian question, `[retro]`) lives in `agents/anchor-lint.md`; the caller passes only the *what*:
 
 ```
 chunk: <name of the chunk>

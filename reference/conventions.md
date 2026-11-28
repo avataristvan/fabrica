@@ -24,9 +24,9 @@ This file points and does not restate: the detailed text of each convention stay
 
 **Paste:** When a subagent ends a boundary (a chunk, a review, a plan), it ends its answer with a `[retro]` block with the fields `learned:`, `blocked:`, `next:`, `records_consulted:` and `record_candidates:`. `none` is a valid value (`nothing` is accepted for `learned:`, `blocked:` and `next:`); an empty or absent field is not. `records_consulted` lists the record paths that carried a decision or a finding. A `record_candidate` is plain text with its reason, and only for what is not derivable from the code, the docs or a record. Never write the record yourself: the block is the channel to the writer.
 
-**Claude Code form:** the `retro_check` SubagentStop hook checks a plugin-shipped agent's block for missing fields, and `mem doctor` reports how often fields are missing. `/fabrica:reflect` reads the blocks.
+**Claude Code form:** the `retro_check` SubagentStop hook logs a plugin-shipped agent's block and reminds (`systemMessage`) when a field is missing, and `mem doctor` reports how often fields are missing. `/fabrica:reflect` reads the blocks.
 
-**Details:** [handoff-protocol §3](../skills/handoff-protocol/SKILL.md#3-report-in-the-retro-block) is the canonical text. The template in [reflect, "[retro] convention for subagents"](../skills/reflect/SKILL.md#retro-convention-for-subagents) lacks `records_consulted` and is out of date against it.
+**Details:** [handoff-protocol §3](../skills/handoff-protocol/SKILL.md#3-report-in-the-retro-block) is the canonical text. The template in [reflect, "[retro] convention for subagents"](../skills/reflect/SKILL.md#retro-convention-for-subagents) follows it.
 
 ## The `Areas read:` line (librarian answer shape)
 
