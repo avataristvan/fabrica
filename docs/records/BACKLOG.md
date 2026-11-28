@@ -1,5 +1,6 @@
 Ordered, the next candidate on top; reorder by moving lines. One line per item; a line's history is `git log -S '<words of the line>'`.
 
+- The rollout the galaxy pilot produced (plugin pull, /fabrica:setup update, /fabrica:tidy) for the remaining areas (ai-architecture, briefing-interviewer, …); tidy repoints moved docs with `mem cites --moved-to` instead of grep, so its first real run there is also the test of that command. The documentation map is done; its decisions are records ([domain_documentation_map_one_place_one_lifecycle_per_kind_of_content_2026_11_15](workflow/decisions/domain_documentation_map_one_place_one_lifecycle_per_kind_of_content_2026_11_15.md)).
 - mem lint --help (or the lint table) states exactly what the experiment and handoff checks accept, so "lint clean" is not over-read.
 - mem doctor mid-tidy: "no record links to it" / sources awaiting the archivist show for just-placed docs until the archivist repoints; mark them as pending instead of findings.
 - mem doctor checks code paths named in experiments too (today only backticked paths in records), so the doc → code direction stays checked.
