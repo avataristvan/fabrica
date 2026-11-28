@@ -127,6 +127,14 @@ control: q1 2/3 pass | q2 3/3 pass | q3 3/3 pass
 """
 
 
+def test_baseline_flag_between_positionals(tmp_path):
+    d = ROOT / "scripts" / "eval_librarian"
+    results = tmp_path / "r.json"
+    results.write_text((d / "post_edit_2026_10_11.json").read_text())
+    assert score.main([str(d / "baseline_2026_10_10.json"), "--write", str(results)]) == 0
+    assert "rule" in json.loads(results.read_text())
+
+
 def test_baseline_mode_unchanged(capsys):
     d = ROOT / "scripts" / "eval_librarian"
     assert score.main([str(d / "baseline_2026_10_10.json"), str(d / "post_edit_2026_10_11.json")]) == 0

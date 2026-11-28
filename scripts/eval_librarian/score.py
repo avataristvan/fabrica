@@ -148,7 +148,7 @@ def main(argv: list[str]) -> int:
     parser.add_argument("files", nargs="+", metavar="BASELINE RESULTS | RESULTS")
     parser.add_argument("--gold", metavar="QUESTIONS", help="score against QUESTIONS.json (gold mode) instead of a baseline")
     parser.add_argument("--write", action="store_true", help="store the scores back into RESULTS")
-    args = parser.parse_args(argv)
+    args = parser.parse_intermixed_args(argv)
     if len(args.files) != (1 if args.gold else 2):
         parser.error("give BASELINE RESULTS, or --gold QUESTIONS RESULTS")
     results_path = args.files[-1]
