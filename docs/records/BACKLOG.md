@@ -33,3 +33,4 @@ Ordered, the next candidate on top; reorder by moving lines. One line per item; 
 - docs/records/evaluation/ is readable by eval arms; decide whether gold-bearing evaluation records go on the deny list.
 - A plan's "observed failure" evidence states its kind: a failure that motivated the mechanism, or one that hit it (documentation map or plan template).
 - Check in real runs that the librarian's `Considered, not used:` line appears only for real borderline candidates and is left out otherwise (haiku), and that inference is marked.
+- Areas outside the workspace root (e.g. ~/Android via the workspace/Android symlink): the librarian's chain upward does not reach them from the Android projects, and `mem lint --fix` cannot resolve edge targets outside the workspace; decide routing (CLAUDE.md line per project) or symlink-aware area resolution.
