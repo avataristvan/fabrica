@@ -100,5 +100,13 @@ def test_a_week_old_marker_is_pruned_when_a_reflect_marks(tmp_path: Path) -> Non
     marker = focus_gate._marker("old")
     old = time.time() - 8 * 86400
     os.utime(marker, (old, old))
+    _reflect("recent")
     _reflect("new")
-    assert not marker.exists() and focus_gate._marker("new").is_file()
+    assert not marker.exists() and focus_gate._marker("recent").is_file() and focus_gate._marker("new").is_file()
+
+
+def test_a_non_reflect_skill_leaves_the_session_unmarked(tmp_path: Path) -> None:
+    focus = _focus(tmp_path)
+    focus_gate.handle({"hook_event_name": "PostToolUse", "session_id": "s1", "tool_name": "Skill",
+                       "tool_input": {"skill": "fabrica:tidy"}})
+    assert _reminded(_write(focus))
