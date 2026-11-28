@@ -18,3 +18,4 @@ Evidence: ai_mem/hooks/librarian_status.py; docs/reference/hooks.md; merge 7892b
 - related: [domain_retro_default_roles_only_plugin_shipped_agents_2026_10_12](domain_retro_default_roles_only_plugin_shipped_agents_2026_10_12.md)
 - related: [domain_lint_after_write_treats_migration_findings_as_a_hint_2026_11_15](domain_lint_after_write_treats_migration_findings_as_a_hint_2026_11_15.md)
 - derived_from: [learning_subagentstop_system_message_reaches_user_only_parent_needs_posttooluse_2026_11_27](../learnings/learning_subagentstop_system_message_reaches_user_only_parent_needs_posttooluse_2026_11_27.md)
+- related: [learning_only_x_blocks_claims_must_name_the_event_2026_11_28](../learnings/learning_only_x_blocks_claims_must_name_the_event_2026_11_28.md)
