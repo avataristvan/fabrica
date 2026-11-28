@@ -2,7 +2,7 @@
 question: Do `--include-hook-events` stream-json and `--debug=hooks` show which fabrica hooks fire in a `claude -p --plugin-dir` run?
 status: done
 date: 2026-11-28
-setup: claude 2.1.332, model haiku, plugin fabrica at 8b29961 via --plugin-dir, one run in a throwaway area (docs/records with a one-line FOCUS.md and an empty INDEX.md), --setting-sources project,local, tools Agent Read Grep Glob Write Edit
+setup: claude 2.1.332, model haiku, plugin fabrica loaded from the main checkout via --plugin-dir (hooks unchanged since base 8b29961), one run in a throwaway area (docs/records with a one-line FOCUS.md and an empty INDEX.md), --setting-sources project,local, tools Agent Read Grep Glob Write Edit
 ---
 
 # Hook firing visibility in `claude -p`
@@ -27,7 +27,7 @@ Channels: S = stream-json `system` events `hook_started` / `hook_response` (they
 
 | Registration (hooks/hooks.json) | Fired | S | D | Evidence (shortened) |
 |---|---|---|---|---|
-| SessionStart `ai_mem.hook` | yes | yes | yes | S `SessionStart:startup` response with `additionalContext "[ai-mem] Area: ..."`; D `finished with status 0 (199ms)` (a second SessionStart line follows at subagent start) |
+| SessionStart `ai_mem.hook` | yes | yes | yes | S `SessionStart:startup` response with `additionalContext "[ai-mem] Area: ..."`; D `finished with status 0 (199ms)` (D shows a second SessionStart line shortly before the SubagentStop lines) |
 | SubagentStop `retro_check` | yes | yes (event only) | yes | S two `SubagentStop` start/response pairs, exit 0, empty output; D `SubagentStop [... ai_mem.hooks.retro_check] finished with status 0 (134ms)` |
 | SubagentStop `librarian_status` | yes | yes (event only) | yes | as above; D `SubagentStop [... ai_mem.hooks.librarian_status] finished with status 0 (134ms)` |
 | UserPromptExpansion `focus_gate` | not exercised | no | no | needs a `/fabrica:reflect` slash expansion; none in this run |
@@ -35,7 +35,7 @@ Channels: S = stream-json `system` events `hook_started` / `hook_response` (they
 | PostToolUse Write\|Edit `lint_after_write` | yes | yes | yes | S `PostToolUse:Write` pair exit 0; D `PostToolUse:Write [... lint_after_write] finished with status 0 (115ms)` |
 | PostToolUse Skill `focus_gate` | not exercised | no | no | needs a Skill tool call (`/fabrica:reflect`); none in this run |
 | Stop `reflect_reminder` | yes | yes | yes | S `Stop` response with `systemMessage "ai-mem: this session changed files. At the next boundary run /reflect ..."`; D `Stop [... reflect_reminder] finished with status 0` |
-| Stop `focus_gate` | yes | yes (event only) | yes | S second `Stop` pair, exit 0, empty output; D `Stop [... focus_gate] finished with status 0` |
+| Stop `focus_gate` | yes | yes (event only) | yes | S the empty-output `Stop` pair, exit 0 (attributed by the order in D); D `Stop [... focus_gate] finished with status 0` |
 
 Observations:
 
