@@ -1,7 +1,8 @@
 ---
 question: Does the plain reading path find the records the librarian finds, at what cost in the asking session and in total?
-status: planned
+status: done
 date: 2026-11-28
+setup: main e5eb69b (questions fixed at e6abacf), claude 2.1.332, arms control (librarian) / p1 / p2 on sonnet and haiku aliases, --total-source modelusage, user CLAUDE.md not loaded; eval runs, not real sessions; stopped by the user after a rate limit
 ---
 
 The plain path is the librarian's reading procedure ([reference/navigating_records.md](../../../reference/navigating_records.md)) run by the asking session itself, without spawning the librarian subagent. The result feeds two decisions: whether the librarian stays core, and how good the plain path must become before it is documented for other LLMs.
@@ -118,8 +119,14 @@ What the reading paths cost before any record is opened:
 
 ## Runs
 
-(Chunk 4)
+Pilot (one run per arm, all valid): no format break, extraction worked, P arms were offered only Glob, Grep and Read, control also Task. No permission denial occurred in the main session or the subagent; subagent denials are visible in the stream, but none was provoked. `modelUsage` exceeded the event sum by 1–27 %.
+
+Full run (3 repeats × 7 questions × 5 arms = 105 slots): the account's 5-hour limit hit after 14 valid control runs. All other 91 slots ended `crashed` with the limit message as result text, so every plain-path arm has 0 valid runs. Valid control runs: median-scale figures from one run, about 1.5k asking-session tokens, 257k total tokens (cache reads included), 32 s. Pilot plain-path runs cost about 0.5–0.9M total tokens each, so the planned run needed about 60M tokens, more than one 5-hour window.
 
 ## Result
 
-(Chunk 4)
+Not scorable, and stopped by the user (2026-11-28). The pass rule was not applied: scoring arms whose only invalid runs are rate-limit crashes would measure the account limit, not the method. The librarian-stays-core question stays open in the BACKLOG.
+
+What the stop leaves as evidence, all from a pilot and n = 1 per arm, so indicative only:
+- In total tokens, a plain-path run cost about 2–3.5× a librarian call. In the asking session's own context the order reverses: the librarian costs the asker about 1.5k tokens, the plain path all of its reading.
+- A runner that never reruns invalid runs must tell a rate limit apart from a crash and stop on it; otherwise one limit hit voids every remaining slot.
