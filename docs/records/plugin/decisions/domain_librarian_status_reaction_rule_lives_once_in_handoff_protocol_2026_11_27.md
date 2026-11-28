@@ -16,3 +16,4 @@ Evidence: merge 97c56eb, reworded in merge 0a09147. Decided in the briefing (use
 - related: [domain_write_threshold_also_stated_in_handoff_protocol_2026_11_23](domain_write_threshold_also_stated_in_handoff_protocol_2026_11_23.md)
 - related: [learning_librarian_answer_must_be_in_before_first_edit_at_chunk_start_2026_10_31](../../workflow/learnings/learning_librarian_answer_must_be_in_before_first_edit_at_chunk_start_2026_10_31.md)
 - related: [domain_hooks_enforce_that_roles_decide_how_2026_10_10](../../architecture/decisions/domain_hooks_enforce_that_roles_decide_how_2026_10_10.md)
+- related: [domain_convention_texts_for_other_llms_live_in_reference_conventions_and_point_do_not_copy_2026_11_28](domain_convention_texts_for_other_llms_live_in_reference_conventions_and_point_do_not_copy_2026_11_28.md)

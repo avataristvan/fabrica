@@ -6,7 +6,6 @@ Ordered, the next candidate on top; reorder by moving lines. One line per item; 
 - mem doctor checks code paths named in experiments too (today only backticked paths in records), so the doc → code direction stays checked.
 - Link record names in docs/ prose (outside docs/records/) the way `mem lint --fix` does in records.
 - dev-team plugin: `anchors:` name records by path instead of id.
-- Settle whether the librarian is the core of Fabrica or optional; include that it cannot read docs/handoff-*.md.
 - Show a second environment beyond Claude Code (e.g. AGENTS.md + a librarian prompt) to back "a practice, not a tool".
 - Settle the rule for pseudonymising foreign evidence at filing, not only for publication (docs/reference/record-format.md "Sources").
 - A policy for edges and evidence paths to reference docs and sources; `mem link`/`mem find` do not resolve source slugs.
@@ -24,8 +23,13 @@ Ordered, the next candidate on top; reorder by moving lines. One line per item; 
 - `mem lint` flags a `done` experiment that was changed later (frozen means frozen; today unchecked).
 - Check in a real run the archivist's "searched: n of m areas" line and the write threshold in the handoff protocol (does a [retro] still put session state, next steps or another project's ideas into record_candidates?).
 - mem doctor run from an ancestor area (e.g. the workspace) reports a source as cited by no record although records in areas below it link it (seen: docs/sources/origin_story.md, linked from three fabrica records); its citation check does not look into the areas below.
-- Confirm that a SubagentStop hook (librarian_status) fires under `claude -p --plugin-dir`: three smoke runs showed no SubagentStop event or systemMessage in stream-json, only SessionStart; test with a throwaway plugin.
 - scripts/eval_setup/run.py: optional `--keep-stream` so a run's raw stream-json is kept for hook checks.
 - Define what the handoff protocol's reaction rule (librarian areas line missing or wrong area → ask the user) does in an unattended `claude -p` run, where nobody can answer.
 - docs/fabrica/core.md still lists the Third-Time Rule plainly under Troy; README calls it Fabrica's own rule after her idea. Align core.md.
 - Yokoten: when the archivist files a lesson at the root, it could name the sibling projects that share the problem now and leave a one-line pointer in their BACKLOG. Watch first whether the need shows.
+- scripts/eval_plain_path/run.py detects a rate limit, stops, and records nothing (today it records `crashed` and a resume never reruns it).
+- Document `score.py --gold` in scripts/eval_librarian/README.md.
+- `mem lint` checks a linked worktree itself (today it lints the main checkout); `mem find` can search the whole chain up to the root.
+- docs/records/evaluation/ is readable by eval arms; decide whether gold-bearing evaluation records go on the deny list.
+- A plan's "observed failure" evidence states its kind: a failure that motivated the mechanism, or one that hit it (documentation map or plan template).
+- Check in real runs that the librarian's `Considered, not used:` line appears only for real borderline candidates and is left out otherwise (haiku), and that inference is marked.

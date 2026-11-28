@@ -16,3 +16,4 @@ Not covered elsewhere: the only origin source, `docs/sources/origin_story.md` in
 ## Edges
 
 - related: [learning_larger_model_shifts_fabrica_value_to_history_and_yardsticks_write_side_is_weak_2026_11_27](../learnings/learning_larger_model_shifts_fabrica_value_to_history_and_yardsticks_write_side_is_weak_2026_11_27.md)
+- related: [pattern_ask_the_llm_for_its_own_needs_as_separate_yardstick_pass_2026_11_28](../../workflow/decisions/pattern_ask_the_llm_for_its_own_needs_as_separate_yardstick_pass_2026_11_28.md)

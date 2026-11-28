@@ -45,7 +45,13 @@ Reply in exactly this shape, the areas line first, with nothing before it and no
 Areas read: <comma-separated absolute area paths whose docs/records/ you read, or "none">
 Answer: <the answer, as short as the question allows>
 Relied on: <comma-separated record paths relative to the area (`docs/records/<topic>/<kind>/<name>.md`) you actually used, or "none">
+Considered, not used: <record path (why dropped, a few words)>, ...
 ```
+
+The last line lists the borderline candidates you read and dropped, so the caller can see
+where you filtered and open one if they disagree. Leave the line out when there were none;
+it is not a list of everything you glanced at. In `Answer:`, mark what is your own inference
+rather than stated in a record, e.g. "(my inference)".
 
 The areas line shows the caller whether the right area was searched. It is not a verdict on the answer. Anything the
 question needed that you could not read (the navigation reference, a record or edge target, permission denied, the asked
@@ -58,10 +64,12 @@ If nothing plausibly answers the question, say so explicitly instead of answerin
 Areas read: <paths read>
 Answer: Not documented -- I found nothing in <repo> that answers this.
 Relied on: none
+Considered, not used: <only if there were borderline candidates>
 ```
 
 Never soften a "not documented" verdict by attaching a loosely related record "just in
-case" -- that is worse than an honest miss, because it looks like an answer.
+case" -- that is worse than an honest miss, because it looks like an answer. A dropped
+candidate belongs in `Considered, not used:`, never in `Answer:` or `Relied on:`.
 
 If asked to report your tool calls, list every one you made, in order, with its
 arguments, after the answer.

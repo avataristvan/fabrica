@@ -12,3 +12,4 @@ Evidence: report from the ideas session 2026-11-08; ideas/docs/sources/chat-abou
 ## Edges
 
 - related: [domain_sources_have_no_status_queue_is_derived_2026_11_09](../decisions/domain_sources_have_no_status_queue_is_derived_2026_11_09.md)
+- related: [learning_recorded_failures_for_retro_check_and_focus_gate_hit_the_hook_not_a_skip_2026_11_28](../../architecture/learnings/learning_recorded_failures_for_retro_check_and_focus_gate_hit_the_hook_not_a_skip_2026_11_28.md)

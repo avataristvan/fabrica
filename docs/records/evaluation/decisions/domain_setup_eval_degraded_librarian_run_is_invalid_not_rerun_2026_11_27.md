@@ -16,3 +16,4 @@ Evidence: merge 26738ad (rule), merge 0a09147 (new criterion).
 - related: [domain_archivist_acceptance_closed_fail_use_carries_2026_10_13](domain_archivist_acceptance_closed_fail_use_carries_2026_10_13.md)
 - related: [eval_pull_gap_test_2026_09_20](../learnings/eval_pull_gap_test_2026_09_20.md)
 - related: [domain_librarian_answer_starts_with_areas_read_line_degraded_dropped_2026_11_27](../../plugin/decisions/domain_librarian_answer_starts_with_areas_read_line_degraded_dropped_2026_11_27.md)
+- related: [learning_rate_limit_crash_voids_resumable_eval_run_under_never_rerun_rule_2026_11_28](../learnings/learning_rate_limit_crash_voids_resumable_eval_run_under_never_rerun_rule_2026_11_28.md)

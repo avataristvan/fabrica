@@ -9,7 +9,7 @@ A boundary is an observable moment where one role hands work to another or start
 
 ## 1. Ask the librarian
 
-Ask once, with the concrete situation, not with a topic. The librarian reads the record files by judgment and answers in three labeled lines, `Areas read:` / `Answer:` / `Relied on:`; "Not documented" is a valid result and means: go on.
+Ask once, with the concrete situation, not with a topic. The librarian reads the record files by judgment and answers in three labeled lines, `Areas read:` / `Answer:` / `Relied on:`, plus `Considered, not used:` when it dropped borderline candidates (open one if you disagree); "Not documented" is a valid result and means: go on.
 
 ```
 Agent(subagent_type="fabrica:librarian", model="haiku", prompt="""

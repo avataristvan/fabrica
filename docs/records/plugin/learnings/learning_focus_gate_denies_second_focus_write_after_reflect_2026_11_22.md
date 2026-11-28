@@ -12,3 +12,4 @@ Evidence: session 2026-11-22 (hook error text); rule in [domain_focus_change_req
 ## Edges
 
 - related: [domain_focus_change_requires_reflect_hook_denies_focus_write_2026_11_15](../decisions/domain_focus_change_requires_reflect_hook_denies_focus_write_2026_11_15.md)
+- related: [domain_focus_gate_reminds_instead_of_denying_2026_11_28](../decisions/domain_focus_gate_reminds_instead_of_denying_2026_11_28.md)

@@ -7,6 +7,7 @@ created: 1791630404.488933
 Decision: Hooks enforce THAT a ritual happens. Roles decide HOW. Planned hooks: SubagentStop checks that a [retro] block carries records_consulted and record_candidates. `mem lint` runs when records changed. At session end, a reminder to run /reflect when work was done. These hooks never inject record content. They only check or remind.
 Why: ai-mem's main operational risk is convention fragility: orchestrator-only writes, [retro] blocks and mem_dream are kept by convention, not code ([anti_pattern_convention_fragility_ai_mem_2026_10_04](../../general/learnings/anti_pattern_convention_fragility_ai_mem_2026_10_04.md) in collection `workspace`, from [dev_stack_assessment_2026_05](../../../../../../docs/sources/dev_stack_assessment_2026_05.md)). The plugin direction (archivist, handoffs, /reflect, handoff protocol) adds more convention. Judgment cannot be code-enforced, but call points can. This is not the retired push hooks: those injected content regardless of the situation, these enforce a ritual. Organisations keep the ADR ritual alive the same way, with PR templates and CI checks rather than good intentions.
 Scope: plugin hooks/, the [retro] contract, `mem lint`; see docs/reference/hooks.md for the shipped hooks. Measure whether the hooks raise the rate of non-'none' records_consulted and record_candidates.
+Note 2026-11-28: the blocking part for retro_check is superseded by [domain_retro_check_reminds_instead_of_blocking_2026_11_28](../../plugin/decisions/domain_retro_check_reminds_instead_of_blocking_2026_11_28.md) (user, at the Gate): retro_check reminds, it no longer blocks. "Only check or remind, never inject" holds.
 
 ## Edges
 
@@ -24,3 +25,4 @@ Scope: plugin hooks/, the [retro] contract, `mem lint`; see docs/reference/hooks
 - related: [domain_librarian_status_reaction_rule_lives_once_in_handoff_protocol_2026_11_27](../../plugin/decisions/domain_librarian_status_reaction_rule_lives_once_in_handoff_protocol_2026_11_27.md)
 - related: [domain_hooks_are_automatic_reminders_only_blocking_hooks_need_observed_failure_2026_11_28](domain_hooks_are_automatic_reminders_only_blocking_hooks_need_observed_failure_2026_11_28.md)
 - related: [learning_hook_effect_never_measured_retro_fields_missing_2026_11_28](../learnings/learning_hook_effect_never_measured_retro_fields_missing_2026_11_28.md)
+- related: [domain_retro_check_reminds_instead_of_blocking_2026_11_28](../../plugin/decisions/domain_retro_check_reminds_instead_of_blocking_2026_11_28.md)

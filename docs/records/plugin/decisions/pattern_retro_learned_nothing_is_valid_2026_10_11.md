@@ -2,6 +2,7 @@ type: pattern
 topic: plugin
 perspective: agent
 created: 1791725661.852841
+valid_until: 1795885544.267383
 cue: I am designing or checking the [retro] block rule, or a trivial subagent task has nothing to report as learned
 ---
 
@@ -12,3 +13,4 @@ Why: An invented learning adds noise to the records. A deliberate "nothing" is a
 ## Edges
 
 - related: [domain_hooks_enforce_that_roles_decide_how_2026_10_10](../../architecture/decisions/domain_hooks_enforce_that_roles_decide_how_2026_10_10.md)
+- superseded_by: [domain_retro_check_reminds_instead_of_blocking_2026_11_28](domain_retro_check_reminds_instead_of_blocking_2026_11_28.md)
