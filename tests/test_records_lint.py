@@ -413,6 +413,21 @@ def test_without_marker_an_upward_link_is_fine(tmp_path):
     assert records_lint.Code.STANDALONE_LINK not in _codes(area)
 
 
+def test_fix_in_standalone_area_links_bare_names_only_within_its_subtree(tmp_path):
+    area = _standalone_tree(tmp_path)
+    parent = find_area(tmp_path / "parent")
+    child = find_area(tmp_path / "parent" / "standalone" / "child")
+    _write(parent, "general/learnings/learning_up.md", _record("learning_up"))
+    _write(child, "general/learnings/learning_down.md", _record("learning_down"))
+    _write(area, "general/learnings/learning_a.md", _record(body="Observed: learning_up, ohne Verweis; learning_down\n"))
+    path = area.records_dir / "general/learnings/learning_a.md"
+    main(["lint", "--fix", "--area", str(area.root)])
+    text = path.read_text()
+    assert "learning_up, ohne Verweis" in text and "[learning_up](" not in text
+    assert "[learning_down](" in text
+    assert records_lint.Code.STANDALONE_LINK not in _codes(area)
+
+
 def test_marker_file_is_not_a_record(tmp_path):
     area = _standalone_tree(tmp_path)
     assert records_lint.Code.LAYOUT not in _codes(area)

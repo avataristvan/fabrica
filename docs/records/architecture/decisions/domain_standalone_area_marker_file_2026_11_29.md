@@ -14,3 +14,4 @@ Evidence: ai_mem/records_lint.py (is_standalone, _check_standalone); tests/test_
 
 - related: [domain_records_never_reference_another_project_2026_11_29](domain_records_never_reference_another_project_2026_11_29.md)
 - related: [domain_archivist_writes_home_and_ancestors_only_2026_10_23](domain_archivist_writes_home_and_ancestors_only_2026_10_23.md)
+- related: [learning_lint_fix_linked_names_the_standalone_check_flagged_2026_11_29](../learnings/learning_lint_fix_linked_names_the_standalone_check_flagged_2026_11_29.md)

@@ -383,15 +383,24 @@ _PROSE_REF = re.compile(r"(?<![\w/.:\[-])((?:\.\.?(?:/[\w.-]+)*:)?)([A-Za-z0-9][
 
 def _prose_target(area: Area, record: RawRecord, prefix: str, entry_id: str,
                   cache: dict[Path, set[str]], areas: Callable[[], list[Area]]) -> str | None:
-    """The reference a prose token names, or None when it names no record, reference doc or source (or several)."""
+    """The reference a prose token names, or None when it names no record, reference doc or source (or several).
+
+    In a standalone area a target outside its subtree is None too: the name stays plain text.
+    """
     if entry_id == record.path.stem or not is_safe_entry_id(entry_id):
         return None
     if prefix:
         resolved = resolve_ref(area, prefix + entry_id)
-        return prefix + entry_id if resolved is not None and resolved[1] in _stems(resolved[0], cache) else None
-    if entry_id in _stems(area, cache):
+        ref = prefix + entry_id if resolved is not None and resolved[1] in _stems(resolved[0], cache) else None
+    elif entry_id in _stems(area, cache):
         return entry_id
-    return _unique_holder_ref(area, entry_id, cache, areas)
+    else:
+        ref = _unique_holder_ref(area, entry_id, cache, areas)
+    if ref is not None and is_standalone(area):
+        resolved = resolve_ref(area, ref)
+        if resolved is None or not resolved[0].root.resolve().is_relative_to(area.root.resolve()):
+            return None
+    return ref
 
 
 def _link_prose(area: Area, record: RawRecord, text: str, cache: dict[Path, set[str]],
