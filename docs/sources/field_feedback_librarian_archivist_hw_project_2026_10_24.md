@@ -27,11 +27,11 @@ Pseudonymisiert vor der Ablage: Projektname → `hw-projekt-T`, Gerätekennung i
 ### Teil 2: Antwort auf die Rückfrage aus ai-mem (Herkunftsmarken [Datei]/[Kontext]/[Erinnerung] vom Agenten selbst)
 
 > 1. Record: learning_<dev>_poweroff_f_works_stage1_2026_10_23 in hw-projekt-T/docs/records/mainline/learnings/ (perspective: user).
->    [Datei, git show e203e1b] Der ursprüngliche Satz lautet wörtlich: "A long press of the power key reboots the device instead; the PMIC manual reset causes that reboot."
+>    [Datei, git show] Der ursprüngliche Satz lautet wörtlich: "A long press of the power key reboots the device instead; the PMIC manual reset causes that reboot."
 >    [Datei, aktueller Stand] Der Archivar hat den Record in place korrigiert, nicht abgelöst. Observed heißt jetzt "A long press of the power key was seen to reboot the device instead." Die Cause-Zeile beginnt jetzt mit "The reboot on long press was first attributed to the PMIC manual reset. The <pmic> registers do not back that for Power alone (see learning_<dev>_<pmic>_manual_reset_regs_2key_2026_10_24); the cause is open."
 >    Dazu ist der neue Record learning_<dev>_<pmic>_manual_reset_regs_2key_2026_10_24 entstanden. Ein Test, der die Frage entscheidet, steht als Todo im Record todo_<dev>_pmic_reset_test_numbered_images_flash_panfrost_2026_10_24.
 >
-> 2. [Datei, Fassung e203e1b] Die Herkunft fehlte ganz. Die PMIC-Ursache stand als Behauptung im Observed-Teil. Die Cause-Zeile war "Not investigated" und bezog sich nur auf den poweroff-Pfad (PS_HOLD). Evidence nannte nur "user test report 2026-10-23 20:05 ... no source file".
+> 2. [Datei, frühere Fassung] Die Herkunft fehlte ganz. Die PMIC-Ursache stand als Behauptung im Observed-Teil. Die Cause-Zeile war "Not investigated" und bezog sich nur auf den poweroff-Pfad (PS_HOLD). Evidence nannte nur "user test report 2026-10-23 20:05 ... no source file".
 >    Nirgends stand, ob die PMIC-Zuordnung vom User kam oder vom Agenten erschlossen war. Durch perspective: user wirkte der ganze Satz wie eine Beobachtung des Users.
 >    [Erinnerung] Der Bibliothekar hat das korrekt weitergegeben: "the PMIC manual reset causes it". Ich habe es ungeprüft übernommen, und erst die Rückfrage des Users hat zur Prüfung der Register geführt.
 >

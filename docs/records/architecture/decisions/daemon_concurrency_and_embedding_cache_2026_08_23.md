@@ -4,7 +4,7 @@ created: 1787512794.273834
 valid_until: 1794256667.99874
 ---
 
-# Daemon concurrency fix (commit 5419baa, 2026-08-23; formerly cited as 7e4b87f)
+# Daemon concurrency fix (commit 5419baa, 2026-08-23)
 
 userprompt_hook.py::main() fires its 4 independent queries (global, repo context, antipattern, dilemma) via `ThreadPoolExecutor(max_workers=4)`, joined before continuing -- `detect_repo_context()` still runs first (fast, local) to decide whether the 3 repo-scoped queries are needed at all. (Note: this call site no longer executes now that userprompt_hook.py is unwired -- see [arch_decision_userprompt_push_removed_2026_09_13](arch_decision_userprompt_push_removed_2026_09_13.md) -- but the daemon/threading/cache fixes below are still live and used by SessionStart/PostToolUse.)
 

@@ -6,5 +6,5 @@ cue: I wonder what a record should hold when the plan or briefing already says w
 ---
 
 Observed: Records mostly hold the How and the domain deviations from the planned What; the What itself lives in the briefing.
-Cause: Stated by the user in the business session; a view, not measured.
-Evidence: business session, relayed 2026-11-27.
+Cause: Stated by the user in a sibling session; a view, not measured.
+Evidence: a sibling session, relayed 2026-11-27.

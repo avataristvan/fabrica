@@ -6,7 +6,7 @@ valid_until: 1794256689.289453
 
 Observed: has_claude_md gate inconsistent across hooks.
 Cause: Comparison of ctx.collection against WORKSPACE_COLLECTION/GLOBAL_COLLECTION instead of has_claude_md.
-Evidence: Commit 33e0162 (formerly cited as 44f5f17); tests/test_hook.py, test_posttool_hook.py, test_userprompt_hook.py.
+Evidence: Commit 33e0162; tests/test_hook.py, test_posttool_hook.py, test_userprompt_hook.py.
 
 ## has_claude_md gate consistency (Bug fix 2026-07-31, commit 33e0162, pushed to origin/main)
 Fixed the has_claude_md/WORKSPACE_COLLECTION gate bug consistently across ai_mem/hook.py (two remaining gates at what were lines ~235/~245, sibling to an already-fixed gate at ~191), ai_mem/pretool_hook.py, ai_mem/posttool_hook.py, and ai_mem/userprompt_hook.py -- all now gate repo-scoped lookups on `ctx.has_claude_md` instead of comparing `ctx.collection` against WORKSPACE_COLLECTION/GLOBAL_COLLECTION, since detect_repo_context() can return collection==WORKSPACE_COLLECTION while has_claude_md==True (CLAUDE.md at the workspace root itself, or its dir falling outside AI_MEM_WORKSPACE_ROOT with no derivable git scope name). PreToolUse/pretool_hook registration (previously only documented in a comment, never implemented) is now wired up in register_claude().

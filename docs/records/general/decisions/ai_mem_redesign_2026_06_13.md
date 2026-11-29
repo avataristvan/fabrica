@@ -9,11 +9,11 @@ valid_until: 1790440703.114531
 Synthesis from a reflection session. Replaces the 6-point list of the same day.
 
 ## Implementation status (complete, 2026-06-13)
-1. ✓ DONE — `confidence` field in AddMemoryUseCase (commit be37fbe). Default 0.7 for new entries.
-2. ✓ DONE — `mem_boost` MCP tool + /reflect step 3.1 (commit 61228c2)
+1. ✓ DONE — `confidence` field in AddMemoryUseCase. Default 0.7 for new entries.
+2. ✓ DONE — `mem_boost` MCP tool + /reflect step 3.1
 3. ✓ DONE — Dream report: _confidence_report() with decay/promotion sections
-4. ✓ DONE — Hook: proactively inject high-confidence entries as [available] (commit e71fded, renamed from [always-present] 2026-07-31)
-5. ✓ DONE — ML ranker removed completely (commit a7110da). QueryMemoryUseCase uses ChromaDB cosine order directly.
+4. ✓ DONE — Hook: proactively inject high-confidence entries as [available] (renamed from [always-present] 2026-07-31)
+5. ✓ DONE — ML ranker removed completely. QueryMemoryUseCase uses ChromaDB cosine order directly.
 
 ## Core finding
 Confidence (float 0.0–1.0) is the primary lifecycle signal — not retrieval frequency.

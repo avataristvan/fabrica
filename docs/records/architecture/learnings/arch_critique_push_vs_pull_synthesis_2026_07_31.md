@@ -14,7 +14,7 @@ Status 2026-09-29: The closing recommendation 'PreToolUse remains the only push 
 Two independent devil's-advocate runs against ai-mem's push design (Sonnet, which co-built the design; Opus, completely independent, with tool access to the live DB).
 
 ## Convergence (both found independently)
-- 'Caps not dumps' limits the token count, not relevance noise -- qualitatively by Sonnet, mathematically proven by Opus (see l2/min-max scoring bug, fixed in commit 11eace0).
+- 'Caps not dumps' limits the token count, not relevance noise -- qualitatively by Sonnet, mathematically proven by Opus (see l2/min-max scoring bug, fixed the same day).
 - The `access_count >= 3` requirement in the [always-present] gate contradicts the project's own [pattern_confidence_lifecycle](../decisions/pattern_confidence_lifecycle.md) rule ('confidence, not retrieval frequency'). Opus quantifies: the access-count filter excludes only ~9% in `global` -- almost ineffective -- AND is incremented by the query process itself (self-reinforcing loop).
 - Every fix in this session structurally added more push, never less (e.g. the [always-present: global] extension).
 - The per-prompt query has no access to conversation history/the active task, only the raw current prompt string -- a structural weakness that no threshold tuning can fix.
@@ -22,8 +22,8 @@ Two independent devil's-advocate runs against ai-mem's push design (Sonnet, whic
 - Both end up at a hybrid model, not 'delete everything': PreToolUse (action-triggered) remains the only defensible push point; `mem_query` as pull already exists.
 
 ## Where Opus went clearly further (with proof, not just argument)
-- Found the l2/min-max scoring bug mathematically proven (not merely suspected) -- the core of the bug fixed today (commit 11eace0).
-- Found the completely dead PreToolUse hook (broken import) -- discovered independently, fixed in commit baa09db.
+- Found the l2/min-max scoring bug mathematically proven (not merely suspected) -- the core of the bug fixed today.
+- Found the completely dead PreToolUse hook (broken import) -- discovered independently, fixed the same day.
 - Quantified the 'never measured benefit' criticism with a quote from [pattern_gap_test_evaluation](../../evaluation/decisions/pattern_gap_test_evaluation.md) (blind test demanded since May, never run -- subsequently made up in this session, see [pattern_gap_test_evaluation](../../evaluation/decisions/pattern_gap_test_evaluation.md)).
 - Session cost simulation (30 turns, real numbers): see `arch_critique_opus_quantified_costs_2026_07_31` for details.
 - More radical final recommendation: delete the `userprompt_hook` injection completely, subject to a blind test. Sonnet was more restrained (leave the question open instead of recommending a concrete deletion).

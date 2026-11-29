@@ -6,10 +6,11 @@ cue: Changing or reviving score fusion of cosine and BM25 in the Chroma rollback
 ---
 
 
+
 # BM25 residual min-max flooring: decision & final shipped state (2026-07-31)
 
 ## Decision
-Chosen: a saturating transform, the same fix pattern as on the cosine side (commit 11eace0) -- an absolute, pool-independent transformation instead of pool-relative rescaling. Examined and rejected: RRF (rank-based, structurally incompatible with userprompt_hook.py's fixed absolute threshold gate), theoretical max BM25 (BM25Okapi is instantiated fresh per query over only the 50 fetched candidates -- no persistent corpus-wide IDF index against which a max could be computed), z-score/CombSUM/MNZ (the same pool-dependence flaw as min-max, or literally the existing broken pattern). k=2.0 chosen from the live-DB median of the non-zero raw BM25 (~1.6): a typical weak hit saturates at ~0.44, strong exact-phrase hits at 0.75-0.83 (k=1 too permissive: random hits reach 0.82-0.84; k=5 compresses strong hits to ~0.66).
+Chosen: a saturating transform, the same fix pattern as on the cosine side -- an absolute, pool-independent transformation instead of pool-relative rescaling. Examined and rejected: RRF (rank-based, structurally incompatible with userprompt_hook.py's fixed absolute threshold gate), theoretical max BM25 (BM25Okapi is instantiated fresh per query over only the 50 fetched candidates -- no persistent corpus-wide IDF index against which a max could be computed), z-score/CombSUM/MNZ (the same pool-dependence flaw as min-max, or literally the existing broken pattern). k=2.0 chosen from the live-DB median of the non-zero raw BM25 (~1.6): a typical weak hit saturates at ~0.44, strong exact-phrase hits at 0.75-0.83 (k=1 too permissive: random hits reach 0.82-0.84; k=5 compresses strong hits to ~0.66).
 
 ## What shipped
 bm25_repository.py's _normalize() (min-max) was deleted and replaced by:

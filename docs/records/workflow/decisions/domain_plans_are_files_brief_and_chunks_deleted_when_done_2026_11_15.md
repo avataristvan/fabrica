@@ -5,7 +5,7 @@ created: 1794774087.107025
 cue: You are starting larger multi-chunk work, or deciding where plan progress lives.
 ---
 
-Decision: Plans are files: docs/plans/<slug>/brief.md (what, why, the user's decisions; written by an interviewer skill) and chunks.md (how, status per chunk; chunk-plan). The orchestrator reads the file and spawns coders with the main-checkout path; progress lives only in chunks.md, FOCUS.md points to the plan. When done, conclusions become records and the folder is deleted. Small work needs no plan.
+Decision: Plans are files: docs/plans/<slug>/brief.md (what, why, the user's decisions) and chunks.md (how, status per chunk; chunk-plan). The orchestrator reads the file and spawns coders with the main-checkout path; progress lives only in chunks.md, FOCUS.md points to the plan. When done, conclusions become records and the folder is deleted. Small work needs no plan.
 Why: State in a file survives sessions and keeps the handoff free of progress notes.
 Scope: Multi-chunk work. A plan is never a source.
 Evidence: aee0f7c:docs/plans/documentation-map/chunks.md (P5b).

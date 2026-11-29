@@ -6,5 +6,5 @@ cue: I consider StateMemBench or a similar memory benchmark to evaluate Fabrica.
 ---
 
 Observed: StateMemBench (arXiv 2608.19652) fits Fabrica only partly: its retrieval interface is ingest/search, and its domains carry no project knowledge. Using it would need an archivist/librarian adapter.
-Cause: Assessment from the business session, not a run of the benchmark.
-Evidence: business session, relayed 2026-11-27; arXiv 2608.19652.
+Cause: Assessment from a sibling session, not a run of the benchmark.
+Evidence: a sibling session, relayed 2026-11-27; arXiv 2608.19652.

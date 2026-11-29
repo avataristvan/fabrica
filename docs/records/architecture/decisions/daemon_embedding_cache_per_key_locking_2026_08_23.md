@@ -4,7 +4,7 @@ created: 1790700224.810241
 valid_until: 1794256669.167756
 ---
 
-# Embedding cache in ChromaMemoryRepository (commit 5419baa, 2026-08-23; formerly cited as 7e4b87f)
+# Embedding cache in ChromaMemoryRepository (commit 5419baa, 2026-08-23)
 
 `ChromaMemoryRepository.__init__` now owns its own `DefaultEmbeddingFunction()` instance (`chromadb.utils.embedding_functions`) plus an `_EmbeddingCache`: an LRU-bounded (`_EMBEDDING_CACHE_MAXSIZE = 128`) dict, keyed by **text alone, not (collection, text)** -- all collections share the same default embedding function, so the same text always embeds to the same vector; if this assumption ever stops holding (a per-collection embedding function is introduced), the cache must be re-keyed by `(collection, text)`. `query()` computes the embedding via the cache and passes `query_embeddings=[vector]` to `col.query()` instead of `query_texts=[text]`.
 
