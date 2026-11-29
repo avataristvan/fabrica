@@ -33,6 +33,7 @@ Records are not limited to software architecture: a topic can just as well be `m
 - `<root>/FOCUS.md` holds the text of the `current_focus` entry, whatever its type (one file per area; see `domain_records_model_replaces_chroma_2026_10_04`). Write it with `mem add --id current_focus --text "..."`.
 - No frontmatter: the file is the plain text plus a trailing newline. It is overwritten in place and version control keeps the history.
 - Not a record: never listed in `INDEX.md`, and `FOCUS` is a reserved id stem like `INDEX`/`README`. Deleting `current_focus` removes the file.
+- `STANDALONE.md` next to `INDEX.md` (any content, a sentence of why is enough) marks the area as standalone: its records link nowhere outside the area's own subtree, neither up into a parent area nor sideways into a sibling; a link down into a child area stays allowed. Knowledge that spans projects lives in the parent area, which may link down. `mem lint` and `mem doctor` report a leaving link as `standalone-link`.
 - `FOCUS.md` and its neighbour `BACKLOG.md` carry no ids and no numbered items: a line is found by its words, its history by `git log -S`. An id-like string left in them (for example a former `todo_…` id) is a leftover, not a reference.
 
 ## Topic (`topic:` field)
@@ -145,6 +146,7 @@ A handoff (`docs/handoff-<date>.md`) is state, not a source: it is overwritten a
 | `index-missing`, `index-stale` | INDEX.md absent, or different from what the generator writes (hand-written tables with links count) | yes |
 | `backlog-format` | BACKLOG.md items numbered (`1.`, `1)`), marked `*`/`+`, or separated by blank lines; the canonical form is the header paragraph, one blank line, then one unnumbered `- ` line per item, the line order being the order of work | yes (the order is kept) |
 | `backlog-line` | a BACKLOG.md line after the header that is no item: a heading, a section, a continuation line | no |
+| `standalone-link` | in an area marked by `STANDALONE.md`: an edge, `superseded_by` or body link (or an older `<rel>:<id>` edge) whose target lies outside the area's subtree | no |
 | `handoff-cited` | a record cites `docs/handoff-<date>.md` (as a path or a link); cite the experiment or source the content moved to, or the commit `<sha>:docs/handoff-<date>.md` | no |
 | `experiment-frontmatter`, `experiment-status` | `docs/experiments/<slug>/README.md` without `question`/`status`/`date` (plus `setup` from `running` on, a `## Result` at `done`), or a status other than `planned`, `running`, `done` ([the documentation map](../../reference/documentation_map.md)) | no |
 | `handoff-shape` | a section of `docs/handoff-<date>.md` other than Charter, Conclusions, Open points, Start with (or Schlussfolgerungen, Offene Punkte); a dated section ("Update …", "Status …"); a table. Runs and results belong in an experiment | no |

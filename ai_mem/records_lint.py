@@ -31,6 +31,7 @@ from ai_mem.infrastructure.adr_paths import (
     BACKLOG_FILENAME,
     KIND_BY_TYPE,
     RETIRED_TYPES,
+    STANDALONE_FILENAME,
     is_contained,
     is_safe_area,
     is_safe_entry_id,
@@ -86,6 +87,7 @@ class Code:
     INDEX_STALE = "index-stale"
     BACKLOG_FORMAT = "backlog-format"
     BACKLOG_LINE = "backlog-line"
+    STANDALONE_LINK = "standalone-link"
 
 
 # Findings of an older record format that `mem lint --fix` converts: a hint, not a block, in the write-time hook.
@@ -430,6 +432,36 @@ def _check_text_links(area: Area, record: RawRecord, text: str, add, cache: dict
         add(Code.LINK_DEAD, f"link {match.group(1)!r} in the text leads nowhere{hint}")
 
 
+def is_standalone(area: Area) -> bool:
+    """The area opted in (`docs/records/STANDALONE.md`): its records link nowhere outside its own subtree."""
+    return (area.records_dir / STANDALONE_FILENAME).is_file()
+
+
+def _check_standalone(area: Area, record: RawRecord, add) -> None:
+    """Every link (edge, superseded_by, body) and every older `<rel>:<id>` edge that leaves the area's subtree.
+
+    A link down into a child area stays inside the subtree and is allowed; up or sideways is not.
+    """
+    root = area.root.resolve()
+    text = adr_markdown.split_edges_section(record.body)[0] if not record.section_problem else record.body
+    hrefs = [link.href for link in record.section_links or []]
+    hrefs += [match.group(1).split("#", 1)[0] for match in _TEXT_LINK.finditer(_CODE.sub("", text))]
+    for href in hrefs:
+        if not href or _SCHEME.match(href):
+            continue
+        target = (record.path.parent / href).resolve()
+        if not target.is_relative_to(root):
+            add(Code.STANDALONE_LINK, f"link {href!r} leaves this standalone area ({STANDALONE_FILENAME}): only links within it or into its child areas")
+    try:  # the older frontmatter `edges`; the `## Edges` links were checked as hrefs above
+        edges = parse_edges(record.value("edges")) if record.value("edges") else []
+    except ValueError:
+        return
+    for edge in edges:
+        resolved = resolve_ref(area, edge["target_id"]) if ":" in edge["target_id"] else None
+        if resolved and not resolved[0].root.resolve().is_relative_to(root):
+            add(Code.STANDALONE_LINK, f"edge target {edge['target_id']!r} lies outside this standalone area ({STANDALONE_FILENAME})")
+
+
 def _check_record(area: Area, record: RawRecord, add, cache: dict[Path, set[str]]) -> None:
     if record.fields is None:
         add(Code.UNPARSABLE, f"frontmatter cannot be read: {record.problem}")
@@ -519,10 +551,13 @@ def _check_index(area: Area, records: list[RawRecord]) -> list[Finding]:
 def lint_records(area: Area, records: list[RawRecord], check_index: bool = True) -> list[Finding]:
     findings: list[Finding] = []
     cache: dict[Path, set[str]] = {}
+    standalone = is_standalone(area)
     for record in records:
         def add(code: str, message: str, fixable: bool = False, _path: Path = record.path) -> None:
             findings.append(Finding(_path, code, message, fixable))
         _check_record(area, record, add, cache)
+        if standalone and record.fields is not None:
+            _check_standalone(area, record, add)
         for name in docs_lint.handoff_citations(record.body):
             add(docs_lint.HANDOFF_CITED, f"cites {name}: cite the experiment or source it moved to, or the commit `<sha>:docs/{name}`")
     if check_index:

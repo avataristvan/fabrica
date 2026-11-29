@@ -370,3 +370,49 @@ def test_dead_link_hints_when_the_record_moved(tmp_path):
     _write(area, "general/learnings/learning_b.md", _record("learning_b", body="Observed: [a](../../other/learnings/learning_a.md)\n"))
     dead = [f for f in records_lint.lint(area) if f.code == "link-dead"]
     assert len(dead) == 1 and "exists at another path" in dead[0].message
+
+
+def _standalone_tree(tmp_path):
+    """parent/ (area) holding standalone/ (area, marked) with child/ (area) below, and sibling/ beside it."""
+    parent = _area(tmp_path / "parent")
+    standalone = _area(tmp_path / "parent" / "standalone")
+    child = _area(tmp_path / "parent" / "standalone" / "child")
+    sibling = _area(tmp_path / "parent" / "sibling")
+    for area in (parent, child, sibling):
+        _write(area, "general/learnings/learning_t.md", _record("learning_t"))
+    (standalone.records_dir / "STANDALONE.md").write_text("This area stands alone.\n")
+    return standalone
+
+
+@pytest.mark.parametrize("href, flagged", [
+    ("../../../../../sibling/docs/records/general/learnings/learning_t.md", True),
+    ("../../../../../docs/records/general/learnings/learning_t.md", True),
+    ("../../../../child/docs/records/general/learnings/learning_t.md", False),
+    ("learning_b.md", False),
+])
+def test_standalone_area_flags_links_leaving_its_subtree(tmp_path, href, flagged):
+    area = _standalone_tree(tmp_path)
+    _write(area, "general/learnings/learning_b.md", _record("learning_b"))
+    body = f"Observed: x\n\n## Edges\n\n- related: [t]({href})\n"
+    _write(area, "general/learnings/learning_a.md", _record(body=body))
+    assert (records_lint.Code.STANDALONE_LINK in _codes(area)) is flagged
+
+
+def test_standalone_flags_a_body_link_upward(tmp_path):
+    area = _standalone_tree(tmp_path)
+    body = "Observed: see [t](../../../../../docs/records/general/learnings/learning_t.md)\n"
+    _write(area, "general/learnings/learning_a.md", _record(body=body))
+    assert records_lint.Code.STANDALONE_LINK in _codes(area)
+
+
+def test_without_marker_an_upward_link_is_fine(tmp_path):
+    area = _standalone_tree(tmp_path)
+    (area.records_dir / "STANDALONE.md").unlink()
+    body = "Observed: x\n\n## Edges\n\n- related: [t](../../../../../docs/records/general/learnings/learning_t.md)\n"
+    _write(area, "general/learnings/learning_a.md", _record(body=body))
+    assert records_lint.Code.STANDALONE_LINK not in _codes(area)
+
+
+def test_marker_file_is_not_a_record(tmp_path):
+    area = _standalone_tree(tmp_path)
+    assert records_lint.Code.LAYOUT not in _codes(area)

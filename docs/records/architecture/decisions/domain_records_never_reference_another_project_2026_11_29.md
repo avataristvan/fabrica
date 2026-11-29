@@ -13,3 +13,4 @@ Evidence: agents/archivist.md; commits 73877ef, 16e507d, e404a7a.
 ## Edges
 
 - related: [domain_archivist_writes_home_and_ancestors_only_2026_10_23](domain_archivist_writes_home_and_ancestors_only_2026_10_23.md)
+- related: [domain_standalone_area_marker_file_2026_11_29](domain_standalone_area_marker_file_2026_11_29.md)

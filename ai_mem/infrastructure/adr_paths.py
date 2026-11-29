@@ -73,14 +73,16 @@ def sources_dir(records_dir: Path) -> Path:
     return records_dir.parent / "sources"
 
 
-_RESERVED_STEMS = frozenset({"INDEX", "README", "FOCUS", "BACKLOG"})
+_RESERVED_STEMS = frozenset({"INDEX", "README", "FOCUS", "BACKLOG", "STANDALONE"})
 # Files that live in the ADR directory but aren't decision records (INDEX.md generated, README.md handwritten,
-# FOCUS.md the overwritten projection of the `current_focus` entry, BACKLOG.md handwritten state like FOCUS.md).
+# FOCUS.md the overwritten projection of the `current_focus` entry, BACKLOG.md handwritten state like FOCUS.md,
+# STANDALONE.md the opt-in marker of an area whose records link nowhere outside its own subtree).
 NON_ADR_FILENAMES = frozenset(f"{stem}.md" for stem in _RESERVED_STEMS)
 
 FOCUS_ID = "current_focus"
 FOCUS_FILENAME = "FOCUS.md"
 BACKLOG_FILENAME = "BACKLOG.md"
+STANDALONE_FILENAME = "STANDALONE.md"
 
 
 def focus_path(records_dir: Path) -> Path:

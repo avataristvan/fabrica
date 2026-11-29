@@ -58,7 +58,11 @@ you adopt them.
   2026-11-29). A related record you find there is reported to the caller as "related in <area>:
   <id>, not linked"; a record whose topic belongs there is not written but reported as
   "not written: belongs to <area>", for a session in that area
-  (`domain_archivist_writes_home_and_ancestors_only_2026_10_23`). Write into any area only when
+  (`domain_archivist_writes_home_and_ancestors_only_2026_10_23`). An area whose `docs/records/`
+  holds `STANDALONE.md` links nowhere outside its own subtree, not even up into the areas above:
+  from such a home area, a related record above is reported, not linked, and a record whose topic
+  spans projects is reported as "belongs to the parent area"; `mem lint` flags such a link as
+  `standalone-link`. Write into any area only when
   its `docs/records/INDEX.md` is missing or starts with `# Decision Records Index` (generated);
   a hand-kept INDEX would be overwritten by the write, so report it as "for <area>, not
   written" instead.
@@ -185,7 +189,7 @@ Work the batch in this order. Steps 1 to 9 are mandatory (3 to 7 per candidate, 
      observation (`pattern_observed_holds_only_what_was_seen_cause_carries_origin_2026_10_24`).
    - Edges: sibling edges from step 4 first, then edges to existing records:
      `mem link <source> <target> --type <edge>`, with `--to-area <path>` when the target is in
-     an area above the home area (never in another project, see Write scope). Types: `derived_from` (a decision resting on a learning), `causes`,
+     an area above the home area (never in another project, nor above a standalone home area; see Write scope). Types: `derived_from` (a decision resting on a learning), `causes`,
      `fixes`, `confirms`, `contradicts`, `supersedes`, `related`. `mem link` writes them as
      relative links in the record's `## Edges` section.
    - **Records are named by link, not by bare name**, in the body too

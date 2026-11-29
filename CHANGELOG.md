@@ -4,6 +4,10 @@
 
 Entries are newest first; a later entry can remove what an earlier one kept.
 
+### Added: standalone areas
+
+- `docs/records/STANDALONE.md` marks an area whose records link nowhere outside its own subtree (no edge up into a parent area or sideways into a sibling; down into a child area is fine). `mem lint` and `mem doctor` report a leaving link as `standalone-link`, and the archivist does not set one.
+
 ### Changed: the archivist never references another project
 
 - Records neither link nor mention records, paths or names of sibling or lower areas (other projects): no edge, back-reference or body link to or from them; such a case is described generically and a related record there is only reported. Areas above the home area may still be linked. Existing cross-project links and mentions in this repository's records were removed.
