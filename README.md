@@ -45,7 +45,7 @@ The plugin remembers the way an organisation does: through rituals at boundaries
 - **Records are files.** Decisions and learnings are Markdown files in the `docs/records/` of each *area* (a project or a topic). They are reviewable, greppable and versioned with the work, and you can write them by hand.
 - **Two agents, one ritual.** The **librarian** is read-only and answers by judgment over the files, not by a similarity score. `/fabrica:reflect` writes the handoff and hands record candidates to the **archivist**, which integrates them: new, update, supersede, with the edges between records. Nothing is pushed into a prompt.
 - **You review at the push.** `/fabrica:reflect` runs without stopping for questions; before you push, `mem review` lists the records the push would publish and flags machine paths, private names and commits a squash would orphan.
-- **Hooks enforce that, roles decide how.** A few hooks check that the ritual happened. `mem doctor` tells you whether the practice is still alive.
+- **Hooks check that, roles decide how.** A few hooks check that the ritual happened and remind when it did not. `mem doctor` tells you whether the practice is still alive.
 
 Read more: [Organisational memory](docs/explanation/organisational-memory.md) · [Areas and kinds of knowledge](docs/explanation/areas-and-kinds.md) · [Glossary](docs/reference/glossary.md).
 

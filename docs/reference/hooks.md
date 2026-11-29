@@ -20,7 +20,7 @@ Records: <area>/docs/records (FOCUS.md = current focus, BACKLOG.md = what is not
 
 If no part is generated, the hook exits silently.
 
-## Enforcing hooks (`ai_mem/hooks/`)
+## Ritual hooks (`ai_mem/hooks/`)
 
 Hooks check or remind THAT a ritual happens; roles decide HOW (`domain_hooks_enforce_that_roles_decide_how_2026_10_10`). Only `librarian_status` blocks a stop, and only once; `lint_after_write` reports after the tool ran, the others remind. Each module is a `python -m ai_mem.hooks.<name>` entry point, stdlib only, exit 0 and no stderr on any stdin. Ids and paths from stdin are untrusted: session ids are accepted only as `[A-Za-z0-9_-]{1,128}` before they become a file name, paths are normalised before the area walk, and a transcript that is not a regular file is never opened.
 
@@ -60,3 +60,5 @@ The hooks of the plugin and the entries older `install.py` versions wrote into `
 ## Retired hooks
 
 Earlier versions also registered `UserPromptSubmit` and `PreToolUse` hooks that injected search results into the prompt, and a `PostToolUse` hook that counted accesses. They were retired in September and October 2026 because pushed content scaled with conversation length and edit count, not with relevance. Their measurements and reasoning: [sources/automation.md](../sources/automation.md), [sources/pull_through_measurement_impl_2026_07_31.md](../sources/pull_through_measurement_impl_2026_07_31.md), [sources/hook_routing_subagent.md](../sources/hook_routing_subagent.md). The modules were removed at the plugin cutover (tag `v0-last-mcp`); existing installs remove their hook entries as described under Registration.
+
+`focus_gate` once also registered a `PreToolUse` hook that denied a Write/Edit of `FOCUS.md` before `/fabrica:reflect`, and a `Stop` hook; `retro_check` blocked a subagent stop when a `[retro]` field was missing. Both now only remind (2026-11-28), because no failure had been observed that a block would have prevented ([domain_hooks_are_automatic_reminders_only_blocking_hooks_need_observed_failure_2026_11_28](../records/architecture/decisions/domain_hooks_are_automatic_reminders_only_blocking_hooks_need_observed_failure_2026_11_28.md)).

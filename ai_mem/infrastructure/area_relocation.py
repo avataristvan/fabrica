@@ -91,16 +91,19 @@ class AreaRelocation:
 
 def is_versioned(area: Area) -> bool:
     """True when git actually versions the area's records: inside a work tree, `docs/records` not ignored, and at
-    least one tracked file there. An enclosing repo that ignores the area (allowlist .gitignore) gives no undo."""
-    if not git(area.root, "rev-parse", "--show-toplevel"):
-        return False
+    least one tracked file there. An enclosing repo that ignores the area (allowlist .gitignore) gives no undo.
+    Git is asked from `docs/records` itself, so the nearest work tree answers: a nested repo (e.g. `docs/.git`
+    inside a parent that excludes `docs/`) versions the records."""
     try:
-        rel = area.records_dir.relative_to(area.root).as_posix()
+        area.records_dir.relative_to(area.root)
     except ValueError:  # an $AI_MEM_ADR_DIR outside the area root: nothing to ask git about
         return False
-    if git(area.root, "check-ignore", rel):  # prints the path when ignored; empty (exit 1, or a failure) otherwise
+    records = area.records_dir
+    if not git(records, "rev-parse", "--show-toplevel"):
         return False
-    return bool(git(area.root, "ls-files", "--", rel))
+    if git(records, "check-ignore", "."):  # prints the path when ignored; empty (exit 1, or a failure) otherwise
+        return False
+    return bool(git(records, "ls-files", "--", "."))
 
 
 def machine_state(old: Path, new: Path, root: Path, areas: list[Area]) -> list[str]:

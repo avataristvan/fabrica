@@ -18,8 +18,9 @@ from ai_mem.infrastructure.areas import Area
 
 _LINK = re.compile(r"\]\(([^)\s]+)\)")
 _SCHEME = re.compile(r"^[A-Za-z][A-Za-z0-9+.-]*:")
-# A path with at least one `/`, optionally behind a commit; never preceded by a path or word character.
-_PLAIN = re.compile(r"(?<![\w./:-])(?:([0-9a-f]{7,40}):)?((?:\.{1,2}/)*[\w.-]+(?:/[\w.-]+)+/?)")
+# A path with at least one `/`, optionally behind a commit; never preceded by a path or word character. The last
+# segment does not end in `.`, so a sentence's full stop after `docs/handoff-x.md.` is not part of the path.
+_PLAIN = re.compile(r"(?<![\w./:-])(?:([0-9a-f]{7,40}):)?((?:\.{1,2}/)*[\w.-]+(?:/[\w.-]+)*/[\w.-]*[\w-]/?)")
 
 
 @dataclass(frozen=True)

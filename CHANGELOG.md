@@ -4,6 +4,10 @@
 
 Entries are newest first; a later entry can remove what an earlier one kept.
 
+### Fixed: nested docs repo counts as versioned; `mem cites` sees a path that ends a sentence
+
+- `is_versioned` (used by `mem doctor`, `mem cites --moved-to`, `mem move-area`) now asks git from `docs/records` itself, so a nested repo such as `docs/.git` inside a parent that excludes `docs/` versions the area. `mem cites` no longer takes a sentence's full stop into a plain path (`docs/handoff-x.md.`), so it finds the same handoff citations `mem lint` reports.
+
 ### Changed: retro_check and focus_gate remind instead of blocking
 
 - `retro_check` no longer blocks a subagent stop: it still logs every checked stop and now returns a user-visible `systemMessage` naming the missing `[retro]` fields. `focus_gate` no longer denies a Write/Edit of `FOCUS.md`: a `PostToolUse` reminder (`additionalContext`) names `/fabrica:reflect` and the write stands; its `PreToolUse` and `Stop` registrations are gone and the reflect marker now lasts for the session. Only `librarian_status` still blocks a stop (once).

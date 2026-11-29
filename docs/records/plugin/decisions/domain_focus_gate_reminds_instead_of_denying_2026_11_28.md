@@ -18,3 +18,4 @@ Evidence: user decision at the Gate, 2026-11-28; bacc4f3:docs/plans/pruning-pass
 - derived_from: [learning_focus_gate_denies_second_focus_write_after_reflect_2026_11_22](../learnings/learning_focus_gate_denies_second_focus_write_after_reflect_2026_11_22.md)
 - related: [domain_retro_check_reminds_instead_of_blocking_2026_11_28](domain_retro_check_reminds_instead_of_blocking_2026_11_28.md)
 - related: [domain_focus_gate_reminds_after_write_marker_never_consumed_2026_11_28](domain_focus_gate_reminds_after_write_marker_never_consumed_2026_11_28.md)
+- related: [learning_live_probe_reminder_hooks_reach_their_channels_2026_11_29](../learnings/learning_live_probe_reminder_hooks_reach_their_channels_2026_11_29.md)

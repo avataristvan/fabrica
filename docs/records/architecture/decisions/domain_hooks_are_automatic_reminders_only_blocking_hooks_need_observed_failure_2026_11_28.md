@@ -21,3 +21,4 @@ Scope: All plugin hooks (docs/reference/hooks.md). Evidence: user decision 2026-
 - related: [domain_retro_check_reminds_instead_of_blocking_2026_11_28](../../plugin/decisions/domain_retro_check_reminds_instead_of_blocking_2026_11_28.md)
 - related: [domain_focus_gate_reminds_instead_of_denying_2026_11_28](../../plugin/decisions/domain_focus_gate_reminds_instead_of_denying_2026_11_28.md)
 - related: [learning_only_x_blocks_claims_must_name_the_event_2026_11_28](../../plugin/learnings/learning_only_x_blocks_claims_must_name_the_event_2026_11_28.md)
+- related: [learning_live_probe_reminder_hooks_reach_their_channels_2026_11_29](../../plugin/learnings/learning_live_probe_reminder_hooks_reach_their_channels_2026_11_29.md)

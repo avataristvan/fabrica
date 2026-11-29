@@ -57,6 +57,15 @@ def test_untracked_or_ignored_records_are_not_versioned(tmp_path, ignored):
     assert is_versioned(area) is False
 
 
+def test_nested_docs_repo_inside_excluding_parent_is_versioned(tmp_path):
+    area = _area(tmp_path / "a")
+    _git(area.root, "init", "-q")
+    (area.root / ".git" / "info" / "exclude").write_text("/docs/\n")
+    _git(area.root / "docs", "init", "-q")
+    _commit_all(area.root / "docs")
+    assert is_versioned(area) is True
+
+
 def test_no_git_is_not_versioned(tmp_path):
     assert is_versioned(_area(tmp_path / "a")) is False
 

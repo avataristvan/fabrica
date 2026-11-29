@@ -13,3 +13,4 @@ Scope: tidy and the archivist, whenever a doc that records cite moves. Evidence:
 
 - derived_from: [learning_tidy_on_many_files_costs_too_much_for_per_file_approval_2026_11_05](../../workflow/learnings/learning_tidy_on_many_files_costs_too_much_for_per_file_approval_2026_11_05.md)
 - related: [pattern_list_incoming_edges_before_moving_or_merging_a_doc_2026_10_12](pattern_list_incoming_edges_before_moving_or_merging_a_doc_2026_10_12.md)
+- related: [learning_cites_plain_path_regex_took_sentence_full_stop_into_path_2026_11_29](../learnings/learning_cites_plain_path_regex_took_sentence_full_stop_into_path_2026_11_29.md)

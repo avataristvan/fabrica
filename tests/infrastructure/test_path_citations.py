@@ -179,3 +179,14 @@ def test_ancestor_area_is_rewritten(ws, tmp_path):
 
 def test_moved_to_the_same_path_is_a_usage_error(ws):
     assert main(["cites", "docs/a.md", "--moved-to", "./docs/a.md"]) == 2
+
+
+def test_plain_path_ending_a_sentence_is_found_without_the_full_stop(ws):
+    _root, proj, _other = ws
+    handoff = proj.root / "docs" / "handoff-2026-10-20.md"
+    rec = proj.records_dir / "t" / "decisions"
+    _write(rec / "live.md", RECORD.format(body="Scope: x. Evidence: sources/a.md, docs/handoff-2026-10-20.md."))
+    _write(rec / "pinned.md", RECORD.format(body="Evidence: sources/a.md, bc443b0:docs/handoff-2026-10-20.md."))
+    found = find_citations([proj], handoff)
+    assert _kinds(found) == [("live.md", "path"), ("pinned.md", "pinned")]
+    assert all(c.text.endswith(".md") for c in found)

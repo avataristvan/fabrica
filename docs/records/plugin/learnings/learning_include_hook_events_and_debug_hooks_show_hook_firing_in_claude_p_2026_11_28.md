@@ -14,3 +14,5 @@ Evidence: [hook-firing-visibility](../../../experiments/hook-firing-visibility/R
 - fixes: [learning_claude_p_plugin_dir_runs_showed_no_subagentstop_event_unconfirmed_2026_11_27](learning_claude_p_plugin_dir_runs_showed_no_subagentstop_event_unconfirmed_2026_11_27.md)
 - related: [pattern_claude_p_prompt_on_stdin_when_allowedtools_is_variadic_2026_11_28](../decisions/pattern_claude_p_prompt_on_stdin_when_allowedtools_is_variadic_2026_11_28.md)
 - related: [learning_hook_effect_never_measured_retro_fields_missing_2026_11_28](../../architecture/learnings/learning_hook_effect_never_measured_retro_fields_missing_2026_11_28.md)
+- related: [learning_live_probe_reminder_hooks_reach_their_channels_2026_11_29](learning_live_probe_reminder_hooks_reach_their_channels_2026_11_29.md)
+- related: [pattern_probe_hook_changes_with_fresh_claude_p_process_2026_11_29](../decisions/pattern_probe_hook_changes_with_fresh_claude_p_process_2026_11_29.md)

@@ -36,7 +36,7 @@ Add a concrete implementation of a domain Protocol in `ai_mem/infrastructure/`. 
 
 ## Add or change a hook
 
-Enforcing hooks live in `ai_mem/hooks/<name>.py` as `python -m ai_mem.hooks.<name>` entry points. They must check or remind, never raise, never write stderr, and treat every id and path from stdin as untrusted. Behaviour and registration: [hooks](../reference/hooks.md). Test the module by piping a JSON payload on stdin; do not rely on this session's running hooks.
+Ritual hooks live in `ai_mem/hooks/<name>.py` as `python -m ai_mem.hooks.<name>` entry points. They must check or remind, never raise, never write stderr, and treat every id and path from stdin as untrusted. Behaviour and registration: [hooks](../reference/hooks.md). Test the module by piping a JSON payload on stdin; do not rely on this session's running hooks.
 
 ## Run an entry point by hand
 

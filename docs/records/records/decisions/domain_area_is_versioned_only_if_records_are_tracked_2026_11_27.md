@@ -5,9 +5,9 @@ created: 1795819850.432304
 cue: You rely on "is this area under git" (undo guard, doctor flag) and the area sits in a repo that ignores or does not track its docs/records.
 ---
 
-Decision: An area counts as versioned only if its docs/records is really tracked: inside a git work tree, `docs/records` not ignored (`git check-ignore`), and at least one file listed by `git ls-files -- docs/records`. The single rule is `is_versioned(area)` in `ai_mem/infrastructure/area_relocation.py`; `mem doctor` (versioned flag), `mem move-area` and `mem cites --moved-to` (no-undo guard) all use it.
-Why: The old check trusted any enclosing repo (`git rev-parse --show-toplevel`). Once the workspace root went under local git with an allowlist .gitignore (2026-11-27), project areas without their own git (ExoDeck-project, filmproduction, ...) counted as versioned although ignored: the guard was skipped and doctor stopped listing them. Repos that ignore their docs/records were already misjudged before.
-Scope: Limit: staged-only files count as versioned (ls-files reads the index). Evidence: merge f40c88a, tests/test_is_versioned.py.
+Decision: An area counts as versioned only if its docs/records is really tracked: inside a git work tree, `docs/records` not ignored (`git check-ignore`), and at least one file listed by `git ls-files -- docs/records`. The single rule is `is_versioned(area)` in `ai_mem/infrastructure/area_relocation.py`; `mem doctor` (versioned flag), `mem move-area` and `mem cites --moved-to` (no-undo guard) all use it. Git is asked from `docs/records`, not from the area root, so the nearest work tree answers (2026-11-29).
+Why: The old check trusted any enclosing repo (`git rev-parse --show-toplevel`). Once the workspace root went under local git with an allowlist .gitignore (2026-11-27), project areas without their own git (ExoDeck-project, filmproduction, ...) counted as versioned although ignored: the guard was skipped and doctor stopped listing them. Repos that ignore their docs/records were already misjudged before. Asking from the area root then failed the other way: briefing-interviewer keeps docs/ in its own nested repo (docs/.git) inside a parent that excludes docs/ via .git/info/exclude, so doctor listed it as "not under version control" although its records are committed.
+Scope: Limit: staged-only files count as versioned (ls-files reads the index). Evidence: merge f40c88a, tests/test_is_versioned.py (incl. test_nested_docs_repo_inside_excluding_parent_is_versioned, 2026-11-29).
 
 ## Edges
 

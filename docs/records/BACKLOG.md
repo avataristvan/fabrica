@@ -19,7 +19,6 @@ Ordered, the next candidate on top; reorder by moving lines. One line per item; 
 - mem find rglobs every area; bound or index it.
 - mem move-area refuses a new folder name whose references parse_ref would reject (today qualify_unchecked writes them).
 - mem delete warns about incoming edges and text links to the record it deletes (today only the next lint run shows dangling edges, and text links not at all before link-dead).
-- The archivist ran without Grep/Glob and with Bash limited to mem, so it could not find text that links a record it changes or deletes; check its tool grant.
 - `mem lint` flags a `done` experiment that was changed later (frozen means frozen; today unchecked).
 - Check in a real run the archivist's "searched: n of m areas" line and the write threshold in the handoff protocol (does a [retro] still put session state, next steps or another project's ideas into record_candidates?).
 - mem doctor run from an ancestor area (e.g. the workspace) reports a source as cited by no record although records in areas below it link it (seen: docs/sources/origin_story.md, linked from three fabrica records); its citation check does not look into the areas below.

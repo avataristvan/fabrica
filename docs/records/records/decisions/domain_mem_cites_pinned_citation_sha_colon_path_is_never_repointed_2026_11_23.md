@@ -13,3 +13,4 @@ Scope: `mem cites` (commit 6c45789).
 
 - related: [domain_mem_cites_lists_and_repoints_path_citations_instead_of_grep_2026_11_23](domain_mem_cites_lists_and_repoints_path_citations_instead_of_grep_2026_11_23.md)
 - related: [domain_handoffs_and_plans_are_never_sources_2026_11_15](domain_handoffs_and_plans_are_never_sources_2026_11_15.md)
+- related: [learning_cites_plain_path_regex_took_sentence_full_stop_into_path_2026_11_29](../learnings/learning_cites_plain_path_regex_took_sentence_full_stop_into_path_2026_11_29.md)

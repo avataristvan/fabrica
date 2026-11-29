@@ -17,7 +17,7 @@ ai_mem/
   docs_lint.py       lint of experiments, handoff shape and records citing a handoff
   review.py          `mem review`: the records a push would publish, flagged for a last look
   hook.py            SessionStart hook: Area: line, Records: pointer, doctor pointer
-  hooks/             enforcing hooks: retro_check, lint_after_write, reflect_reminder
+  hooks/             ritual hooks: retro_check, focus_gate, librarian_status, lint_after_write, reflect_reminder
   dream_cli.py       `mem-dream`: consolidates an area's records with the claude CLI
 ```
 

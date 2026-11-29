@@ -38,9 +38,9 @@ Hand-written records stay allowed. Records must remain readable and writable wit
 
 Every boundary has a read side and a write side. The read side is a question to the librarian carrying the situation: scope, terminology, mode, the files about to be touched. The write side is `/reflect`, which yields a handoff (state: charter, conclusions, open points, no history) and record candidates for the archivist. The contract for the read side is the skill `handoff-protocol`; see [wire skills and agents](../how-to/wire-skills-and-agents.md).
 
-## Hooks enforce that, roles decide how
+## Hooks check that, roles decide how
 
-A ritual that nothing enforces erodes. So a few hooks check that the ritual happened (a `[retro]` block with `records_consulted` and `record_candidates`, a lint pass after a record is written, a `/reflect` reminder) without ever deciding what goes into a record. `mem doctor` is the other half: a read-only diagnosis of whether the practice is still alive, from the records, the wiring and the retro log. Details: [hooks](../reference/hooks.md), [command-line reference](../reference/cli.md).
+A ritual that nothing checks erodes. So a few hooks check that the ritual happened (a `[retro]` block with `records_consulted` and `record_candidates`, a lint pass after a record is written, a `/reflect` reminder) without ever deciding what goes into a record. `mem doctor` is the other half: a read-only diagnosis of whether the practice is still alive, from the records, the wiring and the retro log. Details: [hooks](../reference/hooks.md), [command-line reference](../reference/cli.md).
 
 ## Three kinds of knowledge
 
