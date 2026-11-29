@@ -12,4 +12,4 @@ Evidence: the first rewiring pass (chunk 4a); the mechanism above.
 
 ## Edges
 
-- confirms: [pattern_retirement_leaves_stale_consumers](../../../../../docs/records/general/decisions/pattern_retirement_leaves_stale_consumers.md)
+- confirms: [pattern_retirement_leaves_stale_consumers](../../../../../../docs/records/general/decisions/pattern_retirement_leaves_stale_consumers.md)

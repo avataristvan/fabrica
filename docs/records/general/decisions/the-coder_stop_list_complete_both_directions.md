@@ -11,4 +11,4 @@ Why: a fresh claude -p agent stopped on its own judgment over placements the doc
 ## Edges
 
 - related: [learning_rerun_upgrade_acceptance_after_every_upgrading_md_edit_2026_10_12](../../plugin/learnings/learning_rerun_upgrade_acceptance_after_every_upgrading_md_edit_2026_10_12.md)
-- related: [domain_dev_team_stops_on_contradiction_blocked_2026_10_19](../../../../../../docs/records/architecture/decisions/domain_dev_team_stops_on_contradiction_blocked_2026_10_19.md)
+- related: [domain_dev_team_stops_on_contradiction_blocked_2026_10_19](../../../../../dev-team/docs/records/architecture/decisions/domain_dev_team_stops_on_contradiction_blocked_2026_10_19.md)

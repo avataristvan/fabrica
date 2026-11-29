@@ -18,7 +18,8 @@ HANDOFF_SHAPE = "handoff-shape"
 HANDOFF_CITED = "handoff-cited"
 
 _HANDOFF_NAME = re.compile(r"handoff-\d{4}-\d{2}-\d{2}\.md$")
-_HANDOFF_SECTIONS = ("charter", "conclusions", "open points", "start with")
+_HANDOFF_SECTIONS = ("charter", "conclusions", "open points", "start with",
+                     "schlussfolgerungen", "offene punkte")  # the parts, not the language: German headings count
 _DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
 _TABLE_RULE = re.compile(r"^\s*\|?\s*:?-{3,}")
 _HANDOFF_MENTION = re.compile(r"handoff-\d{4}-\d{2}-\d{2}\.md")
@@ -103,7 +104,7 @@ def check_experiment(path: Path) -> list[tuple[str, str]]:
 
 
 def check_handoff(path: Path) -> list[tuple[str, str]]:
-    """(code, message) for one handoff: only Charter, Conclusions, Open points, Start with; no dated sections or run tables."""
+    """(code, message) for one handoff: only Charter, Conclusions, Open points, Start with (or their German names); no dated sections or run tables."""
     text = _read(path)
     if text is None:
         return []
@@ -114,7 +115,7 @@ def check_handoff(path: Path) -> list[tuple[str, str]]:
             if _DATE.search(heading):
                 problems.append((HANDOFF_SHAPE, f"dated section {heading[:50]!r}: runs and results belong in an experiment"))
             elif not heading.lower().startswith(_HANDOFF_SECTIONS):
-                problems.append((HANDOFF_SHAPE, f"section {heading[:50]!r}: a handoff holds Charter, Conclusions, Open points, Start with"))
+                problems.append((HANDOFF_SHAPE, f"section {heading[:50]!r}: a handoff holds Charter, Conclusions, Open points, Start with (German: Schlussfolgerungen, Offene Punkte)"))
     if any(_TABLE_RULE.match(line) and "|" in line for line in text.splitlines()):
         problems.append((HANDOFF_SHAPE, "a table: runs belong in an experiment, facts in docs/reference/"))
     return problems

@@ -15,4 +15,4 @@ Addendum 2026-11-01: `mem move-area` now rewrites body references too (text refe
 
 - related: [learning_area_move_invalidates_relative_edges_and_editable_install_2026_10_23](learning_area_move_invalidates_relative_edges_and_editable_install_2026_10_23.md)
 - related: [domain_mem_move_area_renames_with_references_rename_first_2026_11_01](../decisions/domain_mem_move_area_renames_with_references_rename_first_2026_11_01.md)
-- related: [domain_dev_team_requires_fabrica_no_reduced_team_2026_11_01](../../../../../docs/records/workflow/decisions/domain_dev_team_requires_fabrica_no_reduced_team_2026_11_01.md)
+- related: [domain_dev_team_requires_fabrica_no_reduced_team_2026_11_01](../../../../../dev-team/docs/records/workflow/decisions/domain_dev_team_requires_fabrica_no_reduced_team_2026_11_01.md)

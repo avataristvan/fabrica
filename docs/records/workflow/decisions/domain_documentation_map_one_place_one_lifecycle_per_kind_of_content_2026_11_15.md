@@ -9,3 +9,7 @@ Decision: Every kind of content in an area has one place and one lifecycle (the 
 Why: Handoffs in working projects mixed eight kinds of content, and experiments and raw data had no place, so handoffs could never be dissolved. Measurement-heavy work needs its condensed data in a place a record can link to.
 Scope: Every area; the map ships as reference/documentation_map.md.
 Evidence: aee0f7c:docs/plans/documentation-map/brief.md and aee0f7c:docs/plans/documentation-map/chunks.md; reference/documentation_map.md.
+
+## Edges
+
+- related: [domain_handoff_form_is_owned_by_documentation_map_producers_fit_inside_2026_11_29](domain_handoff_form_is_owned_by_documentation_map_producers_fit_inside_2026_11_29.md)

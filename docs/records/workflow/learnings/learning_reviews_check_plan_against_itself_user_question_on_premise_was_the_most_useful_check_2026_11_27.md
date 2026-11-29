@@ -12,4 +12,4 @@ Evidence: merges 2f3d587 and 0a09147; [learning_usage_report_counts_mix_eval_run
 ## Edges
 
 - related: [learning_usage_report_counts_mix_eval_runs_with_real_sessions_check_source_before_planning_2026_11_27](../../../../../../docs/records/general/learnings/learning_usage_report_counts_mix_eval_runs_with_real_sessions_check_source_before_planning_2026_11_27.md)
-- related: [learning_chunk_premise_visible_only_in_real_run_needs_smoke_run_in_exit_criterion_2026_11_27](learning_chunk_premise_visible_only_in_real_run_needs_smoke_run_in_exit_criterion_2026_11_27.md)
+- related: [learning_chunk_premise_visible_only_in_real_run_needs_smoke_run_in_exit_criterion_2026_11_27](../../../../../dev-team/docs/records/workflow/learnings/learning_chunk_premise_visible_only_in_real_run_needs_smoke_run_in_exit_criterion_2026_11_27.md)

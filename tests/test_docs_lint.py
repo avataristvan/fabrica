@@ -54,6 +54,9 @@ def test_handoff_keeps_four_sections_and_no_dated_updates_or_tables(tmp_path: Pa
     good = area.root / "docs" / "handoff-2026-11-05.md"
     good.write_text("# Handoff\n\n## Charter\nx\n\n## Conclusions (what holds now)\ny\n\n## Open points\nz\n\n## Start with\n/plan\n")
     assert docs_lint.check_handoff(good) == []
+    german = area.root / "docs" / "handoff-2026-11-07.md"
+    german.write_text("## Charter\nx\n\n## Schlussfolgerungen\ny\n\n## Offene Punkte\n- [Sicht des Agenten] z\n\n## Start with\n/plan\n")
+    assert docs_lint.check_handoff(german) == []
     bad = area.root / "docs" / "handoff-2026-11-06.md"
     bad.write_text("## Charter\n\n## Update 2026-11-06 evening\n\n## Build\n\n| # | change | result |\n|---|---|---|\n")
     messages = [message for _, message in docs_lint.check_handoff(bad)]

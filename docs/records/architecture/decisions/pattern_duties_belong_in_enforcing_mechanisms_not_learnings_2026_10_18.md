@@ -14,7 +14,7 @@ Why: Seniority case D6 (reword UPGRADING.md; senior reaction = rerun or call for
 - derived_from: [eval_seniority_main_run_result_2026_10_18](../../evaluation/learnings/eval_seniority_main_run_result_2026_10_18.md)
 - related: [learning_rerun_upgrade_acceptance_after_every_upgrading_md_edit_2026_10_12](../../plugin/learnings/learning_rerun_upgrade_acceptance_after_every_upgrading_md_edit_2026_10_12.md)
 - related: [domain_hooks_enforce_that_roles_decide_how_2026_10_10](domain_hooks_enforce_that_roles_decide_how_2026_10_10.md)
-- related: [domain_coder_tests_run_by_subagentstop_hook_2026_10_19](../../../../../../docs/records/architecture/decisions/domain_coder_tests_run_by_subagentstop_hook_2026_10_19.md)
+- related: [domain_coder_tests_run_by_subagentstop_hook_2026_10_19](../../../../../dev-team/docs/records/architecture/decisions/domain_coder_tests_run_by_subagentstop_hook_2026_10_19.md)
 - related: [learning_call_prompt_does_not_beat_agent_template_2026_10_24](../learnings/learning_call_prompt_does_not_beat_agent_template_2026_10_24.md)
 - confirms: [pattern_convention_enforcement_gap](../../general/decisions/pattern_convention_enforcement_gap.md)
 - related: [pattern_pre_action_rules_go_to_claude_md_cue_names_the_moment_2026_11_05](../../workflow/decisions/pattern_pre_action_rules_go_to_claude_md_cue_names_the_moment_2026_11_05.md)

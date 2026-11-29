@@ -13,4 +13,4 @@ Evidence: parse_edges / edge_targets in ai_mem (the record-edge parsing helpers)
 ## Edges
 
 - related: [pattern_hook_stdin_is_untrusted_2026_10_11](pattern_hook_stdin_is_untrusted_2026_10_11.md)
-- related: [pattern_tool_argument_ids_are_hostile_input](../../../../../docs/records/general/decisions/pattern_tool_argument_ids_are_hostile_input.md)
+- related: [pattern_tool_argument_ids_are_hostile_input](../../../../../../docs/records/general/decisions/pattern_tool_argument_ids_are_hostile_input.md)
