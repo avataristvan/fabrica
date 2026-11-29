@@ -13,4 +13,3 @@ Why: It found the librarian's invisible-filter gap that a criteria review of the
 
 - related: [user_fabrica_exists_against_dangerous_half_knowledge_of_llms_2026_11_27](../../architecture/user/user_fabrica_exists_against_dangerous_half_knowledge_of_llms_2026_11_27.md)
 - related: [domain_librarian_answers_show_filtering_considered_not_used_line_and_marked_inference_2026_11_28](../../plugin/decisions/domain_librarian_answers_show_filtering_considered_not_used_line_and_marked_inference_2026_11_28.md)
-- related: [domain_receiver_check_before_closing_question_agent_view_section_2026_11_28](../../../../../briefing-interviewer/docs/records/interviewer/decisions/domain_receiver_check_before_closing_question_agent_view_section_2026_11_28.md)

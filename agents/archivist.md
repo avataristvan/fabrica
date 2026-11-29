@@ -51,8 +51,12 @@ you adopt them.
 - **Write scope: the home area and the areas above it.** The home area is the area of the
   working directory (`pwd`, `mem context`); a caller may name an area above it, never one
   below or beside it. The areas above it, up to the workspace root, are in scope too: there you may do everything you may do in
-  the home area. Areas below the home area and sibling or other project areas only receive
-  back-references (step 9); a record whose topic belongs there is not written but reported as
+  the home area. Areas below the home area and sibling or other project areas are never
+  referenced, neither linked nor mentioned: no edge, back-reference or body link to or from a
+  record there, and no record, path or project name of theirs in a record's text; describe the
+  case generically instead ("an area whose docs/ is a nested repo") (the user's decision,
+  2026-11-29). A related record you find there is reported to the caller as "related in <area>:
+  <id>, not linked"; a record whose topic belongs there is not written but reported as
   "not written: belongs to <area>", for a session in that area
   (`domain_archivist_writes_home_and_ancestors_only_2026_10_23`). Write into any area only when
   its `docs/records/INDEX.md` is missing or starts with `# Decision Records Index` (generated);
@@ -181,16 +185,16 @@ Work the batch in this order. Steps 1 to 9 are mandatory (3 to 7 per candidate, 
      observation (`pattern_observed_holds_only_what_was_seen_cause_carries_origin_2026_10_24`).
    - Edges: sibling edges from step 4 first, then edges to existing records:
      `mem link <source> <target> --type <edge>`, with `--to-area <path>` when the target is in
-     another area. Types: `derived_from` (a decision resting on a learning), `causes`,
+     an area above the home area (never in another project, see Write scope). Types: `derived_from` (a decision resting on a learning), `causes`,
      `fixes`, `confirms`, `contradicts`, `supersedes`, `related`. `mem link` writes them as
      relative links in the record's `## Edges` section.
    - **Records are named by link, not by bare name**, in the body too
      (`Evidence: [learning_x](../../topic/learnings/learning_x.md)`). Write the name; after the
      batch, `mem lint --fix --area <area>` turns every bare name into the relative link.
 9. **Back-references are mandatory, and you write them.** Never hand the caller a `mem link`
-   command for one: the caller must not write records. They are written in any area,
-   including those outside your write scope. Every edge from a new record to an existing record gets
-   the reverse edge on that existing record, in whatever area it lives:
+   command for one: the caller must not write records. Since edges stay within the home area
+   and the areas above it, so do back-references. Every edge from a new record to an existing record gets
+   the reverse edge on that existing record, in whichever of those areas it lives:
    `mem link --area <its area> <existing id> <new id> --to-area <new record's area> --type <reverse>`.
    `<reverse>` is `contradicts` for `contradicts`, otherwise `related` (the reverse of a
    causal edge is not causal). `supersedes` needs none (`mem` sets `superseded_by`), nor does

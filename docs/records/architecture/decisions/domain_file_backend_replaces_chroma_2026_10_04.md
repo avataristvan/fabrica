@@ -16,4 +16,3 @@ Scope: ai-mem runtime. chromadb stays installed until other installations have r
 - related: [domain_local_adaptive_learning_from_behavior_2026_10_04](../../general/decisions/domain_local_adaptive_learning_from_behavior_2026_10_04.md)
 - related: [domain_cutover_removed_mcp_server_and_chroma_stack_2026_10_12](domain_cutover_removed_mcp_server_and_chroma_stack_2026_10_12.md)
 - confirms: [domain_direction_judgment_over_scores_2026_09_20](domain_direction_judgment_over_scores_2026_09_20.md)
-- related: [seed_architecture](../../../../../../ideas/docs/records/general/decisions/seed_architecture.md)

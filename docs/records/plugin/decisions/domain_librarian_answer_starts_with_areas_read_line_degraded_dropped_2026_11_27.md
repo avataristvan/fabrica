@@ -6,7 +6,7 @@ cue: I am changing the librarian answer format, code that parses its first line,
 ---
 
 Decision: The librarian's answer starts with `Areas read: <absolute area paths | none>`, then `Answer:` / `Relied on:`. `degraded` and `Status: complete/degraded` are dropped. Unreadable or out-of-scope material is named inside Answer: as `not read: <what> (<why>)`. What survives: the hook ai_mem.hooks.librarian_status blocks once on a missing line (then a systemMessage); the one-home reaction rule in handoff-protocol section 1 ("Reacting to the areas line"): areas do not include the asked area, line missing, or `not read:` about something the question depends on -> re-ask once if transient, then ask the user; and invalid eval runs (not rerun, listed with reason, majority over valid runs). New eval invalid criterion: a Read/Grep/Glob entry in the result event's permission_denials, or a missing or `none` areas line.
-Why: The real everyday failure (ExoDeck: wrong area) is visible in the areas list. Unreadable in-scope files occurred practically only in `claude -p` evals, and the SubagentStop notice for degraded was never observed under --plugin-dir. Decided by the user, 2026-11-27.
+Why: The real everyday failure (a session in another project: wrong area) is visible in the areas list. Unreadable in-scope files occurred practically only in `claude -p` evals, and the SubagentStop notice for degraded was never observed under --plugin-dir. Decided by the user, 2026-11-27.
 Scope: agents/librarian.md, skills/handoff-protocol/SKILL.md, ai_mem/hooks/librarian_status.py, scripts/eval_setup/run.py. Replaces the Status-line format and the degraded scope rule.
 Evidence: merge 0a09147 (chunk 5); agents/librarian.md; skills/handoff-protocol/SKILL.md; scripts/eval_setup/run.py.
 

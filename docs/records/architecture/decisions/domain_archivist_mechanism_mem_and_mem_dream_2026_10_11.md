@@ -14,4 +14,3 @@ Scope: ai-mem's CLI tools only (`mem`, `mem-dream`, `mem lint`). Split off from 
 - related: [domain_setup_seeds_nothing_first_records_come_from_work_2026_10_12](../../plugin/decisions/domain_setup_seeds_nothing_first_records_come_from_work_2026_10_12.md)
 - related: [domain_dream_proposes_never_applies_2026_10_13](../../workflow/decisions/domain_dream_proposes_never_applies_2026_10_13.md)
 - derived_from: [domain_archivist_who_what_how_2026_10_10](domain_archivist_who_what_how_2026_10_10.md)
-- related: [seed_architecture](../../../../../../ideas/docs/records/general/decisions/seed_architecture.md)

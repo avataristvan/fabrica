@@ -4,6 +4,10 @@
 
 Entries are newest first; a later entry can remove what an earlier one kept.
 
+### Changed: the archivist never references another project
+
+- Records neither link nor mention records, paths or names of sibling or lower areas (other projects): no edge, back-reference or body link to or from them; such a case is described generically and a related record there is only reported. Areas above the home area may still be linked. Existing cross-project links and mentions in this repository's records were removed.
+
 ### Fixed: nested docs repo counts as versioned; `mem cites` sees a path that ends a sentence
 
 - `is_versioned` (used by `mem doctor`, `mem cites --moved-to`, `mem move-area`) now asks git from `docs/records` itself, so a nested repo such as `docs/.git` inside a parent that excludes `docs/` versions the area. `mem cites` no longer takes a sentence's full stop into a plain path (`docs/handoff-x.md.`), so it finds the same handoff citations `mem lint` reports.

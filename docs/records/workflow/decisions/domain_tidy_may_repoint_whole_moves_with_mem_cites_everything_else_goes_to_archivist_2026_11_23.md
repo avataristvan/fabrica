@@ -6,7 +6,7 @@ cue: You are changing tidy's or the archivist's rules on who writes records, or 
 ---
 
 Decision: /fabrica:tidy may make one mechanical write to records: after a doc moved whole with `git mv`, `mem cites <old> --moved-to <new>`. Everything else (a handoff split into an experiment, a record or a pinned commit) stays an evidence repoint for the archivist, who uses `mem cites --moved-to` for whole moves and edits by hand when content split (archivist step 13).
-Why: Handing every repoint to the archivist, as before, is the cost the galaxy pilot measured. This is a narrow exception to the tidy rule "Never write records".
+Why: Handing every repoint to the archivist, as before, is the cost the pilot measured. This is a narrow exception to the tidy rule "Never write records".
 Scope: `skills/tidy/SKILL.md` (rules, step 3) and `agents/archivist.md` step 13, commit 52f7aaa.
 
 ## Edges

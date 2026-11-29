@@ -11,4 +11,3 @@ History: the principle was born in the UserPromptSubmit hook, which fired anti-p
 ## Edges
 
 - related: [domain_direction_judgment_over_scores_2026_09_20](domain_direction_judgment_over_scores_2026_09_20.md)
-- related: [learning_consequence_knowledge_claim_weakened_by_fabrica_measurement_2026_11_08](../../../../../../ideas/docs/records/general/learnings/learning_consequence_knowledge_claim_weakened_by_fabrica_measurement_2026_11_08.md)

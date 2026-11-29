@@ -13,4 +13,3 @@ Evidence: code.claude.com/docs/en/plugins/loading.md "In-place and copied plugin
 
 - related: [learning_plugin_mechanics_verified_claude_2_1_296_2026_10_12](learning_plugin_mechanics_verified_claude_2_1_296_2026_10_12.md)
 - related: [pattern_install_plugin_from_clean_clone_2026_10_12](../decisions/pattern_install_plugin_from_clean_clone_2026_10_12.md)
-- related: [learning_plugin_cache_copy_is_dead_loads_in_place_2026_10_21](../../../../../briefing-interviewer/docs/records/plugin/learnings/learning_plugin_cache_copy_is_dead_loads_in_place_2026_10_21.md)

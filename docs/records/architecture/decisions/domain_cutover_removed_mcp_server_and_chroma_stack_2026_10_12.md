@@ -19,7 +19,6 @@ Addendum 2026-10-31, in effect (done in 3c64e27, pushed): the clause "the migrat
 - related: [domain_chunk7_followups_dream_area_only_mem_view_gone_cue_helper_2026_10_13](domain_chunk7_followups_dream_area_only_mem_view_gone_cue_helper_2026_10_13.md)
 - related: [pattern_every_pushed_ref_must_be_clean_before_public_push_2026_10_13](../../records/decisions/pattern_every_pushed_ref_must_be_clean_before_public_push_2026_10_13.md)
 - related: [domain_last_upgrade_path_version_is_tagged_and_named_in_readme_2026_10_31](domain_last_upgrade_path_version_is_tagged_and_named_in_readme_2026_10_31.md)
-- related: [seed_architecture](../../../../../../ideas/docs/records/general/decisions/seed_architecture.md)
 - related: [learning_friction_note_2026_05_12_describes_retired_retrieval_system_2026_11_09](../../records/learnings/learning_friction_note_2026_05_12_describes_retired_retrieval_system_2026_11_09.md)
 - supersedes: [bm25_saturating_transform_2026_07_31](bm25_saturating_transform_2026_07_31.md)
 - supersedes: [learning_bm25_minmax_floors_irrelevant_top_hit_2026_07_31](../learnings/learning_bm25_minmax_floors_irrelevant_top_hit_2026_07_31.md)
