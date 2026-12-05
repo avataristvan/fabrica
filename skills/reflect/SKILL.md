@@ -95,9 +95,11 @@ Each candidate is a short paragraph:
 - <the claim: what was decided, observed, or is to be done; with its reason>
   who: <user | agent | the-coder | reviewer | ...>   (whose knowledge or experience it is)
   situation: <when someone would need this without knowing to ask>
-  evidence: <test, commit sha, file path, record paths>   (if any)
+  evidence: <test, file path, record paths; a commit sha only if the remote has it>   (if any)
   touches: <record paths it confirms, contradicts or replaces>   (if known)
 ```
+
+A commit that is not pushed yet is no evidence: a squash before the push orphans it. Cite the file or test; the record's own git history shows when it was written. Check a sha with `git merge-base --is-ancestor <sha> @{upstream}` (the archivist cannot run git).
 
 Do not decide the record type, id, area, edges or supersede yourself — that is the archivist's judgment. Leave out what is state (it is in the handoff, `FOCUS.md` or `BACKLOG.md`; next steps included) and what carries nothing beyond this session.
 
@@ -125,7 +127,7 @@ Show the user the archivist's **integration report** as it comes back: what went
 
 ## Close
 
-One sentence: handoff written + what the archivist integrated or left open. Example: "FOCUS.md and BACKLOG.md updated, handoff written; archivist: 2 learnings, 1 supersede." Nothing else.
+One sentence: handoff written + what the archivist integrated or left open; when the records are uncommitted, say that `mem review` lists them only once committed (it compares commits). Example: "FOCUS.md and BACKLOG.md updated, handoff written; archivist: 2 learnings, 1 supersede; uncommitted, so `mem review` does not list them yet." Nothing else.
 
 ---
 

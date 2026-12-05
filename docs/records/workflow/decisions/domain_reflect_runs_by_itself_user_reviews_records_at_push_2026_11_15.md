@@ -14,3 +14,5 @@ Evidence: aee0f7c:docs/plans/documentation-map/chunks.md (P5d); ai_mem/review.py
 
 - related: [domain_focus_change_requires_reflect_hook_denies_focus_write_2026_11_15](../../plugin/decisions/domain_focus_change_requires_reflect_hook_denies_focus_write_2026_11_15.md)
 - related: [learning_history_rewrite_orphans_commit_hashes_cited_in_records_2026_11_05](../../records/learnings/learning_history_rewrite_orphans_commit_hashes_cited_in_records_2026_11_05.md)
+- related: [domain_orchestrated_run_one_reflect_after_final_review_no_archivist_handover_before_2026_12_05](domain_orchestrated_run_one_reflect_after_final_review_no_archivist_handover_before_2026_12_05.md)
+- related: [learning_mem_review_lists_only_committed_records_not_what_reflect_just_wrote_2026_12_05](../learnings/learning_mem_review_lists_only_committed_records_not_what_reflect_just_wrote_2026_12_05.md)

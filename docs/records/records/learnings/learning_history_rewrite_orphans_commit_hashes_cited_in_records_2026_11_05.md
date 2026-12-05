@@ -14,3 +14,4 @@ Evidence: commit 8d4f26c; ai_mem/review.py.
 - confirms: [pattern_status_markers_rot_in_memory](../../workflow/decisions/pattern_status_markers_rot_in_memory.md)
 - related: [pattern_cite_file_or_test_not_unpushed_sha_before_squash_2026_10_13](../decisions/pattern_cite_file_or_test_not_unpushed_sha_before_squash_2026_10_13.md)
 - related: [domain_reflect_runs_by_itself_user_reviews_records_at_push_2026_11_15](../../workflow/decisions/domain_reflect_runs_by_itself_user_reviews_records_at_push_2026_11_15.md)
+- related: [domain_record_cites_no_unpushed_sha_as_evidence_file_or_test_instead_2026_12_05](../decisions/domain_record_cites_no_unpushed_sha_as_evidence_file_or_test_instead_2026_12_05.md)

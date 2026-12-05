@@ -65,7 +65,7 @@ After the frontmatter, the record's raw text body follows unchanged, then the `#
 | `domain` | `Decision: / Why: / Scope:` |
 | `pattern` | `Rule: / When: / Why:` |
 | `anti-pattern` | `Tried: / Failed because: / Instead:` |
-| `learning` | `Observed: <fact or measurement>`, `Cause: <root cause, or 'unknown'>`, `Evidence: <test, commit sha, links to records or sources>`, one per line; never a `docs/handoff-*.md`, which is overwritten and deleted (evidence in a handoff is frozen as a source first). `Observed:` holds only what was seen; an attributed cause goes into `Cause:` with its origin and status (open or backed) (`pattern_observed_holds_only_what_was_seen_cause_carries_origin_2026_10_24`). |
+| `learning` | `Observed: <fact or measurement>`, `Cause: <root cause, or 'unknown'>`, `Evidence: <test, pushed commit sha, links to records or sources>`, one per line; never a `docs/handoff-*.md`, which is overwritten and deleted (evidence in a handoff is frozen as a source first). `Observed:` holds only what was seen; an attributed cause goes into `Cause:` with its origin and status (open or backed) (`pattern_observed_holds_only_what_was_seen_cause_carries_origin_2026_10_24`). |
 
 **Superseding.** `mem link NEW OLD --type supersedes` marks `OLD` as overtaken instead of deleting it: it keeps its reasoning and gets a `superseded_by` link. A superseded record cannot itself supersede another, which rules out cycles.
 
@@ -96,7 +96,7 @@ Earlier versions kept operational counters and trust signals next to a record. T
 
 ## Sources
 
-A source is dated evidence that never changes: a talk or paper, a measurement, a past design doc, the documentation of a retired system (`domain_docs_split_into_documentation_and_sources_2026_10_10`). It lives at `docs/sources/<slug>.md` of the area; large raw material (a transcript) lies next to it in `docs/sources/<slug>/`. A handoff or a plan is never a source: it steers the work, it is not evidence; once closed it is deleted, and a record that needs it cites the commit (`<sha>:docs/handoff-<date>.md`). Its claims are frozen. Only pseudonymising for publication may change the text, deliberately and noted in a record.
+A source is dated evidence that never changes: a talk or paper, a measurement, a past design doc, the documentation of a retired system (`domain_docs_split_into_documentation_and_sources_2026_10_10`). It lives at `docs/sources/<slug>.md` of the area; large raw material (a transcript) lies next to it in `docs/sources/<slug>/`. A handoff or a plan is never a source: it steers the work, it is not evidence; once closed it is deleted, and a record that needs it cites the commit (`<sha>:docs/handoff-<date>.md`). A pin to a commit the remote does not have yet dies when it is squashed: then the record's text carries its reason by itself, and evidence that must last is frozen as a source. Its claims are frozen. Only pseudonymising for publication may change the text, deliberately and noted in a record.
 
 ```
 ---

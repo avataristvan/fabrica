@@ -50,7 +50,7 @@ Subagents deliver `record_candidates`. The orchestrator hands them to the archiv
 An orchestrator that runs an undertaking on its own does not stop for the user. `/fabrica:reflect` runs by itself (it asks only a real question), and the user reviews the records at the push (`mem review`). Before that:
 - It keeps the candidates of each chunk in its plan (`docs/plans/<slug>/chunks.md`), and only the candidates of a chunk that was merged.
 - At the end of the undertaking, and at a session or context boundary in the middle, it runs `/fabrica:reflect`, which writes FOCUS, BACKLOG and the handoff and hands everything collected so far to the archivist.
-- It may also spawn `fabrica:archivist` directly with the area and the collected candidates, which is reflect's step 7 alone, after a batch of chunks. This hand-over never writes FOCUS, BACKLOG or a handoff, and never per chunk: the archivist integrates better over a batch, because it can merge duplicates, link related candidates and supersede.
+- It does not hand candidates to the archivist between those moments, neither per chunk nor per batch of chunks: the archivist integrates better over the whole run (it merges duplicates, links related candidates and supersedes), a later review can still refute a chunk's decision, and records written mid-run leave `docs/records/` uncommitted under the next chunk.
 
 If `records_consulted` stays `none` over many boundaries, the step has become ritual and should be re-examined (`mem doctor` shows the rates).
 

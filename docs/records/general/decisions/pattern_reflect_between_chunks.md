@@ -2,6 +2,7 @@ type: pattern
 topic: general
 perspective: user
 created: 1782731914.074017
+valid_until: 1796501726.730629
 cue: I orchestrate coder chunks and wonder whether to run /reflect after every chunk.
 ---
 
@@ -12,3 +13,4 @@ Why: The per-chunk [retro] still catches path errors, discarded return values an
 ## Edges
 
 - derived_from: [domain_dev_team_reflect_timing_batches_not_per_chunk_2026_11_05](../../../../../dev-team/docs/records/workflow/decisions/domain_dev_team_reflect_timing_batches_not_per_chunk_2026_11_05.md)
+- superseded_by: [domain_orchestrated_run_one_reflect_after_final_review_no_archivist_handover_before_2026_12_05](../../workflow/decisions/domain_orchestrated_run_one_reflect_after_final_review_no_archivist_handover_before_2026_12_05.md)
