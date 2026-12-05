@@ -75,6 +75,9 @@ The review of the records comes at the push (`mem review`). Claude Code has no p
 ```sh
 #!/bin/sh
 # remind of the record review before a push; never blocks
+if ! command -v mem >/dev/null 2>&1; then
+  echo "fabrica: mem not on PATH, record review not checked" >&2; exit 0
+fi
 n=$(mem review --json 2>/dev/null | wc -l)
 [ "$n" -gt 0 ] && echo "fabrica: $n record change(s) in this push; mem review lists them" >&2
 exit 0

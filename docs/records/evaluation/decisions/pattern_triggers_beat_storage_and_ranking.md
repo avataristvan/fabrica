@@ -22,3 +22,4 @@ Status 2026-10-04: The cue index recommended here was retired for its context co
 - supersedes: [pattern_retrieval_needs_fixed_trigger_in_role_prompt](../../general/decisions/pattern_retrieval_needs_fixed_trigger_in_role_prompt.md)
 - related: [eval_seniority_available_not_used_confirms_pull_gap_2026_10_18](../learnings/eval_seniority_available_not_used_confirms_pull_gap_2026_10_18.md)
 - related: [pattern_look_up_records_when_task_feels_trivial_2026_10_18](../../architecture/decisions/pattern_look_up_records_when_task_feels_trivial_2026_10_18.md)
+- related: [learning_field_fixed_call_point_recalled_free_rule_skipped_2026_12_02](../learnings/learning_field_fixed_call_point_recalled_free_rule_skipped_2026_12_02.md)

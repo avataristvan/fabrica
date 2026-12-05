@@ -12,3 +12,4 @@ Scope: BACKLOG.md and /reflect (skills/reflect/SKILL.md Step 4 and Step 6).
 ## Edges
 
 - related: [domain_next_steps_live_in_focus_and_backlog_todo_records_retired_2026_11_02](domain_next_steps_live_in_focus_and_backlog_todo_records_retired_2026_11_02.md)
+- related: [learning_decision_record_does_not_clear_rejected_option_from_state_docs_2026_12_02](../learnings/learning_decision_record_does_not_clear_rejected_option_from_state_docs_2026_12_02.md)

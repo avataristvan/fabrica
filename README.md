@@ -63,7 +63,7 @@ claude plugin marketplace add ./fabrica
 claude plugin install fabrica@fabrica
 ```
 
-Restart Claude Code, then run `/fabrica:setup` to wire your own agents and CLAUDE.md. Options (`retro_roles`, `doctor_cadence_days`) are set with `/plugin configure fabrica@fabrica` and default sensibly while unset. To try it without installing: `claude --plugin-dir ./fabrica`.
+Restart Claude Code, then run `/fabrica:setup` to wire your own agents and CLAUDE.md. Options (`retro_roles`, `doctor_cadence_days`) are set with `/plugin configure fabrica@fabrica` and default sensibly while unset, so the install's note that they are not yet set needs no action. To try it without installing: `claude --plugin-dir ./fabrica`.
 
 ## Try it
 
@@ -71,9 +71,10 @@ Inside Claude Code, `mem` is on the PATH. In a plain terminal, put it there firs
 
 ```bash
 export PATH="$PWD/fabrica/bin:$PATH"
-mkdir -p demo/docs/records && cd demo
+mkdir -p demo/docs/records && cd demo && git init -q
 mem add --id domain_use_postgres_2026_10_12 --type domain --topic data \
   --text "Decision: use Postgres. Why: the team knows it. Scope: the backend."
+git add -A && git commit -qm "First record"   # records are versioned with the work
 mem lint
 mem doctor
 ```
@@ -93,7 +94,7 @@ Organised by [Diátaxis](https://diataxis.fr/).
 | | |
 |---|---|
 | **Tutorial** | [Your first records](docs/tutorial/first-records.md) |
-| **How-to** | [Set up your teams and CLAUDE.md](docs/how-to/set-up.md) · [Manage records](docs/how-to/manage-records.md) · [Wire skills and agents](docs/how-to/wire-skills-and-agents.md) · [Develop the plugin](docs/how-to/develop.md) |
+| **How-to** | [Set up your teams and CLAUDE.md](docs/how-to/set-up.md) · [Manage records](docs/how-to/manage-records.md) · [Wire skills and agents](docs/how-to/wire-skills-and-agents.md) · [Develop the plugin](docs/how-to/develop.md) · [Try it in a clean container](docs/how-to/test-in-a-clean-container.md) |
 | **Reference** | [Command-line reference](docs/reference/cli.md) · [Record format](docs/reference/record-format.md) · [Hooks](docs/reference/hooks.md) · [Architecture](docs/reference/architecture.md) · [Glossary](docs/reference/glossary.md) |
 | **Explanation** | [Organisational memory](docs/explanation/organisational-memory.md) · [Areas and kinds of knowledge](docs/explanation/areas-and-kinds.md) · [What we measured](docs/explanation/what-we-measured.md) · [How Fabrica built itself](docs/explanation/how-fabrica-built-itself.md) · [Fabrica: the core](docs/fabrica/core.md) · [Fabrica: patterns](docs/fabrica/patterns/README.md) |
 | **Evidence and history** | [`docs/sources/`](docs/sources/) (dated, frozen evidence: measurements, past designs, retired systems, past handoffs) · [The removed vector-database stack](docs/reference/chroma_rollback_backend.md) · [CHANGELOG](CHANGELOG.md) |

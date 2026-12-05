@@ -17,3 +17,4 @@ Evidence: docs/sources/librarian_recall_moment_audio_session_2026_10_23.md (the 
 - related: [eval_librarian_2026_09_26](eval_librarian_2026_09_26.md)
 - related: [learning_librarian_answer_must_be_in_before_first_edit_at_chunk_start_2026_10_31](../../workflow/learnings/learning_librarian_answer_must_be_in_before_first_edit_at_chunk_start_2026_10_31.md)
 - related: [pattern_pre_action_rules_go_to_claude_md_cue_names_the_moment_2026_11_05](../../workflow/decisions/pattern_pre_action_rules_go_to_claude_md_cue_names_the_moment_2026_11_05.md)
+- related: [learning_field_fixed_call_point_recalled_free_rule_skipped_2026_12_02](learning_field_fixed_call_point_recalled_free_rule_skipped_2026_12_02.md)
