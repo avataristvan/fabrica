@@ -36,4 +36,4 @@ This file points and does not restate: the detailed text of each convention stay
 
 **Claude Code form:** the `fabrica:librarian` agent produces the shape, and the `librarian_status` SubagentStop hook notices a missing line. The reaction rule lives once, in handoff-protocol §1; do not restate it elsewhere.
 
-**Details:** [agents/librarian.md, "Answering"](../agents/librarian.md#answering) · [handoff-protocol §1, "Reacting to the areas line"](../skills/handoff-protocol/SKILL.md#1-ask-the-librarian) · [how to read the records without the agent](navigating_records.md#reading-procedure)
+**Details:** [answering_from_records.md, "Answering"](answering_from_records.md#answering) · [handoff-protocol §1, "Reacting to the areas line"](../skills/handoff-protocol/SKILL.md#1-ask-the-librarian) · [how to read the records without the agent](navigating_records.md#reading-procedure)

@@ -2,8 +2,8 @@
 
 The shared reading guide for every role that reads ai-mem records: the librarian (which
 answers questions) and the archivist (which integrates new records). Both read the same
-way, so that they judge in the same way what belongs together. Each agent's own
-definition adds only its rules for answering or for writing.
+way, so that they judge in the same way what belongs together. How to answer stands in
+[answering_from_records.md](answering_from_records.md); the archivist's definition adds its rules for writing.
 
 ## Areas: where knowledge lives
 
@@ -85,11 +85,11 @@ is stored on its source record only, as one line of its `## Edges` section:
 - derived_from: [learning_x](../../search/learnings/learning_x.md)
 ```
 
-- The link is relative to the record file. Resolve it from the record's folder and `Read`
+- The link is relative to the record file. Resolve it from the record's folder and read
   the file it names; a link that leaves `docs/records/` leads into another area (or to a
   source in `docs/sources/`, a plain doc in `docs/reference/`).
 - The text names records the same way, as links (`Evidence: [learning_x](...)`). Older
-  records may still name them bare, or as `<rel>:<name>`; then `Glob` `**/<name>.md`.
+  records may still name them bare, or as `<rel>:<name>`; then find the file `**/<name>.md`.
 - `supersedes` never crosses areas. Across areas, records relate by `related` or
   `derived_from`.
 
@@ -97,7 +97,7 @@ is stored on its source record only, as one line of its `## Edges` section:
 
 - `docs/records/INDEX.md`: one row per record (`record | topic | type | title | status`);
   the record column is a link to the file.
-  Hand-kept areas may have a different INDEX or none; then `Glob` the folder.
+  Hand-kept areas may have a different INDEX or none; then list the files in the folder.
 - `docs/records/FOCUS.md`: what is being worked on right now (plain text, state).
 - `cue:` lines: the index of "situation -> record". A cue is written from the point of view
   of someone who does not yet know the answer: what they are doing or about to do.
@@ -112,13 +112,13 @@ string matched.
    first, the root last. If the question is about the current state
    or what comes next, read `FOCUS.md` and `BACKLOG.md` (and the newest `docs/handoff-*.md`
    if there is one).
-2. **Situation cues.** `Grep` for `^cue:` under the `docs/records/` of every area in the
+2. **Situation cues.** Search for lines starting with `cue:` under the `docs/records/` of every area in the
    chain upward. If the situation at hand matches a cue, it points straight at the
    record to read.
 3. **Pick candidates by judgment.** From titles and cues, decide which records could
    plausibly bear on the question. Prefer records whose title *means* the same thing over
    ones that merely share a keyword. Zero candidates is a valid outcome.
-4. **Read the candidates** (the INDEX row links the file; `Glob` `**/<name>.md` if unsure). Does the text actually bear on the question, or
+4. **Read the candidates** (the INDEX row links the file; find `**/<name>.md` if unsure). Does the text actually bear on the question, or
    did the title mislead you? Drop what does not hold up. Note each record's
    `perspective:` when it has one.
 5. **Follow edges, one hop.** `superseded_by` -> read the successor; that is the current
@@ -128,7 +128,7 @@ string matched.
    better answer: follow one hop when it looks relevant, then stop. A link into another
    area is followed the same way. An `Evidence:` path leads to the source, when proof
    is asked for.
-6. **Background.** `Glob` `docs/reference/*.md` and read a reference doc when the question
+6. **Background.** List `docs/reference/*.md` and read a reference doc when the question
    is about how the system is built rather than about a decision.
-7. **Fallback.** `Grep` the question's key terms across `docs/records/` and
+7. **Fallback.** Search for the question's key terms across `docs/records/` and
    `docs/reference/`.

@@ -8,11 +8,18 @@ def _read(rel: str) -> str:
     return (ROOT / rel).read_text(encoding="utf-8")
 
 
-def test_librarian_defines_the_areas_line_and_not_read_entries() -> None:
-    text = _read("agents/librarian.md")
+def test_answering_procedure_defines_the_areas_line_and_not_read_entries() -> None:
+    text = _read("reference/answering_from_records.md")
     assert text.count("Areas read:") >= 2
     assert "not read:" in text
     assert "Status:" not in text
+
+
+def test_librarian_is_a_thin_wrapper_around_the_procedure() -> None:
+    text = _read("agents/librarian.md")
+    assert "${CLAUDE_PLUGIN_ROOT}/reference/answering_from_records.md" in text
+    assert "Areas read:" in text  # the one line a hook checks survives an unreadable reference
+    assert "Considered, not used" not in text  # the shape itself is stated once, in the procedure
 
 
 def test_handoff_protocol_holds_the_reaction_rule() -> None:
@@ -28,6 +35,6 @@ def test_setup_points_to_the_rule_without_restating_it() -> None:
 
 
 def test_no_verdict_vocabulary_remains() -> None:
-    for rel in ("agents/librarian.md", "skills/handoff-protocol/SKILL.md", "skills/setup/SKILL.md", "docs/reference/hooks.md",
+    for rel in ("agents/librarian.md", "reference/answering_from_records.md", "skills/handoff-protocol/SKILL.md", "skills/setup/SKILL.md", "docs/reference/hooks.md",
                 "docs/reference/glossary.md", "scripts/eval_setup/README.md"):
         assert "degr" + "aded" not in _read(rel).lower(), rel

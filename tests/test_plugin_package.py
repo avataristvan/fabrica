@@ -160,3 +160,10 @@ def test_every_harness_file_answers_the_same_rows() -> None:
     assert {"antigravity.md", "claude-code.md"} <= {f.name for f in files}
     for path in files:
         assert rows(path) == rows(files[0]), path.name
+
+
+def test_procedures_name_no_tool_of_one_harness() -> None:
+    for name in ("answering_from_records.md", "navigating_records.md"):
+        text = (ROOT / "reference" / name).read_text()
+        for tool in ("`Read`", "`Grep`", "`Glob`", "`Bash`", "read_file", "run_command", "${CLAUDE_PLUGIN_ROOT}"):
+            assert tool not in text, (name, tool)
