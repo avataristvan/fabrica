@@ -20,7 +20,7 @@ This file points and does not restate: the detailed text of each convention stay
 
 **Claude Code form:** the `fabrica:anchor-lint` agent, which the coder's review step spawns with the chunk name, worktree, diff, anchors, area and the librarian answer. It is not a gate.
 
-**Details:** [agents/anchor-lint.md, "How"](../agents/anchor-lint.md#how) · [handoff-protocol, "What a caller passes to anchor-lint"](../skills/handoff-protocol/SKILL.md#what-a-caller-passes-to-anchor-lint)
+**Details:** [checking_anchors.md, "How"](checking_anchors.md#how) · [handoff-protocol, "What a caller passes to anchor-lint"](../skills/handoff-protocol/SKILL.md#what-a-caller-passes-to-anchor-lint)
 
 ## The `[retro]` block
 

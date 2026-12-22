@@ -71,7 +71,7 @@ What a team writes besides record candidates has a fixed place, `${CLAUDE_PLUGIN
 
 ## What a caller passes to `anchor-lint`
 
-Used by the coder (or any caller) at the code-to-review boundary, for the anchors of its own chunk. The agent's fixed *how* (verdict per anchor, user records, librarian question, `[retro]`) lives in `agents/anchor-lint.md`; the caller passes only the *what*:
+Used by the coder (or any caller) at the code-to-review boundary, for the anchors of its own chunk. The agent's fixed *how* (verdict per anchor, user records, librarian question, `[retro]`) lives in `reference/checking_anchors.md`; the caller passes only the *what*:
 
 ```
 chunk: <name of the chunk>
