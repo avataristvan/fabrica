@@ -2,7 +2,7 @@
 
 Everyday tasks with the `mem` CLI. Every command acts on the nearest area of the working directory (`--area PATH` overrides). Flags: [command-line reference](../reference/cli.md).
 
-With the plugin installed, `mem` is on the PATH inside Claude Code: ask the session to run a command, or type it yourself with a leading `!` (`!mem lint`). In a plain terminal, put the plugin's `bin/` on the PATH first ([Try it](../../README.md#try-it)).
+With the plugin installed, `mem` is on the PATH inside Claude Code and Antigravity: ask the session to run a command, or type it yourself with a leading `!` (`!mem lint`). In a plain terminal, link it into `~/.local/bin` once ([Try it](../../README.md#try-it)).
 
 ## Supersede an outdated record
 

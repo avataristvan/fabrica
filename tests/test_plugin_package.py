@@ -72,6 +72,14 @@ def test_mem_shim_runs_without_install(tmp_path: Path) -> None:
     assert str(area) in result.stdout
 
 
+def test_shims_run_through_a_link(tmp_path: Path) -> None:
+    for name in ("mem", "mem-dream"):
+        link = tmp_path / name
+        link.symlink_to(ROOT / "bin" / name)
+        result = subprocess.run([str(link), "--help"], capture_output=True, text=True, env=_env(tmp_path), cwd=tmp_path)
+        assert result.returncode == 0, result.stderr
+
+
 def test_mem_dream_shim_dry_run_starts(tmp_path: Path) -> None:
     result = subprocess.run(["/bin/sh", str(ROOT / "bin" / "mem-dream"), "--help"], cwd=tmp_path, env=_env(tmp_path),
                             capture_output=True, text=True, timeout=60)

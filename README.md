@@ -69,10 +69,16 @@ Restart Claude Code, then run `/fabrica:setup` to wire your own agents and CLAUD
 
 ## Try it
 
-Inside Claude Code, `mem` is on the PATH. In a plain terminal, put it there first:
+Inside Claude Code and Antigravity, `mem` is on the PATH through the plugin. For a plain terminal, or when another installed `mem` comes first (`type -a mem`), link it once into a folder that is on your PATH:
 
 ```bash
-export PATH="$PWD/fabrica/bin:$PATH"
+mkdir -p ~/.local/bin
+ln -s "$PWD/fabrica/bin/mem" "$PWD/fabrica/bin/mem-dream" ~/.local/bin/
+```
+
+Then record a first decision:
+
+```bash
 mkdir -p demo/docs/records && cd demo && git init -q
 mem add --id domain_use_postgres_2026_10_12 --type domain --topic data \
   --text "Decision: use Postgres. Why: the team knows it. Scope: the backend."
