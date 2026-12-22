@@ -7,7 +7,7 @@ with a Claude-Code-shaped event, and their messages travel another way:
 - `SessionStart`: the area lines of `ai_mem.hook` for the session's `cwd` (the hook process runs in the plugin
   folder), injected as a system message.
 - `PostToolUse` on a write tool: `lint_after_write` and the FOCUS.md part of `focus_gate`; what they would have
-  said is queued in `$AI_MEM_PATH/agy_pending/<conversationId>`, and the session is marked as having edited.
+  said is queued in `$AI_MEM_PATH/agy_pending/<conversationId>`, and a write inside an area marks the session as edited.
   On a read of `skills/reflect/SKILL.md` (the skill being followed) the reflect marker of `focus_gate` is written.
 - `PreInvocation`: a turn starting with `/reflect` or `/fabrica:reflect` writes the reflect marker; then the
   queue is injected as one system message before the next model call, and emptied.
@@ -101,6 +101,7 @@ def _session_start(event: dict) -> dict:
 
 def _post_tool_use(event: dict, cid: str) -> dict:
     from ai_mem.hooks import focus_gate, lint_after_write
+    from ai_mem.infrastructure.areas import find_area
 
     call = event.get("toolCall")
     tool = call.get("name") if isinstance(call, dict) else None
@@ -113,9 +114,10 @@ def _post_tool_use(event: dict, cid: str) -> dict:
         return {}
     if tool not in WRITE_TOOLS:
         return {}
-    marker = _edited(cid)
-    marker.parent.mkdir(parents=True, exist_ok=True)
-    marker.touch()
+    if find_area(Path(path)) is not None:  # a scratch file outside every area is nothing to reflect on
+        marker = _edited(cid)
+        marker.parent.mkdir(parents=True, exist_ok=True)
+        marker.touch()
     claude_event = {"session_id": cid, "hook_event_name": "PostToolUse", "tool_name": "Write",
                     "tool_input": {"file_path": path}}
     for handler in (lint_after_write.handle, focus_gate.handle):

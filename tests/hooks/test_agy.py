@@ -92,7 +92,7 @@ def test_lint_finding_of_a_written_record_is_queued(tmp_path: Path) -> None:
 
 
 def test_stop_reminds_once_after_an_edit_without_reflect(tmp_path: Path) -> None:
-    _tool("write_to_file", tmp_path / "x.py")
+    _tool("write_to_file", _area(tmp_path) / "x.py")
     assert agy.handle({"hookEventName": "Stop", "conversationId": CID}) == {}
     assert "/reflect" in _injected(_pre(0))
     agy.handle({"hookEventName": "Stop", "conversationId": CID})
@@ -103,7 +103,15 @@ def test_stop_is_silent_without_edits_or_after_reflect(tmp_path: Path) -> None:
     agy.handle({"hookEventName": "Stop", "conversationId": CID})
     assert _pre() == {}
     _pre(0, "/reflect")
-    _tool("write_to_file", tmp_path / "x.py")
+    _tool("write_to_file", _area(tmp_path) / "x.py")
+    agy.handle({"hookEventName": "Stop", "conversationId": CID})
+    assert _pre() == {}
+
+
+def test_a_write_outside_any_area_does_not_mark_the_session(tmp_path: Path) -> None:
+    _area(tmp_path)
+    _tool("write_to_file", tmp_path / "scratch" / "notes.md")
+    assert not (tmp_path / "state" / "agy_edited").exists()
     agy.handle({"hookEventName": "Stop", "conversationId": CID})
     assert _pre() == {}
 

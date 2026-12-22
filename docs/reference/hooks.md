@@ -64,7 +64,7 @@ Antigravity reads hooks only from `hooks.json` at the plugin root (`hooks/hooks.
 | Event | What it does |
 |---|---|
 | `SessionStart` | The `[ai-mem]` area lines for the session's `cwd`, as an injected system message. |
-| `PostToolUse` (write tools) | `lint_after_write` and the FOCUS.md reminder of `focus_gate`; Antigravity's PostToolUse can only replace a tool's result, so their text is queued in `$AI_MEM_PATH/agy_pending/<conversationId>`. Marks the session as edited (`agy_edited/`). |
+| `PostToolUse` (write tools) | `lint_after_write` and the FOCUS.md reminder of `focus_gate`; Antigravity's PostToolUse can only replace a tool's result, so their text is queued in `$AI_MEM_PATH/agy_pending/<conversationId>`. A write inside an area marks the session as edited (`agy_edited/`). |
 | `PostToolUse` (read tools) | A read of `skills/reflect/SKILL.md` writes the reflect marker of `focus_gate`. |
 | `PreInvocation` | A turn starting with `/reflect` or `/fabrica:reflect` writes the reflect marker; then the queue is injected as one system message (also shown to the user) and emptied. |
 | `Stop` | The once-per-session /reflect reminder, from the edited and reflect markers instead of a transcript scan; queued for the next turn, never a `continue`. |
