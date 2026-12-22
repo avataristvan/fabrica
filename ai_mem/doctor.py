@@ -30,10 +30,12 @@ _TICKED = re.compile(r"`([^`\n]+)`")
 _REPO_PATH = re.compile(r"^[\w@+-][\w.@+-]*(?:/[\w.@+-]+)+$")
 _EXTENSION = re.compile(r"\.[A-Za-z][A-Za-z0-9]{0,4}$")
 _HOOK_IN = "handoff-protocol"
+_CLAUDE_HOME = ".claude"
+_ANTIGRAVITY_HOME = ".gemini/config"
 _TEAM_SIGNALS = re.compile(r"Agent\(|subagent_type|ai-mem|mem_query|mem_add|\blibrarian\b|\barchivist\b|docs/records")
 _EXPECTED_HOOKS = (("SessionStart", "ai_mem.hook"), ("SubagentStop", "ai_mem.hooks.retro_check"),
                    ("PostToolUse", "ai_mem.hooks.lint_after_write"), ("Stop", "ai_mem.hooks.reflect_reminder"))
-_READ_LIMIT = 1_000_000  # bytes of one scanned file; everything under ~/.claude and the log is untrusted input
+_READ_LIMIT = 1_000_000  # bytes of one scanned file; everything under ~/.claude, ~/.gemini and the log is untrusted input
 _MAX_FILES = 2000
 _MAX_LOG_LINES = 200_000
 _CUE_SHARPENING_CONFIRMS = 3
@@ -116,13 +118,13 @@ def _printable(value: str, limit: int = 80) -> str:
 
 
 def _team_files(home: Path) -> list[Path]:
-    claude = home / ".claude"
     found: list[Path] = []
-    for folder, pattern in (("commands", "*.md"), ("agents", "*.md"), ("skills", "*/SKILL.md")):
-        try:
-            found += sorted(claude.joinpath(folder).glob(pattern))
-        except OSError:
-            continue
+    for base in (_CLAUDE_HOME, _ANTIGRAVITY_HOME):
+        for folder, pattern in (("commands", "*.md"), ("agents", "*.md"), ("skills", "*/SKILL.md")):
+            try:
+                found += sorted(home.joinpath(base, folder).glob(pattern))
+            except OSError:
+                continue
     return found[:_MAX_FILES]
 
 
@@ -166,16 +168,18 @@ def collect_wiring(home: Path) -> dict:
             continue
         scanned += 1
         if _HOOK_IN not in text:
-            name = _printable(path.relative_to(home / ".claude").as_posix(), 200)
+            claude = home / _CLAUDE_HOME
+            name = _printable(path.relative_to(claude if path.is_relative_to(claude) else home).as_posix(), 200)
             (external if _is_external(path) else without).append(name)
-    settings_text = _read_text(home / ".claude" / "settings.json")
+    settings_text = _read_text(home / _CLAUDE_HOME / "settings.json")
     try:
         settings = json.loads(settings_text) if settings_text else None
     except (ValueError, RecursionError):
         settings = None
     registered, plugin = _registered_hooks(settings)
     # TODO(chunk 6): also scan the skills/agents of enabled fabrica@... plugins (needs the plugin cache layout).
-    return {"claude_dir": (home / ".claude").is_dir(), "teams": scanned, "teams_without_hook_in": without,
+    return {"claude_dir": (home / _CLAUDE_HOME).is_dir(), "antigravity_dir": (home / _ANTIGRAVITY_HOME).is_dir(),
+            "antigravity_plugin": (home / _ANTIGRAVITY_HOME / "plugins" / "fabrica").is_dir(), "teams": scanned, "teams_without_hook_in": without,
             "teams_external": external, "plugin_enabled": plugin,
             "hooks_registered": registered, "hooks_missing": [m for _, m in _EXPECTED_HOOKS if m not in registered]}
 
@@ -307,8 +311,10 @@ def _render_wiring(wiring: dict) -> list[str]:
         out = [f"  hooks: {len(hooks)}/{len(_EXPECTED_HOOKS)} registered in settings.json, missing: {', '.join(wiring['hooks_missing'])}"]
     else:
         out = [f"  hooks: all {len(_EXPECTED_HOOKS)} registered in settings.json"]
-    if not wiring["claude_dir"]:
-        return out + ["  no .claude directory under the home that was checked: nothing scanned"]
+    if wiring["antigravity_dir"]:
+        out.append(f"  Antigravity: fabrica plugin {'installed' if wiring['antigravity_plugin'] else 'not installed'}")
+    if not wiring["claude_dir"] and not wiring["antigravity_dir"]:
+        return out + [f"  no {_CLAUDE_HOME} or {_ANTIGRAVITY_HOME} directory under the home that was checked: nothing scanned"]
     without, external = wiring["teams_without_hook_in"], wiring["teams_external"]
     own = wiring["teams"] - len(external)
     out.append(f"  teams without `{_HOOK_IN}` ({len(without)} of {own} that spawn agents or name memory):" if without
@@ -394,7 +400,7 @@ def render(report: dict, base: Path) -> str:
 
 def configure(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--root", metavar="DIR", help="scan every area at or below DIR (default: the current area)")
-    parser.add_argument("--home", metavar="DIR", help="home whose .claude/ is checked for wiring (default: the real home)")
+    parser.add_argument("--home", metavar="DIR", help="home whose .claude/ and .gemini/config/ are checked for wiring (default: the real home)")
     parser.add_argument("--days", type=int, default=30, help="retro log window for the Effect section (default 30)")
     parser.add_argument("--json", action="store_true", help="print the report as one JSON object")
 

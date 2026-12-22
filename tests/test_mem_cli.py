@@ -1087,6 +1087,19 @@ def test_move_area_dry_run_changes_nothing(env, capsys):
     assert _tree(tmp_path / "ws") == before
 
 
+def test_move_area_reports_the_config_of_both_harnesses(env, monkeypatch, capsys):
+    tmp_path, proj, _ = _linked_pair(env)
+    home = tmp_path / "home"
+    monkeypatch.setenv("HOME", str(home))
+    named = [home / ".gemini" / "GEMINI.md", home / ".gemini" / "projects.json", home / ".claude" / "CLAUDE.md", proj.root / "AGENTS.md"]
+    for path in named:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(f"see {proj.root}\n")
+    assert _move_area(tmp_path, "proj", "renamed", "--dry-run", "--include-unversioned") == 0
+    out = capsys.readouterr().out
+    assert all(f"names the old path: {path}" in out for path in named)
+
+
 def test_move_area_refusals(env):
     tmp_path, _, _ = _linked_pair(env)
     before = _tree(tmp_path / "ws")

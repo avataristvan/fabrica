@@ -175,6 +175,18 @@ def test_wiring_lists_teams_without_hook_in_and_missing_hooks(tmp_path, monkeypa
     assert wiring["hooks_missing"] == ["ai_mem.hooks.retro_check", "ai_mem.hooks.lint_after_write", "ai_mem.hooks.reflect_reminder"]
 
 
+def test_wiring_scans_antigravity_teams_and_plugin(tmp_path, monkeypatch, capsys):
+    home, _ = _home(tmp_path, monkeypatch)
+    config = home / ".gemini" / "config"
+    (config / "agents").mkdir(parents=True)
+    (config / "agents" / "scout.md").write_text("ask the librarian")
+    wiring = _doctor_json(tmp_path, home, capsys)["wiring"]
+    assert wiring["teams_without_hook_in"] == [".gemini/config/agents/scout.md"] and wiring["antigravity_plugin"] is False
+    (config / "plugins" / "fabrica").mkdir(parents=True)
+    assert main(["doctor", "--root", str(tmp_path / "a"), "--home", str(home)]) == 0
+    assert "Antigravity: fabrica plugin installed" in capsys.readouterr().out
+
+
 def test_wiring_all_hooks_and_plugin(tmp_path, monkeypatch, capsys):
     home, _ = _home(tmp_path, monkeypatch)
     modules = {"SessionStart": "ai_mem.hook", "SubagentStop": "ai_mem.hooks.retro_check",

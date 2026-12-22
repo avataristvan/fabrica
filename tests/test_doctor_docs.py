@@ -46,6 +46,18 @@ def test_project_texts_naming_records_by_bare_name(tmp_path: Path) -> None:
     assert texts == [{"file": ".claude/agents/scout.md", "names": ["learning_drop_drivers_2026_10_24"], "count": 1}]
 
 
+def test_project_texts_cover_the_other_harness(tmp_path: Path) -> None:
+    area = _area(tmp_path)
+    name = "learning_drop_drivers_2026_10_24"
+    files = ["AGENTS.md", "GEMINI.md", ".agents/agents/scout/agent.md", ".agents/skills/x/SKILL.md", ".agent/rules/r.md"]
+    for rel in files:
+        (tmp_path / rel).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / rel).write_text(f"Mind {name}.\n")
+    (tmp_path / "CLAUDE.md").symlink_to("AGENTS.md")  # one text under two names is reported once
+    report = collect_docs(area, {name}, [], {}, versioned=False, now=0)
+    assert [t["file"] for t in report["docs"]["texts_naming_records_by_id"]] == files
+
+
 def test_not_concluded_lists_running_and_done_experiments_without_a_record(tmp_path: Path) -> None:
     area = _area(tmp_path)
     _experiment(area, "dsi-reenable", "done")

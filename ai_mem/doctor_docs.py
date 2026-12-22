@@ -11,6 +11,7 @@ import time
 from pathlib import Path
 
 from ai_mem import docs_lint
+from ai_mem.infrastructure.area_relocation import INSTRUCTION_FILES
 from ai_mem.infrastructure.areas import Area
 from ai_mem.doctor_sources import _text as _read_capped
 from ai_mem.records_lint import MIGRATION_CODES, git_output
@@ -35,13 +36,18 @@ def _text(path: Path) -> str:
     return _read_capped(path) or ""
 
 
+# Claude Code reads `.claude/`, Antigravity `.agents/` (older projects: `.agent/`).
+_ANTIGRAVITY_DEFINITIONS = ("agents/*.md", "agents/*/*.md", "skills/*/SKILL.md", "rules/*.md", "workflows/*.md")
+_PROJECT_DEFINITIONS = ((".claude", ("agents/*.md", "skills/*/SKILL.md")),
+                        (".agents", _ANTIGRAVITY_DEFINITIONS), (".agent", _ANTIGRAVITY_DEFINITIONS))
+
+
 def _project_texts(root: Path) -> list[Path]:
-    """The project's own agent and skill definitions and its CLAUDE.md files at the area root."""
-    texts = [root / name for name in ("CLAUDE.md", "CLAUDE.local.md") if (root / name).is_file()]
-    claude = root / ".claude"
-    if claude.is_dir():
-        texts += sorted((claude / "agents").glob("*.md")) if (claude / "agents").is_dir() else []
-        texts += sorted((claude / "skills").glob("*/SKILL.md")) if (claude / "skills").is_dir() else []
+    """The project's own instruction files at the area root and its agent, skill, rule and workflow definitions, for every harness."""
+    texts = [root / name for name in INSTRUCTION_FILES if (root / name).is_file()]
+    for folder, patterns in _PROJECT_DEFINITIONS:
+        for pattern in patterns:
+            texts += sorted(p for p in (root / folder).glob(pattern) if p.is_file())
     return [p for p in texts if not p.is_symlink()]
 
 

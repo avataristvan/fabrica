@@ -3,7 +3,7 @@
 Every area at or below `old` moves with it (nested areas included). A reference is rewritten when it resolves,
 before the move, to an area that moves or is written in one; a reference in record text only when the record it
 names exists, so prose like `./x:y` that names nothing is left alone. The machine-level state a move also breaks
-(worktrees, editable installs, Claude Code config and auto-memory) is only reported, never touched.
+(worktrees, editable installs, the config of Claude Code and Antigravity, auto-memory) is only reported, never touched.
 """
 from __future__ import annotations
 
@@ -18,8 +18,14 @@ from ai_mem.infrastructure.areas import Area, area_for_key, git, qualify_uncheck
 
 # `./x:id`, `../x/y:id`, `..:id` -- a relative area path then an id; never preceded by a path or word character.
 _TEXT_REF = re.compile(r"(?<![\w./-])(\.\.?(?:/[\w.-]+)*:[A-Za-z0-9][\w-]*)")
-_CONFIG_NAMES = ("CLAUDE.md", "CLAUDE.local.md", ".mcp.json")
+# The instruction files of every harness, at a project root.
+INSTRUCTION_FILES = ("CLAUDE.md", "CLAUDE.local.md", "AGENTS.md", "GEMINI.md")
 _CONFIG_IN_DOT_CLAUDE = ("settings.json", "settings.local.json")
+_PROJECT_CONFIG = (*INSTRUCTION_FILES, ".mcp.json", *(f".claude/{name}" for name in _CONFIG_IN_DOT_CLAUDE), ".gemini/settings.json")
+_HOME_CONFIG = (".claude/CLAUDE.md", *(f".claude/{name}" for name in _CONFIG_IN_DOT_CLAUDE), ".claude/plugins/known_marketplaces.json",
+                ".gemini/GEMINI.md", ".gemini/settings.json", ".gemini/projects.json", ".gemini/trustedFolders.json",
+                ".gemini/config/config.json", ".gemini/config/mcp_config.json", ".gemini/config/import_manifest.json",
+                ".gemini/antigravity-cli/settings.json")
 
 
 @dataclass(frozen=True)
@@ -125,11 +131,9 @@ def machine_state(old: Path, new: Path, root: Path, areas: list[Area]) -> list[s
     memory = Path.home() / ".claude" / "projects" / re.sub(r"[^A-Za-z0-9]", "-", old.as_posix())
     if memory.is_dir():
         lines.append(f"Claude Code project memory for {old}: {memory} (move it to the new path's folder by hand)")
-    candidates = [Path.home() / ".claude" / name for name in ("CLAUDE.md", *_CONFIG_IN_DOT_CLAUDE)]
-    candidates.append(Path.home() / ".claude" / "plugins" / "known_marketplaces.json")
+    candidates = [Path.home() / name for name in _HOME_CONFIG]
     for directory in {root, *(area.root for area in areas)}:
-        candidates += [directory / name for name in _CONFIG_NAMES]
-        candidates += [directory / ".claude" / name for name in _CONFIG_IN_DOT_CLAUDE]
+        candidates += [directory / name for name in _PROJECT_CONFIG]
     needles = [old.as_posix()]
     if old.is_relative_to(Path.home()):
         needles.append(f"~/{old.relative_to(Path.home()).as_posix()}")

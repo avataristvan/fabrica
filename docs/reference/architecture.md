@@ -65,13 +65,13 @@ There are no runtime dependencies (`dependencies = []`): everything uses the sta
 
 - **Records**: the lint checks over every area below `--root`.
 - **Sources**: sources nothing points to and sources with a missing field.
-- **Docs** (`doctor_docs.py`, by [the documentation map](../../reference/documentation_map.md)): findings of the older record format (`mem lint --fix`), handoffs still open and files or folders in `docs/` that fit no place of the map (`/fabrica:tidy`), the project's own CLAUDE.md, agents and skills that name records by bare name (`/fabrica:setup`), a `data/` that is not git-ignored.
+- **Docs** (`doctor_docs.py`, by [the documentation map](../../reference/documentation_map.md)): findings of the older record format (`mem lint --fix`), handoffs still open and files or folders in `docs/` that fit no place of the map (`/fabrica:tidy`), the project's own instruction files (`CLAUDE.md`, `AGENTS.md`, `GEMINI.md`), agents, skills, rules and workflows (`.claude/`, `.agents/`, `.agent/`) that name records by bare name (`/fabrica:setup`), a `data/` that is not git-ignored.
 - **Not concluded**: what a skipped reflect leaves behind, as ages without a threshold: experiments `running` (age of their last commit), experiments `done` that no record links to, open handoffs, commits since the records or `FOCUS.md` last changed.
 - **State**: handoff or `FOCUS.md` behind the newest change.
-- **Wiring**: commands, agents and skills under `<home>/.claude` that spawn agents or name memory but lack `handoff-protocol` (skills installed by a tool, i.e. a folder with `.git`, `VERSION` or a `.*_version` marker, are listed apart as external: they are never edited); whether the four ai-mem hooks are registered in `settings.json` or the plugin is enabled.
+- **Wiring**: commands, agents and skills under `<home>/.claude` and `<home>/.gemini/config` that spawn agents or name memory but lack `handoff-protocol` (skills installed by a tool, i.e. a folder with `.git`, `VERSION` or a `.*_version` marker, are listed apart as external: they are never edited); whether the four ai-mem hooks are registered in `settings.json` or the plugin is enabled; whether Antigravity has the plugin installed.
 - **Effect**: per agent type over the last N days of `retro_log.jsonl` (deduplicated by `agent_id`, last entry wins), the share with `records_consulted` / `record_candidates` given and with missing retro fields; records with at least three incoming `confirms` edges as cue-sharpening candidates.
 
-Everything under `~/.claude` and the log is treated as untrusted input: size-capped regular-file reads, malformed lines and unreadable files skipped, no path built from file content.
+Everything under `~/.claude`, `~/.gemini` and the log is treated as untrusted input: size-capped regular-file reads, malformed lines and unreadable files skipped, no path built from file content.
 
 ## Key invariants
 
