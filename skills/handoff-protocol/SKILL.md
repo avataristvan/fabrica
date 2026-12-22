@@ -7,7 +7,7 @@ description: "The ai-mem protocol at a boundary (chunk start, planning, review h
 
 A boundary is an observable moment where one role hands work to another or starts work whose files are known: a chunk starts, a plan is drafted, a diff goes to review, a skill is about to read or store what earlier sessions decided. At that moment, and not earlier or later, do the steps below. An agent does not ask on its own later (`eval_pull_gap_test_2026_09_20`), so the moment is the trigger.
 
-**Harness.** This skill runs in Claude Code and in Antigravity. Tool names below are Claude Code's. In Antigravity: `${CLAUDE_PLUGIN_ROOT}` is not expanded and means the plugin folder, the folder two levels above this file's path in your skills list (`~/.gemini/config/plugins/fabrica`); `Agent(subagent_type="fabrica:<name>", ...)` is `invoke_subagent` with the agent `<name>`, which runs in the background and reports with a message after your turn: where the text says to wait for it, say in one line what waits on it and end the turn; `mem` is `<plugin folder>/bin/mem` when it is not on `PATH`.
+**Harness.** Tool, path and model names below are Claude Code's. In any other harness, first read `reference/harness/<your harness>.md` in the plugin folder (the folder that contains the `skills/` folder of this file) and translate them. The file is named after the harness, not after the model.
 
 ## 1. Ask the librarian
 

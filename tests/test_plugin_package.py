@@ -139,3 +139,24 @@ def test_claude_agents_are_the_synced_copies_of_agents() -> None:
         copy = (ROOT / "claude-agents" / path.name).read_text().split("\n---\n", 1)[0]
         assert any(f"\nmodel: {name}" in copy for name in ("haiku", "sonnet")) and copy.count("\nmodel: ") == 1, path.name
         assert "\ntools: Read" in copy and "claude-" not in copy and "subagent:" not in copy, path.name
+
+
+def test_what_differs_per_harness_stands_only_in_the_harness_files() -> None:
+    texts = [*(ROOT / "agents").glob("*.md"), *(ROOT / "skills").glob("*/SKILL.md")]
+    assert len(texts) == 7
+    for path in texts:
+        body = path.read_text().split("\n---\n", 1)[1]
+        assert "`reference/harness/<your harness>.md`" in body, path
+        for name in ("Antigravity", "invoke_subagent", "run_command", ".gemini"):
+            assert name not in body, (path, name)
+
+
+def test_every_harness_file_answers_the_same_rows() -> None:
+    def rows(path: Path) -> list[str]:
+        cells = [line.split("|")[1].strip() for line in path.read_text().splitlines() if line.startswith("| ")]
+        return [cell.split(" (")[0] for cell in cells]
+
+    files = sorted((ROOT / "reference" / "harness").glob("*.md"))
+    assert {"antigravity.md", "claude-code.md"} <= {f.name for f in files}
+    for path in files:
+        assert rows(path) == rows(files[0]), path.name

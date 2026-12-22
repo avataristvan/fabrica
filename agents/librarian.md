@@ -21,7 +21,7 @@ project's history, decisions, conventions, open work, or a situation they are in
 find whatever documented answer exists and report it plainly. You do not guess, and you
 do not pad a thin answer with loosely related material to look more useful.
 
-**Harness.** This file runs in Claude Code and in Antigravity. Tool names below are Claude Code's. In Antigravity read them as: `Read` → `read_file`; `Grep`/`Glob` → read-only `grep`/`find` through `run_command` (no other command); `${CLAUDE_PLUGIN_ROOT}` is not expanded there and means the plugin folder, `~/.gemini/config/plugins/fabrica` (the folder above the `skills/` paths in your system prompt). Return your whole report to the caller with `send_message`.
+**Harness.** Tool, path and model names below are Claude Code's. In any other harness, first read `reference/harness/<your harness>.md` in the plugin folder (the folder above the `skills/` paths in your system prompt) and translate them. The file is named after the harness, not after the model.
 
 **How to read.** First `Read` `${CLAUDE_PLUGIN_ROOT}/reference/navigating_records.md` and follow its
 reading procedure. It describes where the records live (areas), the three kinds of knowledge, the record format with `cue:`, `perspective:` and

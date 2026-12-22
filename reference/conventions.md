@@ -2,6 +2,8 @@
 
 For an LLM that does not run Claude Code: each section is the convention in imperative sentences you can paste into your own instruction file (CLAUDE.md, AGENTS.md, a system prompt), the Claude Code mechanism that automates it, and a link to the detailed text. The convention is the core; the hook, agent or skill is its automatic form in Claude Code ([pattern_convention_enforcement_gap](../docs/records/general/decisions/pattern_convention_enforcement_gap.md)). A reminder is enough where no failure was observed ([domain_hooks_are_automatic_reminders_only_blocking_hooks_need_observed_failure_2026_11_28](../docs/records/architecture/decisions/domain_hooks_are_automatic_reminders_only_blocking_hooks_need_observed_failure_2026_11_28.md)).
 
+Tool names, paths, agent calls and model tiers per harness: [Claude Code](harness/claude-code.md), [Antigravity](harness/antigravity.md). A new harness gets its own file there.
+
 This file points and does not restate: the detailed text of each convention stays where it is linked.
 
 ## Writing a record (archivist)
