@@ -9,6 +9,7 @@ description: |
 tools: [read_file, run_command, invoke_subagent, send_message]
 claude-tools: Read, Grep, Glob, Agent
 claude-model: sonnet
+model: flash
 subagent: true
 mainAgent: false
 ---

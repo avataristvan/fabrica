@@ -14,6 +14,7 @@ description: |
 tools: [read_file, run_command, manage_task, send_message]
 claude-tools: Read, Grep, Glob, Bash
 claude-model: sonnet
+model: flash
 subagent: true
 mainAgent: false
 ---

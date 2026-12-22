@@ -11,6 +11,7 @@ description: |
 tools: [read_file, run_command, send_message]
 claude-tools: Read, Grep, Glob
 claude-model: haiku
+model: flash
 subagent: true
 mainAgent: false
 ---

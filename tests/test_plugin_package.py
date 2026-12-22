@@ -121,7 +121,7 @@ def test_antigravity_manifest_agrees_with_the_claude_manifest() -> None:
 
 
 def test_claude_agents_are_the_synced_copies_of_agents() -> None:
-    # agents/ is the source (Antigravity loads only that folder and rejects model: haiku|sonnet);
+    # agents/ is the source (Antigravity loads only that folder and has its own model tiers);
     # Claude Code loads claude-agents/, written by scripts/sync_claude_agents.py.
     check = subprocess.run(["python3", "-I", str(ROOT / "scripts" / "sync_claude_agents.py"), "--check"],
                            capture_output=True, text=True, timeout=60)
@@ -130,9 +130,12 @@ def test_claude_agents_are_the_synced_copies_of_agents() -> None:
     assert manifest["agents"] == [f"./claude-agents/{p.name}" for p in sorted((ROOT / "agents").glob("*.md"))]
     for path in sorted((ROOT / "agents").glob("*.md")):
         head = path.read_text().split("\n---\n", 1)[0]
-        assert "\nmodel:" not in head and "\nclaude-model: " in head and "\nclaude-tools: " in head, path.name
+        # Without a tier Antigravity silently runs the agent on the caller's own, most expensive model.
+        assert any(f"model: {tier}" in head.splitlines() for tier in ("flash_lite", "flash", "pro")), path.name
+        assert "\nclaude-model: " in head and "\nclaude-tools: " in head, path.name
         agy_tools = head.split("\ntools: [", 1)[1].split("]", 1)[0].split(", ")
         assert set(agy_tools) <= {"read_file", "edit_file", "write_file", "run_command", "manage_task",
                                   "invoke_subagent", "send_message", "search_web"}, path.name  # Antigravity refuses others
         copy = (ROOT / "claude-agents" / path.name).read_text().split("\n---\n", 1)[0]
-        assert "\nmodel: " in copy and "\ntools: Read" in copy and "claude-" not in copy and "subagent:" not in copy, path.name
+        assert any(f"\nmodel: {name}" in copy for name in ("haiku", "sonnet")) and copy.count("\nmodel: ") == 1, path.name
+        assert "\ntools: Read" in copy and "claude-" not in copy and "subagent:" not in copy, path.name

@@ -1,10 +1,10 @@
 """Write the Claude Code copies of the agents: `agents/*.md` -> `claude-agents/*.md`.
 
-`agents/` is the one source, read as is by Antigravity, which loads agents only from there and rejects
-`model: haiku|sonnet`. Claude Code reads `claude-agents/` (named in `.claude-plugin/plugin.json`); the
+`agents/` is the one source, read as is by Antigravity, which loads agents only from there and knows
+its own model tiers (`model: flash|pro`), not `haiku|sonnet`. Claude Code reads `claude-agents/` (named in `.claude-plugin/plugin.json`); the
 copy differs only in the frontmatter: `claude-tools: X` and `claude-model: X` become `tools: X` and
 `model: X`, and the Antigravity-only `tools: [...]` (its native names; Antigravity refuses unknown tool names
-at run time), `subagent:` and `mainAgent:` are dropped. Stdlib only.
+at run time), its `model:`, `subagent:` and `mainAgent:` are dropped. Stdlib only.
 
     python3 scripts/sync_claude_agents.py          # write the copies
     python3 scripts/sync_claude_agents.py --check  # exit 1 if a copy is stale or missing
@@ -16,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE, TARGET = ROOT / "agents", ROOT / "claude-agents"
-DROP = ("tools:", "subagent:", "mainAgent:")
+DROP = ("tools:", "model:", "subagent:", "mainAgent:")
 RENAME = ("claude-tools:", "claude-model:")
 
 
