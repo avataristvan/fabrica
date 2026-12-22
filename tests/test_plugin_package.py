@@ -163,7 +163,15 @@ def test_every_harness_file_answers_the_same_rows() -> None:
 
 
 def test_procedures_name_no_tool_of_one_harness() -> None:
-    for name in ("answering_from_records.md", "navigating_records.md"):
+    for name in ("answering_from_records.md", "writing_records.md", "navigating_records.md"):
         text = (ROOT / "reference" / name).read_text()
         for tool in ("`Read`", "`Grep`", "`Glob`", "`Bash`", "read_file", "run_command", "${CLAUDE_PLUGIN_ROOT}"):
             assert tool not in text, (name, tool)
+
+
+def test_archivist_is_a_thin_wrapper_that_keeps_its_safety_rules() -> None:
+    text = (ROOT / "agents" / "archivist.md").read_text()
+    assert "${CLAUDE_PLUGIN_ROOT}/reference/writing_records.md" in text and "## Procedure" not in text
+    # These must hold before the procedure is read, so they stand in both.
+    for rule in ("read-only `grep`", "<<'EOF'", "write nothing"):
+        assert rule in text, rule

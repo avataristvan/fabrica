@@ -3,7 +3,8 @@
 The shared reading guide for every role that reads ai-mem records: the librarian (which
 answers questions) and the archivist (which integrates new records). Both read the same
 way, so that they judge in the same way what belongs together. How to answer stands in
-[answering_from_records.md](answering_from_records.md); the archivist's definition adds its rules for writing.
+[answering_from_records.md](answering_from_records.md); how to write them in
+[writing_records.md](writing_records.md).
 
 ## Areas: where knowledge lives
 

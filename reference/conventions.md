@@ -12,7 +12,7 @@ This file points and does not restate: the detailed text of each convention stay
 
 **Claude Code form:** the `fabrica:archivist` agent, called by `/fabrica:reflect`. It is not blocking; it costs one spawn per reflect batch.
 
-**Details:** [agents/archivist.md, "Procedure"](../agents/archivist.md#procedure) · [handoff-protocol §4](../skills/handoff-protocol/SKILL.md#4-never-write-records-yourself) · [record format](../docs/reference/record-format.md) · [`mem add`](../docs/reference/cli.md)
+**Details:** [writing_records.md, "Procedure"](writing_records.md#procedure) · [handoff-protocol §4](../skills/handoff-protocol/SKILL.md#4-never-write-records-yourself) · [record format](../docs/reference/record-format.md) · [`mem add`](../docs/reference/cli.md)
 
 ## Checking a diff against its anchors (anchor-lint)
 
