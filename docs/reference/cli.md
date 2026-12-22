@@ -67,20 +67,30 @@ Copies each record into the same topic/kind folder of the target area and delete
 
 ## `mem-dream`
 
-Consolidates an area's records with the `claude` CLI: contradictions, redundancy, stale records. It is the archivist's tool, not a routine step.
+Consolidates an area's records with one-shot model calls (the `claude` CLI unless configured otherwise): contradictions, redundancy, stale records. It is the archivist's tool, not a routine step.
 
 ```bash
 mem-dream --area PATH [--neighbourhood ID...] --dry-run   # preview what it would read, no API calls
 mem-dream --area PATH --neighbourhood ID...               # only these records and their one-hop links
 ```
 
-Modes: `--mode single-haiku | single-sonnet | hier | team` (default `hier`). It calls the `claude` CLI with bare model aliases (`sonnet`, `haiku`), never versioned tags, and prints the CLI's stderr on failure. Results go to `dream-log/` unless `--no-save`.
+Modes: `--mode single-haiku | single-sonnet | hier | team` (default `hier`). By default it calls the `claude` CLI with bare model aliases (`sonnet`, `haiku`), never versioned tags, and prints the CLI's stderr on failure. Results go to `$AI_MEM_PATH/dream-log/` unless `--no-save`.
+
+`AI_MEM_DREAM_COMMAND` replaces the model call. It is split like a shell line but run without a shell. `{model}` becomes `haiku` or `sonnet` (leave it out to use one model for everything). The prompt goes to standard input, or into `{prompt}` where the command contains it; as an argument it is limited by the system (about 128 KB on Linux), so narrow a large area with `--neighbourhood`. Antigravity's CLI does not read standard input:
+
+```bash
+# model names: `agy models`
+export AI_MEM_DREAM_COMMAND='agy --model gemini-4-hydrogen-high --settings '\''{"permissions":{"deny":["write_file(*)","edit_file(*)","command(*)"]}}'\'' --print={prompt}'
+```
+
+**Give the call no tools.** The prompt carries record text, and a print-mode CLI may run commands and write files without asking: both `claude --print` and `agy --print` did in a test. The default passes `--tools "" --strict-mcp-config`, the example above denies them; do the same for any other command.
 
 ## Environment
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `AI_MEM_PATH` | `~/.local/share/ai-mem` | runtime state: retro log, doctor timestamp, retro roles |
+| `AI_MEM_PATH` | `~/.local/share/ai-mem` | runtime state: retro log, doctor timestamp, retro roles, dream reports |
+| `AI_MEM_DREAM_COMMAND` | `claude --print --model {model} --tools "" --strict-mcp-config` | the model call of [`mem-dream`](#mem-dream) |
 | `AI_MEM_WORKSPACE_ROOT` | unset | the directory that contains your areas; default root for `mem find` |
 | `AI_MEM_ADR_DIR` | `docs/records` | records directory relative to the area |
 

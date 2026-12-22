@@ -44,7 +44,7 @@ One use case per file, each with a single public `execute()`.
 | `add_edge.py` | `AddEdgeUseCase` | validate both endpoints exist, dedup on (target_id, edge_type), persist |
 | `move_memory.py` | `MoveToAreaUseCase` | move records between areas verbatim (`mem move`; bypasses `AddMemoryUseCase`'s merge) |
 | `relocate_area.py` | `RelocateAreaUseCase` | plan and write the reference rewrites of an area folder move (`mem move-area`) |
-| `dream_memory.py` | `DreamMemoryUseCase` | consolidate an area via a `claude` CLI call: contradictions, redundancy, stale records |
+| `dream_memory.py` | `DreamMemoryUseCase` | consolidate an area via one-shot model calls (`AI_MEM_DREAM_COMMAND`, default the `claude` CLI): contradictions, redundancy, stale records |
 
 ## Infrastructure (`ai_mem/infrastructure/`)
 

@@ -1,4 +1,4 @@
-"""DreamMemoryUseCase — consolidate the records of one area via Claude models.
+"""DreamMemoryUseCase — consolidate the records of one area via one-shot model calls.
 
 The area key is the repository collection. Dream proposes and never applies: it returns a report
 (the models' proposals plus propagation, split and merge-conflict sections) and writes nothing;
@@ -8,7 +8,9 @@ area paths are validated through `AreaRefs` before they are reported as propagat
 from __future__ import annotations
 
 import json
+import os
 import re
+import shlex
 import subprocess
 from datetime import datetime
 from typing import get_args
@@ -35,6 +37,13 @@ MODELS = {
     "haiku": "haiku",
     "sonnet": "sonnet",
 }
+
+# The one-shot model call, replaceable for a machine without the claude CLI. `{model}` becomes `haiku` or
+# `sonnet`; the prompt goes to stdin, or into `{prompt}` for a CLI that does not read stdin.
+COMMAND_VARIABLE = "AI_MEM_DREAM_COMMAND"
+# No tools: the prompt carries record text, which must not be able to make the model run or write anything.
+# `--tools ""` alone leaves the user's MCP servers, and one of those may offer a shell.
+DEFAULT_COMMAND = 'claude --print --model {model} --tools "" --strict-mcp-config'
 
 MODES = ("single-haiku", "single-sonnet", "hier", "team")
 
@@ -250,16 +259,20 @@ def _check_merge_conflicts(synthesis: str, edge_index: dict[tuple[str, str], str
 
 
 def _call(model_key: str, prompt: str) -> str:
-    result = subprocess.run(
-        ["claude", "--print", "--model", MODELS[model_key]],
-        input=prompt,
-        capture_output=True,
-        text=True,
-    )
+    template = shlex.split(os.environ.get(COMMAND_VARIABLE) or DEFAULT_COMMAND)  # no shell: record text stays data
+    if not template:
+        raise ValueError(f"{COMMAND_VARIABLE} names no command")
+    # The prompt is filled in last, so a "{model}" inside record text is left alone.
+    command = [part.replace("{model}", MODELS[model_key]).replace("{prompt}", prompt) for part in template]
+    prompt_as_argument = any("{prompt}" in part for part in template)
+    try:
+        result = subprocess.run(command, input="" if prompt_as_argument else prompt, capture_output=True, text=True)
+    except OSError as e:  # not installed, or a prompt too long for one argument
+        raise RuntimeError(f"cannot run {template[0]!r}: {e.strerror}; set {COMMAND_VARIABLE} to another one-shot model call") from e
     if result.returncode != 0:
         detail = result.stderr.strip() or result.stdout.strip() or "(no output on stdout/stderr)"
         raise RuntimeError(
-            f"claude CLI failed (model={MODELS[model_key]!r}, exit={result.returncode}): {detail}"
+            f"{template[0]} failed (model={MODELS[model_key]!r}, exit={result.returncode}): {detail}"
         )
     return result.stdout.strip()
 

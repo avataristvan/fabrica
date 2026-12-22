@@ -65,7 +65,7 @@ claude plugin install fabrica@fabrica
 
 Restart Claude Code, then run `/fabrica:setup` to wire your own agents and CLAUDE.md. Options (`retro_roles`, `doctor_cadence_days`) are set with `/plugin configure fabrica@fabrica` and default sensibly while unset, so the install's note that they are not yet set needs no action. To try it without installing: `claude --plugin-dir ./fabrica`.
 
-**Antigravity.** The same checkout is also an Antigravity plugin (`.antigravity-plugin/plugin.json`, hooks in the root `hooks.json`): `agy plugin install ./fabrica`, then restart `agy`. The agents, skills and `mem` work there too; Antigravity has no SubagentStop event, so the retro check and the librarian status check do not run, and `mem-dream` still calls the `claude` CLI. Details: [Hooks, Antigravity](docs/reference/hooks.md#antigravity).
+**Antigravity.** The same checkout is also an Antigravity plugin (`.antigravity-plugin/plugin.json`, hooks in the root `hooks.json`): `agy plugin install ./fabrica`, then restart `agy`. The agents, skills and `mem` work there too; Antigravity has no SubagentStop event, so the retro check and the librarian status check do not run, and `mem-dream` calls the `claude` CLI unless `AI_MEM_DREAM_COMMAND` names another. Details: [Hooks, Antigravity](docs/reference/hooks.md#antigravity).
 
 ## Try it
 

@@ -11,18 +11,19 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-from ai_mem.application.dream_memory import DreamMemoryUseCase, MODES, select_neighbourhood
+from ai_mem.application.dream_memory import COMMAND_VARIABLE, DEFAULT_COMMAND, DreamMemoryUseCase, MODES, select_neighbourhood
+from ai_mem.hooks import state_dir
 from ai_mem.infrastructure.areas import AreaRefResolver, area_records_dir, find_area
 from ai_mem.infrastructure.file_repository import FileMemoryRepository
 
-_LOG_DIR = Path.home() / ".claude/dream-log"
 
 def _save_log(result: str, label: str, no_save: bool) -> None:
     if no_save:
         return
-    _LOG_DIR.mkdir(parents=True, exist_ok=True)
+    log_dir = state_dir() / "dream-log"
+    log_dir.mkdir(parents=True, exist_ok=True)
     ts = datetime.now().strftime("%Y-%m-%d-%H%M")
-    log_path = _LOG_DIR / f"{ts}-{label}.md"
+    log_path = log_dir / f"{ts}-{label}.md"
     log_path.write_text(result)
     print(f"\n→ saved: {log_path}", file=sys.stderr)
 
@@ -62,13 +63,14 @@ def _run_area(args: argparse.Namespace) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Consolidate ai-mem memories using Claude models.",
+        description="Consolidate the records of an area with one-shot model calls.",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog=(
             f"Modes: {', '.join(MODES)}\n\n"
             "Area mode: mem-dream --area PATH [--neighbourhood ID...] reads the records of the area "
             "containing PATH. --neighbourhood narrows the review to the named records and the "
-            "records of that area they link to or are linked from."
+            "records of that area they link to or are linked from.\n\n"
+            f"Model call: ${COMMAND_VARIABLE}, default `{DEFAULT_COMMAND}`; the prompt goes to stdin, or into {{prompt}}."
         ),
     )
     parser.add_argument("--mode", choices=MODES, default="hier",

@@ -260,10 +260,37 @@ class TestDreamCliArea:
         assert "synthesis ok" in capsys.readouterr().out
 
 
-def test_call_uses_bare_model_alias_and_surfaces_stderr():
+def test_call_uses_bare_model_alias_and_surfaces_stderr(monkeypatch):
+    monkeypatch.delenv("AI_MEM_DREAM_COMMAND", raising=False)
     from ai_mem.application.dream_memory import _call
     done = type("R", (), {"returncode": 1, "stdout": "", "stderr": "boom"})()
     with _patch("ai_mem.application.dream_memory.subprocess.run", return_value=done) as run:
         with _pytest.raises(RuntimeError, match="boom"):
             _call("haiku", "p")
-    assert run.call_args.args[0] == ["claude", "--print", "--model", "haiku"]
+    assert run.call_args.args[0] == ["claude", "--print", "--model", "haiku", "--tools", "", "--strict-mcp-config"]
+
+
+def test_call_uses_the_configured_command_with_the_prompt_on_stdin(monkeypatch):
+    from ai_mem.application.dream_memory import _call
+    monkeypatch.setenv("AI_MEM_DREAM_COMMAND", "sh -c 'printf \"%s:\" \"$0\"; cat' {model}")
+    assert _call("haiku", "$(echo no) {model}") == "haiku:$(echo no) {model}"
+
+
+def test_call_passes_the_prompt_as_one_argument_where_the_command_asks_for_it(monkeypatch):
+    from ai_mem.application.dream_memory import _call
+    monkeypatch.setenv("AI_MEM_DREAM_COMMAND", "printf %s --print={prompt}")
+    assert _call("sonnet", "a 'b' $(echo no) {model}") == "--print=a 'b' $(echo no) {model}"
+
+
+def test_call_names_the_variable_when_the_command_is_missing(monkeypatch):
+    from ai_mem.application.dream_memory import _call
+    monkeypatch.setenv("AI_MEM_DREAM_COMMAND", "no-such-program-x")
+    with _pytest.raises(RuntimeError, match="AI_MEM_DREAM_COMMAND"):
+        _call("haiku", "p")
+
+
+def test_report_is_saved_in_the_state_folder(monkeypatch, tmp_path):
+    from ai_mem.dream_cli import _save_log
+    monkeypatch.setenv("AI_MEM_PATH", str(tmp_path / "state"))
+    _save_log("report", "area:hier", no_save=False)
+    assert [p.read_text() for p in (tmp_path / "state" / "dream-log").iterdir()] == ["report"]

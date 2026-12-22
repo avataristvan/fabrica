@@ -20,4 +20,4 @@ The skills and agents of this plugin use Claude Code's names. In Antigravity rea
 
 **Limits for agents.** `run_command` replaces only the tools an agent has in Claude Code. The librarian and anchor-lint use it for nothing but read-only `grep` and `find`; the archivist also for the `mem` and `mem-dream` commands its text names.
 
-`mem-dream` calls the `claude` CLI and fails where that is not installed.
+`mem-dream` calls the `claude` CLI unless `AI_MEM_DREAM_COMMAND` names another one ([reference](../../docs/reference/cli.md#mem-dream)).
