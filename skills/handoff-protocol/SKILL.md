@@ -66,7 +66,7 @@ What a team writes besides record candidates has a fixed place, `${CLAUDE_PLUGIN
 |---|---|---|
 | `/dev-team:chunk-plan`, before decomposing | planner | task, the spot where it would guess; the answer's `Relied on:` paths go into each chunk spec as path plus one line of why (`domain_why_travels_with_chunk_spec_2026_10_10`) |
 | chunk start | coder | only what the spec does not carry: experience with the files, libraries and tools the chunk touches, the-coder's perspective first |
-| code to review | the caller asks first and passes the answer to `anchor-lint`, which asks again if it can spawn | changed paths against decisions/learnings and the chunk's anchors (`domain_librarian_at_review_handoff_2026_10_10`) |
+| code to review | the caller asks first and passes the answer to `anchor-lint`, which asks itself only when it was passed none | changed paths against decisions/learnings and the chunk's anchors (`domain_librarian_at_review_handoff_2026_10_10`) |
 | reflect gate | orchestrator | the coder's and reviewer's `record_candidates` are the first source for the archivist, then `learned:` |
 
 ## What a caller passes to `anchor-lint`

@@ -19,8 +19,8 @@ write nothing.
 
 **Before anything else, read `${CLAUDE_PLUGIN_ROOT}/reference/checking_anchors.md` completely, then follow it:**
 what the caller hands you, one verdict per anchor, the records outside the list, the user records, and
-the shape of your report. You have no shell: the caller runs `git diff` and passes it. To ask the
-librarian yourself, call `Agent(subagent_type="fabrica:librarian", model="haiku")`.
+the shape of your report. You have no shell: the caller runs `git diff` and passes it. If you were
+passed no librarian answer, call `Agent(subagent_type="fabrica:librarian", model="haiku")`.
 
 If that file cannot be read, stop and say so under `blocked:`. Your report always ends with the
 `[retro]` block.

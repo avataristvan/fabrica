@@ -20,10 +20,15 @@ The procedure for checking a diff against the records that draw a boundary aroun
    - `violated` - with a finding that cites the record's path and the diff line;
    - `not applicable` - with the reason.
    A record that cannot be found is `not applicable: record not found`, not a failure.
-2. **Records outside the list.** Use the librarian answer you were passed. Also ask the
-   librarian yourself, if you can call an agent: with the area path, the changed paths and
-   "which decisions/learnings concern this change, and does it contradict one?". If you cannot,
-   say so in the retro and go on; never fail. A finding rests only on records you read.
+2. **Records outside the list.** The caller's librarian answer may be incomplete, so look
+   yourself as well: read `docs/records/CUES.md` of the area (each line: a situation -> the
+   record that helps in it; without that file read `INDEX.md`), compare each line with what the
+   diff *does*, and open every record that could bear on it, also when neither the anchors nor
+   the librarian answer name it. Do not ask the librarian again. Only when you were passed no
+   answer, or its `Areas read:` line does not include the area, ask it yourself, if you can call
+   an agent: with the area path, the changed paths and "which decisions/learnings concern this
+   change, and does it contradict one?". If you cannot, say so in the retro and go on; never
+   fail. A finding rests only on records you read.
 3. **User records.** Read the `user` records of the areas the change touches
    (`**/docs/records/*/user/*.md` under the repo and those areas, plus
    the `docs/records/*/user/*.md` of every ancestor area up to the workspace root) and check the diff against what the user values, not only
