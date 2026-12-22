@@ -55,7 +55,7 @@ One use case per file, each with a single public `execute()`.
 | `area_relocation.py` | path arithmetic, preflight and rename for `mem move-area`; reports what else names the old path (worktrees, editable installs, Claude Code memory, config) |
 | `path_citations.py` | where record files cite a path (`mem cites`): relative links, area-relative paths, `<sha>:path` as pinned |
 | `source_files.py` | locate a source (`mem link`, `mem find`); `mem` never writes one |
-| `adr_markdown.py`, `adr_paths.py`, `adr_index.py` | record serialisation, path conventions, INDEX.md generation ([record format](record-format.md)) |
+| `adr_markdown.py`, `adr_paths.py`, `adr_index.py` | record serialisation, path conventions, INDEX.md and CUES.md generation ([record format](record-format.md)) |
 
 There are no runtime dependencies (`dependencies = []`): everything uses the standard library. The `dev` extra holds `pytest`; `tests/test_stdlib_only.py` checks the promise.
 

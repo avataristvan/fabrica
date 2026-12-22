@@ -100,7 +100,8 @@ is stored on its source record only, as one line of its `## Edges` section:
   the record column is a link to the file.
   Hand-kept areas may have a different INDEX or none; then list the files in the folder.
 - `docs/records/FOCUS.md`: what is being worked on right now (plain text, state).
-- `cue:` lines: the index of "situation -> record". A cue is written from the point of view
+- `docs/records/CUES.md`: the index of "situation -> record", one line per record that has a
+  `cue:` line; generated like INDEX.md. A cue is written from the point of view
   of someone who does not yet know the answer: what they are doing or about to do.
 
 ## Reading procedure
@@ -109,13 +110,15 @@ Work from cheap and broad to expensive and narrow. Judgment happens at every ste
 choose candidates because their *meaning* plausibly bears on the question, not because a
 string matched.
 
-1. **Catalogue.** Read the `INDEX.md` of every area in the chain upward, the asked area
-   first, the root last. If the question is about the current state
-   or what comes next, read `FOCUS.md` and `BACKLOG.md` (and the newest `docs/handoff-*.md`
-   if there is one).
-2. **Situation cues.** Search for lines starting with `cue:` under the `docs/records/` of every area in the
-   chain upward. If the situation at hand matches a cue, it points straight at the
-   record to read.
+1. **Situation cues of the whole chain.** Read `docs/records/CUES.md` of the asked area and of
+   every folder above it, all at once, before any search (if you have not done so yet). Each line names a situation and the
+   record that helps in it. Go through all lines and compare the *situation* with the question:
+   the lesson you need is often worded differently. An area (a folder with `docs/records/`)
+   without that file has not been updated yet: search its records for lines starting with `cue:`.
+2. **Catalogue.** Search the `INDEX.md` of every area in the chain for the question's terms;
+   records without a cue show up only here. If the question is about the current state or what
+   comes next, read `FOCUS.md` and `BACKLOG.md` (and the newest `docs/handoff-*.md` if there is
+   one).
 3. **Pick candidates by judgment.** From titles and cues, decide which records could
    plausibly bear on the question. Prefer records whose title *means* the same thing over
    ones that merely share a keyword. Zero candidates is a valid outcome.

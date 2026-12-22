@@ -38,3 +38,9 @@ def test_no_verdict_vocabulary_remains() -> None:
     for rel in ("agents/librarian.md", "reference/answering_from_records.md", "skills/handoff-protocol/SKILL.md", "skills/setup/SKILL.md", "docs/reference/hooks.md",
                 "docs/reference/glossary.md", "scripts/eval_setup/README.md"):
         assert "degr" + "aded" not in _read(rel).lower(), rel
+
+
+def test_librarian_reads_the_cues_of_the_whole_chain_in_its_first_step() -> None:
+    """Named only in the reading procedure, the step was skipped in about half of the measured runs."""
+    first_step = _read("agents/librarian.md").split("Your first step", 1)[1]
+    assert "docs/records/CUES.md" in first_step and "every folder above it" in first_step

@@ -15,7 +15,7 @@ Records are not limited to software architecture: a topic can just as well be `m
   - `<kind>` is derived from `type` by one fixed map: `learning` -> `learnings/`; `domain`, `pattern`, `anti-pattern` -> `decisions/`; `user` -> `user/`. There is no `todo` type: next steps live in `FOCUS.md`, the rest in `BACKLOG.md` (both plain text next to `INDEX.md`).
 - Learnings (what was observed) and decisions (what was chosen because of it) are separate records in separate folders; a decision links back to the learning it rests on via a `derived_from` edge (`domain_learning_decision_split_subfolders_2026_09_29`). A type or topic change moves the file.
 - Filename: `<name>.md`. The file name is the record's name: unique per area and semantic (e.g. `domain_bmad_vs_ai_mem_epistemology_2026_09_25`), so there is no separate id and no sequence number. The `mem` commands take this name as their argument; inside the files, records point at each other with relative links (see "Edges" below).
-- `INDEX.md` and `README.md` stay central at `<root>/`, not per topic.
+- `INDEX.md`, `CUES.md` and `README.md` stay central at `<root>/`, not per topic.
 - There is no shared level. Every record lives in the area of its topic; cross-cutting topics get an area of their own (see [Areas and kinds](../explanation/areas-and-kinds.md)). Upgrading from the earlier collection layout: the tag `v1-last-upgrade-path`.
 
 ## Areas and cross-area references
@@ -32,7 +32,7 @@ Records are not limited to software architecture: a topic can just as well be `m
 
 - `<root>/FOCUS.md` holds the text of the `current_focus` entry, whatever its type (one file per area; see `domain_records_model_replaces_chroma_2026_10_04`). Write it with `mem add --id current_focus --text "..."`.
 - No frontmatter: the file is the plain text plus a trailing newline. It is overwritten in place and version control keeps the history.
-- Not a record: never listed in `INDEX.md`, and `FOCUS` is a reserved id stem like `INDEX`/`README`. Deleting `current_focus` removes the file.
+- Not a record: never listed in `INDEX.md`, and `FOCUS` is a reserved id stem like `INDEX`/`CUES`/`README`. Deleting `current_focus` removes the file.
 - `STANDALONE.md` next to `INDEX.md` (any content, a sentence of why is enough) marks the area as standalone: its records link nowhere outside the area's own subtree, neither up into a parent area nor sideways into a sibling; a link down into a child area stays allowed. Knowledge that spans projects lives in the parent area, which may link down. `mem lint` and `mem doctor` report a leaving link as `standalone-link`.
 - `FOCUS.md` and its neighbour `BACKLOG.md` carry no ids and no numbered items: a line is found by its words, its history by `git log -S`. An id-like string left in them (for example a former `todo_…` id) is a leftover, not a reference.
 
@@ -56,7 +56,7 @@ Fields are written in a fixed, literal order (`type, topic, perspective, created
 | `created` | yes | ISO-ish timestamp the record was first created. |
 | `valid_until` | no | Timestamp after which this record is considered stale, if set. |
 | other keys | no | Any other `key: value` line (e.g. from a hand-written record) is kept as is, in its original order, after `valid_until` and before `cue`. Normalising a record never drops it. Keys must not contain `:` and values must fit on one line. |
-| `cue` | no | One line: the situation in which this record helps. It is the recognition trigger the librarian matches against. Set with `mem add --cue`. Written last; a cue change rewrites the file but never INDEX.md. |
+| `cue` | no | One line: the situation in which this record helps. It is the recognition trigger the librarian matches against. Set with `mem add --cue`. Written last; a cue change rewrites the file and CUES.md, but never changes INDEX.md. |
 
 After the frontmatter, the record's raw text body follows unchanged, then the `## Edges` section when the record has edges. The body shapes by type are a convention, not a schema:
 
@@ -89,6 +89,10 @@ A record's references are relative Markdown links in a closing section, one per 
 ## INDEX.md
 
 `<root>/INDEX.md` is generated from a recursive scan of all record files by `mem lint --fix` (and kept in step by `mem add`, `mem link`, `mem delete` and `mem move`). Columns: `record | topic | type | title | status`; the record and a `superseded_by` status are relative links. Do not edit it by hand: a hand-kept or stale INDEX.md makes the write commands refuse until `mem lint --fix` has adopted the area.
+
+## CUES.md
+
+`<root>/CUES.md` is generated together with INDEX.md: one line per record that has a `cue`, `- <cue> -> <path>` (relative to `<root>`), sorted by id; a superseded record is marked `(superseded)`. The librarian reads it for every area of the chain before it searches, because a lesson is often worded differently from the question. A stale CUES.md is healed by the next write; a file of that name that `mem` did not generate makes the write commands refuse until `mem lint --fix`, which overwrites it.
 
 ## Fields that are not stored
 
@@ -143,6 +147,7 @@ A handoff (`docs/handoff-<date>.md`) is state, not a source: it is overwritten a
 | `link-stale` | a link leads to no file, but its target exists at another path of its area (it moved: new type or topic) | yes |
 | `bare-id` | the text names a record, reference doc or source by its bare name (or `<rel>:<name>`) instead of a link | yes |
 | `link-dead` | a relative link in the text (outside code and the `## Edges` section) leads to no file; the message says when a record of that name lies elsewhere in the area | no |
+| `cues-missing`, `cues-stale` | CUES.md absent (an area from before it existed), or different from what the generator writes | yes |
 | `index-missing`, `index-stale` | INDEX.md absent, or different from what the generator writes (hand-written tables with links count) | yes |
 | `backlog-format` | BACKLOG.md items numbered (`1.`, `1)`), marked `*`/`+`, or separated by blank lines; the canonical form is the header paragraph, one blank line, then one unnumbered `- ` line per item, the line order being the order of work | yes (the order is kept) |
 | `backlog-line` | a BACKLOG.md line after the header that is no item: a heading, a section, a continuation line | no |
@@ -151,4 +156,4 @@ A handoff (`docs/handoff-<date>.md`) is state, not a source: it is overwritten a
 | `experiment-frontmatter`, `experiment-status` | `docs/experiments/<slug>/README.md` without `question`/`status`/`date` (plus `setup` from `running` on, a `## Result` at `done`), or a status other than `planned`, `running`, `done` ([the documentation map](../../reference/documentation_map.md)) | no |
 | `handoff-shape` | a section of `docs/handoff-<date>.md` other than Charter, Conclusions, Open points, Start with (or Schlussfolgerungen, Offene Punkte); a dated section ("Update …", "Status …"); a table. Runs and results belong in an experiment | no |
 
-`--fix` writes only inside the given area and prints one line per change. It rewrites a file's frontmatter into the canonical form (drops a leading `---` fence, inserts the missing blank line, renames a legacy `area:` to `topic:`, fills `topic:` from the topic folder, fills `created:` from the file's first commit time, else its mtime, sets `perspective: user` on user records, orders the known keys canonically, keeps unknown keys in their order before `cue`) and then regenerates INDEX.md. It also repoints a lost edge target (an area moved, so the prefix went stale) when its id exists in exactly one area below the search root (`$AI_MEM_WORKSPACE_ROOT`, else the outermost area above, else the parent folder); an id found in no area or in several stays as it is and is still reported. Only the source record in the given area is rewritten. This is no judgment, unlike repointing an edge to a deleted record: there is one place the name can mean. It moves legacy `id:`/`edges:`/`superseded_by:` into the file name and the `## Edges` section, points stale links at where their target lies now, and turns bare names in the text into links; the text is otherwise never touched. Before writing, a preservation guard re-reads the new text and requires the text to be identical, every other original non-empty frontmatter value to be present, the references to be the same in the same order (repointed targets keep their edge types), and the result to parse with the normal reader; otherwise the file is reported as not fixable and left as it is. Linking names in the text happens after that guard and changes only the matched names. Symlinked records are never read or written.
+`--fix` writes only inside the given area and prints one line per change. It rewrites a file's frontmatter into the canonical form (drops a leading `---` fence, inserts the missing blank line, renames a legacy `area:` to `topic:`, fills `topic:` from the topic folder, fills `created:` from the file's first commit time, else its mtime, sets `perspective: user` on user records, orders the known keys canonically, keeps unknown keys in their order before `cue`) and then regenerates INDEX.md and CUES.md. It also repoints a lost edge target (an area moved, so the prefix went stale) when its id exists in exactly one area below the search root (`$AI_MEM_WORKSPACE_ROOT`, else the outermost area above, else the parent folder); an id found in no area or in several stays as it is and is still reported. Only the source record in the given area is rewritten. This is no judgment, unlike repointing an edge to a deleted record: there is one place the name can mean. It moves legacy `id:`/`edges:`/`superseded_by:` into the file name and the `## Edges` section, points stale links at where their target lies now, and turns bare names in the text into links; the text is otherwise never touched. Before writing, a preservation guard re-reads the new text and requires the text to be identical, every other original non-empty frontmatter value to be present, the references to be the same in the same order (repointed targets keep their edge types), and the result to parse with the normal reader; otherwise the file is reported as not fixable and left as it is. Linking names in the text happens after that guard and changes only the matched names. Symlinked records are never read or written.

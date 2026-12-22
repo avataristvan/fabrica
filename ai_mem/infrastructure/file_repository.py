@@ -251,7 +251,7 @@ class FileMemoryRepository:
 
     def _write_record(self, records_dir: Path, entry: MemoryEntry) -> bool:
         """Write the record and drop any other file for its id (retype, re-area, reference).
-        Returns whether INDEX.md needs a refresh -- any content change can change its row."""
+        Returns whether INDEX.md and CUES.md need a refresh -- any content change can change a row."""
         entry_type = entry.metadata["type"]
         area = entry.metadata.get("area") or DEFAULT_AREA
         target = record_file_path(records_dir, entry.id, entry_type, area)

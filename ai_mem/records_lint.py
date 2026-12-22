@@ -25,7 +25,7 @@ from typing import Callable, get_args
 from ai_mem import docs_lint
 from ai_mem.domain.memory import EdgeType, parse_edges
 from ai_mem.infrastructure import adr_markdown
-from ai_mem.infrastructure.adr_index import index_is_current, regenerate_index
+from ai_mem.infrastructure.adr_index import cues_are_current, index_is_current, regenerate_index
 from ai_mem.infrastructure.adr_paths import (
     ADR_TYPES,
     BACKLOG_FILENAME,
@@ -47,6 +47,7 @@ OK, FINDINGS, USAGE = 0, 1, 2
 
 _EDGE_TYPES = frozenset(get_args(EdgeType))
 _INDEX_FILENAME = "INDEX.md"
+_CUES_FILENAME = "CUES.md"
 _ITEM_MARKER = re.compile(r"^(?:\d+[.)]|[*+-])\s+")
 _KEY = re.compile(r"^[A-Za-z0-9_-]+$")
 _FIXABLE_REQUIRED = ("topic", "created")
@@ -85,13 +86,15 @@ class Code:
     EDGE_DANGLING_XAREA = "edge-dangling-xarea"
     INDEX_MISSING = "index-missing"
     INDEX_STALE = "index-stale"
+    CUES_MISSING = "cues-missing"
+    CUES_STALE = "cues-stale"
     BACKLOG_FORMAT = "backlog-format"
     BACKLOG_LINE = "backlog-line"
     STANDALONE_LINK = "standalone-link"
 
 
 # Findings of an older record format that `mem lint --fix` converts: a hint, not a block, in the write-time hook.
-MIGRATION_CODES = frozenset({Code.LEGACY_REFS, Code.BARE_ID, Code.LINK_STALE})
+MIGRATION_CODES = frozenset({Code.LEGACY_REFS, Code.BARE_ID, Code.LINK_STALE, Code.CUES_MISSING})
 
 
 @dataclass(frozen=True)
@@ -549,12 +552,17 @@ def _check_record(area: Area, record: RawRecord, add, cache: dict[Path, set[str]
 def _check_index(area: Area, records: list[RawRecord]) -> list[Finding]:
     if not records:
         return []
-    index = area.records_dir / _INDEX_FILENAME
-    if not index.exists():
-        return [Finding(index, Code.INDEX_MISSING, "INDEX.md does not exist", True)]
-    if not index_is_current(area.records_dir):
-        return [Finding(index, Code.INDEX_STALE, "INDEX.md differs from what the generator would write", True)]
-    return []
+    findings = []
+    for name, is_current, missing, stale in (
+        (_INDEX_FILENAME, index_is_current, Code.INDEX_MISSING, Code.INDEX_STALE),
+        (_CUES_FILENAME, cues_are_current, Code.CUES_MISSING, Code.CUES_STALE),
+    ):
+        path = area.records_dir / name
+        if not path.exists():
+            findings.append(Finding(path, missing, f"{name} does not exist", True))
+        elif not is_current(area.records_dir):
+            findings.append(Finding(path, stale, f"{name} differs from what the generator would write", True))
+    return findings
 
 
 def lint_records(area: Area, records: list[RawRecord], check_index: bool = True) -> list[Finding]:
@@ -796,7 +804,7 @@ def _emit(args: argparse.Namespace, area: Area, **payload) -> None:
 
 
 def _fix(area: Area, args: argparse.Namespace) -> list[RawRecord]:
-    """Normalise the records and repoint lost edge targets, then regenerate INDEX.md if it is stale. Returns the records as they are now."""
+    """Normalise the records and repoint lost edge targets, then regenerate INDEX.md and CUES.md if one is stale. Returns the records as they are now."""
     records = read_area(area)
     changed = False
     cache: dict[Path, set[str]] = {}
@@ -833,16 +841,18 @@ def _fix(area: Area, args: argparse.Namespace) -> list[RawRecord]:
         _emit(args, area, action="fixed", file=str(record.path), message="; ".join(changes))
     if changed:
         records = read_area(area)
-    if _check_index(area, records):
+    outdated = _check_index(area, records)
+    if outdated:
         regenerate_index(area.records_dir)
-        _emit(args, area, action="fixed", file=str(area.records_dir / _INDEX_FILENAME), message="regenerated")
+        for finding in outdated:
+            _emit(args, area, action="fixed", file=str(finding.file), message="regenerated")
     _fix_backlog(area, args)
     return records
 
 
 def configure(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--area", metavar="PATH", help="area folder (default: nearest ancestor of cwd with docs/records/)")
-    parser.add_argument("--fix", action="store_true", help="normalise frontmatter shape, repoint edges whose id lives in exactly one area, regenerate INDEX.md, write BACKLOG.md items as unnumbered `- ` lines (writes inside the area only)")
+    parser.add_argument("--fix", action="store_true", help="normalise frontmatter shape, repoint edges whose id lives in exactly one area, regenerate INDEX.md and CUES.md, write BACKLOG.md items as unnumbered `- ` lines (writes inside the area only)")
     parser.add_argument("--json", action="store_true", help="one JSON object per finding / change")
 
 

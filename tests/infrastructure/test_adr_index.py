@@ -4,7 +4,7 @@ from __future__ import annotations
 import pytest
 
 from ai_mem.infrastructure import adr_markdown
-from ai_mem.infrastructure.adr_index import regenerate_index
+from ai_mem.infrastructure.adr_index import cues_are_current, hand_kept_catalogue, index_is_current, regenerate_index
 
 
 def _write_adr(adr_dir, entry_id, entry_type, text, metadata=None):
@@ -130,7 +130,7 @@ def test_regenerate_index_leaves_no_temp_files(tmp_path):
     regenerate_index(adr_dir)
     regenerate_index(adr_dir)
 
-    assert [p.name for p in adr_dir.iterdir()] == ["INDEX.md"]
+    assert [p.name for p in adr_dir.iterdir()] == ["CUES.md", "INDEX.md"]
 
 
 def test_regenerate_index_failed_write_keeps_old_index_and_cleans_up(tmp_path, monkeypatch):
@@ -149,4 +149,33 @@ def test_regenerate_index_failed_write_keeps_old_index_and_cleans_up(tmp_path, m
         regenerate_index(adr_dir)
 
     assert (adr_dir / "INDEX.md").read_bytes() == old
-    assert [p.name for p in adr_dir.iterdir()] == ["INDEX.md"]
+    assert [p.name for p in adr_dir.iterdir()] == ["CUES.md", "INDEX.md"]
+
+
+def test_cues_lists_only_records_with_a_cue_and_flags_superseded_ones(tmp_path):
+    adr_dir = tmp_path / "decisions"
+    _write_adr(adr_dir, "learning_z", "learning", "Observed: z.", metadata={"cue": "About to mirror a folder."})
+    _write_adr(adr_dir, "domain_plain", "domain", "Decision: no cue.")
+    _write_adr(adr_dir, "domain_old", "domain", "Decision: old.", metadata={"cue": "Choosing a store.", "superseded_by": "domain_plain"})
+
+    regenerate_index(adr_dir)
+
+    lines = (adr_dir / "CUES.md").read_text().splitlines()
+    assert lines[0] == "# Situation Cues"
+    assert [line for line in lines if line.startswith("- ")] == [
+        "- Choosing a store. -> general/decisions/domain_old.md (superseded)",
+        "- About to mirror a folder. -> general/learnings/learning_z.md",
+    ]
+    assert cues_are_current(adr_dir) and index_is_current(adr_dir)
+    assert "CUES" not in (adr_dir / "INDEX.md").read_text()
+
+
+def test_a_foreign_cues_file_is_hand_kept_but_a_stale_generated_one_is_not(tmp_path):
+    adr_dir = tmp_path / "decisions"
+    _write_adr(adr_dir, "learning_z", "learning", "Observed: z.", metadata={"cue": "Before."})
+    regenerate_index(adr_dir)
+    _write_adr(adr_dir, "learning_z", "learning", "Observed: z.", metadata={"cue": "After."})
+    assert not cues_are_current(adr_dir) and hand_kept_catalogue(adr_dir) is None
+
+    (adr_dir / "CUES.md").write_text("# My own notes\n")
+    assert hand_kept_catalogue(adr_dir) == "CUES.md"

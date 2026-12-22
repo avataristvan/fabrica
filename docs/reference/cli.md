@@ -59,7 +59,7 @@ Copies each record into the same topic/kind folder of the target area and delete
 
 ### Refusals
 
-`add`, `link`, `unlink`, `delete` and `move` refuse (exit 1, nothing written) while an affected area's INDEX.md exists and differs from the generated one: it is hand-kept, or merely stale because a record file was added by hand. Adopt the area with `mem lint --fix` from inside it (or with `--area`) first. `current_focus` is exempt; `move` checks source and target. `mem delete` without ids is a usage error (exit 2).
+`add`, `link`, `unlink`, `delete` and `move` refuse (exit 1, nothing written) while an affected area's INDEX.md exists and differs from the generated one: it is hand-kept, or merely stale because a record file was added by hand. They refuse the same way when a CUES.md exists that `mem` did not generate. Adopt the area with `mem lint --fix` from inside it (or with `--area`) first. `current_focus` is exempt; `move` checks source and target. `mem delete` without ids is a usage error (exit 2).
 
 ### `mem lint` and `mem doctor`
 

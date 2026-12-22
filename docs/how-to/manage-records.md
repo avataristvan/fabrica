@@ -66,7 +66,7 @@ Records may be written by hand or by another tool. To bring an area into the can
 
 ```bash
 mem lint            # read the findings
-mem lint --fix      # normalise frontmatter and regenerate INDEX.md
+mem lint --fix      # normalise frontmatter, regenerate INDEX.md and CUES.md
 ```
 
 `--fix` never touches a body, and refuses a file when its preservation guard cannot prove nothing is lost. While an area's `INDEX.md` is hand-kept or stale, `mem add`, `link`, `delete` and `move` refuse until you have run `mem lint --fix`.

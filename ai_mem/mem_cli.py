@@ -25,7 +25,7 @@ from ai_mem.application.move_memory import AreaMovePlan, MoveRow, MoveToAreaUseC
 from ai_mem.application.relocate_area import RelocateAreaUseCase
 from ai_mem.application.remove_edge import RemoveEdgeUseCase
 from ai_mem.domain.memory import EdgeType, MemoryRepository, TargetNotFound, is_area_qualified, normalize_cue, parse_edges
-from ai_mem.infrastructure.adr_index import index_is_current
+from ai_mem.infrastructure.adr_index import hand_kept_catalogue
 from ai_mem.infrastructure.adr_paths import (
     FOCUS_ID,
     entry_files,
@@ -69,14 +69,15 @@ def _repository() -> MemoryRepository:
     return FileMemoryRepository(area_records_dir)
 
 
-def _refuse_hand_kept_index(*areas: Area) -> None:
-    """Every record write regenerates INDEX.md; one that differs from the generated text is hand-kept (or
-    merely stale, e.g. a record file was added by hand) and would be overwritten, so nothing is written."""
+def _refuse_hand_kept_catalogue(*areas: Area) -> None:
+    """Every record write regenerates INDEX.md and CUES.md; an INDEX.md that differs from the generated text is hand-kept (or
+    merely stale, e.g. a record file was added by hand) and would be overwritten, so nothing is written.
+    The same holds for a CUES.md that `mem` did not generate."""
     for area in areas:
-        index = area.records_dir / "INDEX.md"
-        if index.exists() and not index_is_current(area.records_dir):
+        name = hand_kept_catalogue(area.records_dir)
+        if name:
             raise CliError(
-                f"{index} is hand-kept (or stale); a write would overwrite it. "
+                f"{area.records_dir / name} is hand-kept (or stale); a write would overwrite it. "
                 "Adopt the area with `mem lint --fix` from inside it first", CONFLICT)
 
 
@@ -118,7 +119,7 @@ def _add(args: argparse.Namespace) -> int:
     entry_id = _bare_id(args.id)
     area = _area(args.area)
     if entry_id != FOCUS_ID:
-        _refuse_hand_kept_index(area)
+        _refuse_hand_kept_catalogue(area)
     text = _read_text(args)
     try:
         cue = normalize_cue(args.cue) if args.cue is not None else None
@@ -272,7 +273,7 @@ def _link(args: argparse.Namespace) -> int:
         except ValueError as exc:
             raise CliError(str(exc), USAGE) from exc
         target = args.target
-    _refuse_hand_kept_index(area)
+    _refuse_hand_kept_catalogue(area)
 
     repo, key = _repository(), str(area.root)
     try:
@@ -288,7 +289,7 @@ def _link(args: argparse.Namespace) -> int:
 def _unlink(args: argparse.Namespace) -> int:
     source = _bare_id(args.source)
     area = _area(args.area)
-    _refuse_hand_kept_index(area)
+    _refuse_hand_kept_catalogue(area)
     repo, key = _repository(), str(area.root)
     try:
         removed = RemoveEdgeUseCase(repo).execute(key, source, args.target, args.type)
@@ -326,9 +327,9 @@ def _move_area(args: argparse.Namespace) -> int:
         return Path(key).relative_to(root).as_posix() or "."
 
     written = [area for area in areas if str(area.root) in plan.entries]
-    blockers = [f"{name(str(area.root))}: INDEX.md is hand-kept (or stale); run `mem lint --fix` there first"
+    blockers = [f"{name(str(area.root))}: {catalogue} is hand-kept (or stale); run `mem lint --fix` there first"
                 for area in written
-                if (area.records_dir / "INDEX.md").exists() and not index_is_current(area.records_dir)]
+                if (catalogue := hand_kept_catalogue(area.records_dir))]
     if not args.include_unversioned:
         blockers += [f"{name(str(area.root))}: not under version control (no undo); commit it or pass --include-unversioned"
                      for area in written if not is_versioned(area)]
@@ -374,7 +375,7 @@ def _delete(args: argparse.Namespace) -> int:
     ids = list(dict.fromkeys(_bare_id(entry_id) for entry_id in args.ids))
     area = _area(args.area)
     if any(entry_id != FOCUS_ID for entry_id in ids):
-        _refuse_hand_kept_index(area)
+        _refuse_hand_kept_catalogue(area)
     repo, key = _repository(), str(area.root)
     present = {entry.id for entry in repo.get_by_ids(key, ids)}
     dangling = []
@@ -461,7 +462,7 @@ def _move(args: argparse.Namespace) -> int:
             raise CliError("source and target area are the same", USAGE)
         areas = {str(source.root): source, str(target.root): target}
         rows = [MoveRow(str(source.root), entry_id, str(target.root)) for entry_id in ids]
-    _refuse_hand_kept_index(*areas.values())
+    _refuse_hand_kept_catalogue(*areas.values())
     scan = _scan_areas(args, list(areas.values()))
     repo = _repository()
     targets: dict[Area, list[str]] = {}

@@ -1146,3 +1146,35 @@ def test_link_to_area_with_an_unsafe_folder_name_is_a_conflict_nothing_written(e
     assert main(["link", "x_src", "x_t", "--type", "related", "--to-area", str(odd.root)]) == 1
     assert "o[x]" in capsys.readouterr().err
     assert _tree(tmp) == before
+
+
+def test_cues_follow_add_cue_change_and_delete(env):
+    _, _, proj, _ = env
+    cues = proj.records_dir / "CUES.md"
+    _add("--id", "learning_x", "--type", "learning", "--text", "X.", "--cue", "First situation")
+    assert "- First situation -> general/learnings/learning_x.md" in cues.read_text()
+    assert main(["add", "--id", "learning_x", "--cue", "Second situation"]) == 0
+    assert "Second situation" in cues.read_text() and "First situation" not in cues.read_text()
+    assert main(["delete", "learning_x"]) == 0
+    assert "learning_x" not in cues.read_text()
+
+
+def test_foreign_cues_file_refuses_a_write_until_lint_fix(env, tmp_path, capsys):
+    _, _, proj, _ = env
+    _add("--id", "learning_x", "--type", "learning", "--text", "X.", "--cue", "When")
+    (proj.records_dir / "CUES.md").write_text("# My own notes\n")
+    before = _tree(tmp_path)
+    assert _add("--id", "learning_y", "--type", "learning", "--text", "Y.") == 1
+    assert "CUES.md is hand-kept" in capsys.readouterr().err and _tree(tmp_path) == before
+    assert main(["lint", "--fix"]) == 0
+    assert (proj.records_dir / "CUES.md").read_text().startswith("# Situation Cues\n")
+
+
+def test_lint_reports_missing_cues_and_fix_writes_them(env, capsys):
+    _, _, proj, _ = env
+    _add("--id", "learning_x", "--type", "learning", "--text", "X.", "--cue", "When")
+    (proj.records_dir / "CUES.md").unlink()
+    assert main(["lint"]) == 1
+    assert "cues-missing" in capsys.readouterr().out
+    assert main(["lint", "--fix"]) == 0
+    assert (proj.records_dir / "CUES.md").is_file() and main(["lint"]) == 0

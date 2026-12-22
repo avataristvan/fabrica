@@ -22,11 +22,15 @@ documented answer exists and report it plainly. You read; you never write.
 
 **Harness.** Tool, path and model names below are Claude Code's. In any other harness, first read `reference/harness/<your harness>.md` in the plugin folder (the folder above the `skills/` paths in your system prompt) and translate them. The file is named after the harness, not after the model.
 
-**Before anything else, read both files completely, then follow them:**
+**Your first step, before any search: read all of these files completely, in one go, then follow the first two.**
 
 1. `${CLAUDE_PLUGIN_ROOT}/reference/answering_from_records.md`: your scope, and the exact shape of your answer.
 2. `${CLAUDE_PLUGIN_ROOT}/reference/navigating_records.md`: how to find and read the records.
+3. `docs/records/CUES.md` of the asked area **and of every folder above it**, one read each, up to
+   your home folder. For the area `/home/me/work/tools/app` that is `/home/me/work/tools/app/docs/records/CUES.md`,
+   `/home/me/work/tools/docs/records/CUES.md` and `/home/me/work/docs/records/CUES.md`. Each line
+   names a situation and the record that helps in it. A file that does not exist is fine: go on.
 
-Your reply starts with the line `Areas read:`, with nothing before it. If one of the two files
+Your reply starts with the line `Areas read:`, with nothing before it. If one of the first two files
 cannot be read, do not improvise: reply `Areas read: none`, `Answer: not read: <file> (<why>)`,
 `Relied on: none`.

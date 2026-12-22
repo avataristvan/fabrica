@@ -200,7 +200,7 @@ Work the batch in this order. Steps 1 to 9 are mandatory (3 to 7 per candidate, 
     lesson; home area only). Report each retype in the edges line
     (`domain_archivist_may_retype_weak_confirms_2026_10_23`).
 11. **Adopt hand-written records** of the home area that you came across: `mem lint --fix`
-    (home area) normalises their format and INDEX.md, then set their edges like any other
+    (home area) normalises their format, INDEX.md and CUES.md, then set their edges like any other
     record. Report what lint could not fix.
 12. **Wider integration.** When the batch has more than three records, or a write changes
     what several records mean, run `mem-dream --area <home area> --neighbourhood <new ids...>`.
