@@ -1,0 +1,7 @@
+{
+  "name": "fabrica",
+  "displayName": "Fabrica",
+  "version": "0.1.0",
+  "description": "Git-native memory for agents: record files in docs/records/, librarian and archivist agents, the mem CLI and hooks that check the ritual happened.",
+  "author": {"name": "Istvan Lovas"}
+}

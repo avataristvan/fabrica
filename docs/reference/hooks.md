@@ -57,6 +57,20 @@ Two plugin options reach the hooks as environment variables, `CLAUDE_PLUGIN_OPTI
 
 The hooks of the plugin and the entries older `install.py` versions wrote into `~/.claude/settings.json` would both fire. Remove the old entries from `settings.json` by hand, or check out the tag `v1-last-upgrade-path`, whose `install.py --plugin-switch` removes them.
 
+## Antigravity
+
+Antigravity reads hooks only from `hooks.json` at the plugin root (`hooks/hooks.json` is Claude Code's). Every event there runs `python3 ./hooks/run.py ai_mem.hooks.agy`: the adapter dispatches on `hookEventName`, reuses the modules above through their `handle()` and prints exactly one JSON object in Antigravity's strict camelCase shape (`{}` when there is nothing to say). Hook processes run in the plugin folder, so the session's directory comes from `cwd` (else `workspacePaths[0]`) on stdin.
+
+| Event | What it does |
+|---|---|
+| `SessionStart` | The `[ai-mem]` area lines for the session's `cwd`, as an injected system message. |
+| `PostToolUse` (write tools) | `lint_after_write` and the FOCUS.md reminder of `focus_gate`; Antigravity's PostToolUse can only replace a tool's result, so their text is queued in `$AI_MEM_PATH/agy_pending/<conversationId>`. Marks the session as edited (`agy_edited/`). |
+| `PostToolUse` (read tools) | A read of `skills/reflect/SKILL.md` writes the reflect marker of `focus_gate`. |
+| `PreInvocation` | A turn starting with `/reflect` or `/fabrica:reflect` writes the reflect marker; then the queue is injected as one system message (also shown to the user) and emptied. |
+| `Stop` | The once-per-session /reflect reminder, from the edited and reflect markers instead of a transcript scan; queued for the next turn, never a `continue`. |
+
+No counterpart: `retro_check` and `librarian_status` (no SubagentStop event); the caller's reaction to the areas line and /reflect cover them.
+
 ## Retired hooks
 
 Earlier versions also registered `UserPromptSubmit` and `PreToolUse` hooks that injected search results into the prompt, and a `PostToolUse` hook that counted accesses. They were retired in September and October 2026 because pushed content scaled with conversation length and edit count, not with relevance. Their measurements and reasoning: [sources/automation.md](../sources/automation.md), [sources/pull_through_measurement_impl_2026_07_31.md](../sources/pull_through_measurement_impl_2026_07_31.md), [sources/hook_routing_subagent.md](../sources/hook_routing_subagent.md). The modules were removed at the plugin cutover (tag `v0-last-mcp`); existing installs remove their hook entries as described under Registration.

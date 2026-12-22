@@ -10,6 +10,7 @@ History and rationale live in `docs/records/` (start with `INDEX.md`, or ask the
 - Areas: `infrastructure/areas.py` resolves the nearest ancestor with `docs/records/` and maps a linked worktree to its main checkout (`_to_main_checkout`); an area key is the area root as an absolute path. Edges are relative links in a record's closing `## Edges` section, also across areas (`docs/reference/record-format.md`).
 - Sources: `docs/sources/<slug>.md` is frozen evidence (frontmatter `type/date/origin`); never edit a source body. `mem doctor` lists sources no record points to.
 - Docs follow Diátaxis (`docs/tutorial/`, `how-to/`, `reference/`, `explanation/`); `README.md` is concept-first and must link every current doc. The method itself lives in `docs/fabrica/` (`core.md`, `patterns/`).
+- Antigravity: the same repo is an `agy` plugin (`.antigravity-plugin/plugin.json`, root `hooks.json` → `ai_mem/hooks/agy.py`). `agents/*.md` is the source in Antigravity's frontmatter (`tools: [...]` with Antigravity's native names only, which it checks at run time and `agy plugin validate` does not; `claude-tools:`, `claude-model:`, no `model:`); `claude-agents/` is its generated Claude Code copy (`python3 scripts/sync_claude_agents.py` after every agent edit; a test fails on drift), named in `.claude-plugin/plugin.json`.
 - The repo is the Claude Code plugin `fabrica@fabrica`: `agents/`, `skills/`, `reference/` (named as `${CLAUDE_PLUGIN_ROOT}/reference/...` in agent texts), `hooks/hooks.json` (every hook via `hooks/run.py <module>`), `bin/{mem,mem-dream}` (sh shims, system `python3`). No installer, no `pip install` needed; the legacy upgrade path is gone (tag `v1-last-upgrade-path`). `skills/handoff-protocol/SKILL.md` is the boundary contract; `reference/conventions.md` is the harness-neutral convention text for other LLMs (README "For agents" links it).
 
 ## Dev Commands
@@ -39,6 +40,6 @@ python3 scripts/eval_setup/run.py --out <scratch> --model sonnet --repeats 3   #
 
 ## Known noise
 
-- Agent definitions and hooks keep the code they started with — changes show up only after a Claude Code restart. Test changes with the modules or a fresh process.
+- Agent definitions and hooks keep the code they started with — changes show up only after a Claude Code restart (in Antigravity: after `agy plugin install ./fabrica` again and a new session; the install is a copy, not a link). Test changes with the modules or a fresh process.
 - `tests/conftest.py` sets `AI_MEM_PATH` to a temp dir and unsets `AI_MEM_WORKSPACE_ROOT`; `tmp_repo` is an in-memory repository.
 - A subprocess test that must see the worktree's code uses `python -I -S` with `sys.path.insert(0, root)`: under a pyenv editable install, plain `-I` still resolves `ai_mem` to the main checkout. `tests/test_stdlib_only.py` imports every `ai_mem` module that way (the stdlib check for `dependencies = []`).

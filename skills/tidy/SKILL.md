@@ -7,6 +7,8 @@ description: "Bring an area's documents into the Fabrica documentation map: clos
 
 You bring the documents of one area into the documentation map, `${CLAUDE_PLUGIN_ROOT}/reference/documentation_map.md`. Read it first; if it cannot be read, stop and say so. The map says where each kind of content lives and how long; your job is to apply it to what the area has, with the user's judgment where the content needs it. Arguments (`$ARGUMENTS`) may name an area path or files; then work only on those.
 
+**Harness.** This skill runs in Claude Code and in Antigravity. Tool names below are Claude Code's. In Antigravity: `${CLAUDE_PLUGIN_ROOT}` is not expanded and means the plugin folder, the folder two levels above this file's path in your skills list (`~/.gemini/config/plugins/fabrica`); `Agent(subagent_type="fabrica:<name>", ...)` is `invoke_subagent` with the agent `<name>`, which runs in the background and reports with a message after your turn: where the text says to wait for it, say in one line what waits on it and end the turn; `mem` is `<plugin folder>/bin/mem` when it is not on `PATH`.
+
 At this boundary follow the Fabrica handoff protocol (skill `fabrica:handoff-protocol`). Ask the librarian once, before the first proposal, with the area path and the topics of the files you are about to place: which of their conclusions are already records? A conclusion that already stands is not proposed again (the archivist recorded much of it the first time).
 
 ## Rules

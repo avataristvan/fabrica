@@ -109,3 +109,30 @@ def test_runner_without_a_module_is_silent(tmp_path: Path) -> None:
     result = subprocess.run(["python3", "-I", str(ROOT / "hooks" / "run.py")], input="", env=_env(tmp_path),
                             capture_output=True, text=True, timeout=60)
     assert (result.returncode, result.stdout, result.stderr) == (0, "", "")
+
+
+def test_antigravity_manifest_agrees_with_the_claude_manifest() -> None:
+    claude = json.loads((ROOT / ".claude-plugin" / "plugin.json").read_text())
+    agy = json.loads((ROOT / ".antigravity-plugin" / "plugin.json").read_text())
+    for field in ("name", "version", "description", "author"):
+        assert agy[field] == claude[field], field
+    # Antigravity rejects fields it does not know (license, userConfig, agents) only with a warning; keep it clean.
+    assert set(agy) <= {"name", "displayName", "version", "description", "author", "homepage", "repository", "logo"}
+
+
+def test_claude_agents_are_the_synced_copies_of_agents() -> None:
+    # agents/ is the source (Antigravity loads only that folder and rejects model: haiku|sonnet);
+    # Claude Code loads claude-agents/, written by scripts/sync_claude_agents.py.
+    check = subprocess.run(["python3", "-I", str(ROOT / "scripts" / "sync_claude_agents.py"), "--check"],
+                           capture_output=True, text=True, timeout=60)
+    assert check.returncode == 0, check.stdout
+    manifest = json.loads((ROOT / ".claude-plugin" / "plugin.json").read_text())
+    assert manifest["agents"] == [f"./claude-agents/{p.name}" for p in sorted((ROOT / "agents").glob("*.md"))]
+    for path in sorted((ROOT / "agents").glob("*.md")):
+        head = path.read_text().split("\n---\n", 1)[0]
+        assert "\nmodel:" not in head and "\nclaude-model: " in head and "\nclaude-tools: " in head, path.name
+        agy_tools = head.split("\ntools: [", 1)[1].split("]", 1)[0].split(", ")
+        assert set(agy_tools) <= {"read_file", "edit_file", "write_file", "run_command", "manage_task",
+                                  "invoke_subagent", "send_message", "search_web"}, path.name  # Antigravity refuses others
+        copy = (ROOT / "claude-agents" / path.name).read_text().split("\n---\n", 1)[0]
+        assert "\nmodel: " in copy and "\ntools: Read" in copy and "claude-" not in copy and "subagent:" not in copy, path.name

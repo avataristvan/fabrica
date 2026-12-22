@@ -1,0 +1,17 @@
+{
+  "fabrica": {
+    "SessionStart": [
+      {"type": "command", "command": "python3 ./hooks/run.py ai_mem.hooks.agy", "timeout": 10}
+    ],
+    "PreInvocation": [
+      {"type": "command", "command": "python3 ./hooks/run.py ai_mem.hooks.agy", "timeout": 10}
+    ],
+    "PostToolUse": [
+      {"matcher": "write_to_file|write_file|replace_file_content|multi_replace_file_content|edit_file|view_file|read_file",
+       "hooks": [{"type": "command", "command": "python3 ./hooks/run.py ai_mem.hooks.agy", "timeout": 10}]}
+    ],
+    "Stop": [
+      {"type": "command", "command": "python3 ./hooks/run.py ai_mem.hooks.agy", "timeout": 10}
+    ]
+  }
+}

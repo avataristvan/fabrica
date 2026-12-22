@@ -50,10 +50,11 @@ def _doctor_pointer(db_path: Path, now: float) -> str:
     return f"Run mem doctor (last run {int(age // 86400)} days ago)." if age > _doctor_interval_days() * 86400 else ""
 
 
-def _area_lines() -> list[str]:
-    """`Area: <path>` and the Records pointer for the nearest area above the cwd, plus the doctor pointer when due."""
+def _area_lines(start: Path | None = None) -> list[str]:
+    """`Area: <path>` and the Records pointer for the nearest area above `start` (default: the cwd), plus the
+    doctor pointer when due. Antigravity runs hooks in the plugin folder and passes the session's cwd on stdin."""
     try:
-        area = find_area(Path.cwd())
+        area = find_area(start or Path.cwd())
         if area is None:
             return []
         lines = [f"Area: {area.root}", _pointer_to(area.records_dir), _doctor_pointer(DB_PATH, time.time())]

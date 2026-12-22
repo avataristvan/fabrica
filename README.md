@@ -65,6 +65,8 @@ claude plugin install fabrica@fabrica
 
 Restart Claude Code, then run `/fabrica:setup` to wire your own agents and CLAUDE.md. Options (`retro_roles`, `doctor_cadence_days`) are set with `/plugin configure fabrica@fabrica` and default sensibly while unset, so the install's note that they are not yet set needs no action. To try it without installing: `claude --plugin-dir ./fabrica`.
 
+**Antigravity.** The same checkout is also an Antigravity plugin (`.antigravity-plugin/plugin.json`, hooks in the root `hooks.json`): `agy plugin install ./fabrica`, then restart `agy`. The agents, skills and `mem` work there too; Antigravity has no SubagentStop event, so the retro check and the librarian status check do not run, and `mem-dream` still calls the `claude` CLI. Details: [Hooks, Antigravity](docs/reference/hooks.md#antigravity).
+
 ## Try it
 
 Inside Claude Code, `mem` is on the PATH. In a plain terminal, put it there first:
@@ -98,7 +100,7 @@ Organised by [Diátaxis](https://diataxis.fr/).
 | **Reference** | [Command-line reference](docs/reference/cli.md) · [Record format](docs/reference/record-format.md) · [Hooks](docs/reference/hooks.md) · [Architecture](docs/reference/architecture.md) · [Glossary](docs/reference/glossary.md) |
 | **Explanation** | [Organisational memory](docs/explanation/organisational-memory.md) · [Areas and kinds of knowledge](docs/explanation/areas-and-kinds.md) · [What we measured](docs/explanation/what-we-measured.md) · [How Fabrica built itself](docs/explanation/how-fabrica-built-itself.md) · [Fabrica: the core](docs/fabrica/core.md) · [Fabrica: patterns](docs/fabrica/patterns/README.md) |
 | **Evidence and history** | [`docs/sources/`](docs/sources/) (dated, frozen evidence: measurements, past designs, retired systems, past handoffs) · [The removed vector-database stack](docs/reference/chroma_rollback_backend.md) · [CHANGELOG](CHANGELOG.md) |
-| **For agents** | [`CLAUDE.md`](CLAUDE.md) (what is true now) · [`skills/handoff-protocol/SKILL.md`](skills/handoff-protocol/SKILL.md) (the boundary contract) · [`agents/`](agents/) · [`examples/agents/`](examples/agents/README.md) · [`reference/navigating_records.md`](reference/navigating_records.md) · [`reference/documentation_map.md`](reference/documentation_map.md) (what goes where) · [`reference/conventions.md`](reference/conventions.md) (conventions for other harnesses) |
+| **For agents** | [`CLAUDE.md`](CLAUDE.md) (what is true now) · [`skills/handoff-protocol/SKILL.md`](skills/handoff-protocol/SKILL.md) (the boundary contract) · [`agents/`](agents/) (the source; `claude-agents/` is its Claude Code copy, written by `scripts/sync_claude_agents.py`) · [`examples/agents/`](examples/agents/README.md) · [`reference/navigating_records.md`](reference/navigating_records.md) · [`reference/documentation_map.md`](reference/documentation_map.md) (what goes where) · [`reference/conventions.md`](reference/conventions.md) (conventions for other harnesses) |
 
 ## Update and uninstall
 

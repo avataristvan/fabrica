@@ -5,6 +5,8 @@ description: "Lightweight end-of-session standup at a context boundary. Run afte
 
 Lightweight end-of-session standup. Run after completing a task, or at any other context boundary (chunk handoff, change of mode). Closes the Plan → Code → Reflect loop.
 
+**Harness.** This skill runs in Claude Code and in Antigravity. Tool names below are Claude Code's. In Antigravity: `${CLAUDE_PLUGIN_ROOT}` is not expanded and means the plugin folder, the folder two levels above this file's path in your skills list (`~/.gemini/config/plugins/fabrica`); `Agent(subagent_type="fabrica:<name>", ...)` is `invoke_subagent` with the agent `<name>`, which runs in the background and reports with a message after your turn: where the text says to wait for it, say in one line what waits on it and end the turn; `mem` is `<plugin folder>/bin/mem` when it is not on `PATH`.
+
 The subagent summary is already the "done" — this adds only what matters beyond the code. `/reflect` produces two things, and keeps them apart:
 
 1. **A handoff** — state: charter, conclusions, open points, no history. You write it yourself, directly as files.

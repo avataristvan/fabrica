@@ -4,6 +4,7 @@
   "description": "Git-native memory for agents: record files in docs/records/, librarian and archivist agents, the mem CLI and hooks that check the ritual happened.",
   "author": {"name": "Istvan Lovas"},
   "license": "MIT",
+  "agents": ["./claude-agents/anchor-lint.md", "./claude-agents/archivist.md", "./claude-agents/librarian.md"],
   "userConfig": {
     "retro_roles": {
       "type": "string",
