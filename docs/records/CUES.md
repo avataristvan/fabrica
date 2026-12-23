@@ -18,6 +18,7 @@ Generated. One line per record with a cue: the situation in which it helps -> th
 - Doctor or setup assistant meets an external agent/skill (graphify) as an exception and you are tempted to edit it or hard-code a list. -> architecture/decisions/domain_agents_learn_environment_never_edit_external_2026_10_11.md
 - I am deciding where a lesson lives, or tempted to keep notes in Claude Code auto-memory instead of records. -> architecture/decisions/domain_ai_mem_is_the_shared_memory_of_all_agents_user_enters_via_reflect_2026_11_27.md
 - Looking for a gap in the ai-mem git history or for the pre-2026-10-04 state of its records. -> architecture/decisions/domain_ai_mem_records_private_gitignored_2026_10_04.md
+- You change what anchor-lint reads, or want it to rely on the librarian answer it was passed. -> workflow/decisions/domain_anchor_lint_reads_the_cue_list_itself_even_when_passed_a_librarian_answer_2026_12_23.md
 - Someone asks whether the archivist was ever accepted, or wants to rerun scripts/eval_archivist. -> evaluation/decisions/domain_archivist_acceptance_closed_fail_use_carries_2026_10_13.md
 - Someone worries the archivist changes the records without the human seeing it. -> architecture/decisions/domain_archivist_integration_visible_to_navigator_2026_10_15.md
 - You are the archivist about to count confirms for the third-time rule and one confirms edge does not really bear its target out. -> architecture/decisions/domain_archivist_may_retype_weak_confirms_2026_10_23.md

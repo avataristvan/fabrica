@@ -15,3 +15,4 @@ Scope: the fabrica plugin's reference/. Merge 173f44d. Agent decision shaped in 
 - related: [domain_librarian_answer_starts_with_areas_read_line_degraded_dropped_2026_11_27](domain_librarian_answer_starts_with_areas_read_line_degraded_dropped_2026_11_27.md)
 - related: [domain_librarian_answers_show_filtering_considered_not_used_line_and_marked_inference_2026_11_28](domain_librarian_answers_show_filtering_considered_not_used_line_and_marked_inference_2026_11_28.md)
 - related: [learning_librarian_answer_shape_restated_in_three_texts_edits_must_sweep_paste_2026_11_28](../learnings/learning_librarian_answer_shape_restated_in_three_texts_edits_must_sweep_paste_2026_11_28.md)
+- related: [domain_tool_texts_neutral_in_reference_thin_agents_one_harness_file_each_2026_12_23](../../../../../docs/records/workflow/decisions/domain_tool_texts_neutral_in_reference_thin_agents_one_harness_file_each_2026_12_23.md)

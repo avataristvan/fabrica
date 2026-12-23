@@ -13,3 +13,4 @@ Scope: the `anchor-lint` agent (agents/anchor-lint.md). It goes live once a user
 
 - related: [domain_librarian_at_review_handoff_2026_10_10](../../retrieval/decisions/domain_librarian_at_review_handoff_2026_10_10.md)
 - related: [domain_agents_learn_environment_never_edit_external_2026_10_11](../../architecture/decisions/domain_agents_learn_environment_never_edit_external_2026_10_11.md)
+- related: [domain_anchor_lint_reads_the_cue_list_itself_even_when_passed_a_librarian_answer_2026_12_23](domain_anchor_lint_reads_the_cue_list_itself_even_when_passed_a_librarian_answer_2026_12_23.md)
