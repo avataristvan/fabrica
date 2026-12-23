@@ -2,7 +2,7 @@
 
 **AI agents forget why.** Every session starts cold: the agent does not know what was decided last week, what already failed, or the reason behind either. So it proposes the dead end again, or quietly undoes a decision it never saw.
 
-Fabrica is a practice that keeps those reasons in a record that the next session inherits, and brings them back at the moment they matter. This repository is the method and its plugin for Claude Code; the plugin's memory part is called ai-mem (Python package `ai_mem`, command `mem`). It is for people who run Claude Code across many sessions, or with several agents, on the same codebase.
+Fabrica is a practice that keeps those reasons in a record that the next session inherits, and brings them back at the moment they matter. The record is plain Markdown in your repository, so it belongs to you and not to a model: change the model, keep what was learned. This repository is the method and its plugin for Claude Code and Antigravity; the plugin's memory part is called ai-mem (Python package `ai_mem`, command `mem`). It is for people who run coding agents across many sessions, or several agents, on the same codebase.
 
 **What it looks like.** From this repository's own record: asked *"Why doesn't the plugin inject memory before every edit?"*, the librarian answers:
 
