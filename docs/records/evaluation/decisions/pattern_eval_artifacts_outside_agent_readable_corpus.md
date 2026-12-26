@@ -18,3 +18,4 @@ Note 2026-11-28: First tooling exists for the neutral-cwd and deny-rule part: [d
 - related: [pattern_gap_test_evaluation](pattern_gap_test_evaluation.md)
 - related: [domain_eval_arms_run_in_neutral_cwd_with_deny_rules_and_invalid_check_2026_11_28](domain_eval_arms_run_in_neutral_cwd_with_deny_rules_and_invalid_check_2026_11_28.md)
 - related: [learning_eval_gold_leaks_through_agent_readable_corpus_itself_2026_11_28](../learnings/learning_eval_gold_leaks_through_agent_readable_corpus_itself_2026_11_28.md)
+- related: [learning_eval_resume_in_another_folder_changed_what_agents_saw_2026_12_23](../learnings/learning_eval_resume_in_another_folder_changed_what_agents_saw_2026_12_23.md)

@@ -11,5 +11,5 @@ Evidence: chunk 4 (merges 2f3d587, e6db2eb); scripts/eval_setup.
 
 ## Edges
 
-- related: [learning_claude_p_json_result_is_last_message_grade_stream_json_2026_10_12](../../plugin/learnings/learning_claude_p_json_result_is_last_message_grade_stream_json_2026_10_12.md)
+- related: [learning_claude_p_json_result_is_last_message_grade_stream_json_2026_10_12](learning_claude_p_json_result_is_last_message_grade_stream_json_2026_10_12.md)
 - related: [domain_setup_eval_degraded_librarian_run_is_invalid_not_rerun_2026_11_27](../decisions/domain_setup_eval_degraded_librarian_run_is_invalid_not_rerun_2026_11_27.md)

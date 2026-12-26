@@ -12,4 +12,4 @@ Instead: Do not load the edited tree as a plugin in the same run; give the arm t
 ## Edges
 
 - related: [eval_seniority_main_run_result_2026_10_18](../learnings/eval_seniority_main_run_result_2026_10_18.md)
-- related: [learning_plugin_keeps_loading_from_clean_clone_when_marketplace_repointed_2026_10_31](../../plugin/learnings/learning_plugin_keeps_loading_from_clean_clone_when_marketplace_repointed_2026_10_31.md)
+- related: [learning_plugin_keeps_loading_from_clean_clone_when_marketplace_repointed_2026_10_31](../../distribution/learnings/learning_plugin_keeps_loading_from_clean_clone_when_marketplace_repointed_2026_10_31.md)

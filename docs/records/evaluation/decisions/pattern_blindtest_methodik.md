@@ -27,5 +27,5 @@ Status 2026-10-04 (checked in code): On the file backend an empty AI_MEM_PATH is
 
 ## Edges
 
-- derived_from: [learning_hooks_do_not_inherit_mcp_env_2026_07_03](../../architecture/learnings/learning_hooks_do_not_inherit_mcp_env_2026_07_03.md)
+- derived_from: [learning_hooks_do_not_inherit_mcp_env_2026_07_03](../../distribution/learnings/learning_hooks_do_not_inherit_mcp_env_2026_07_03.md)
 - related: [pattern_rubric_levels_defined_with_boundary_examples_2026_10_18](pattern_rubric_levels_defined_with_boundary_examples_2026_10_18.md)

@@ -22,9 +22,9 @@ Probation. The formal Archivist evaluation failed (11 of 33 expected links, no p
 ## Evidence
 
 - [`domain_archivist_acceptance_closed_fail_use_carries_2026_10_13`](../../records/evaluation/decisions/domain_archivist_acceptance_closed_fail_use_carries_2026_10_13.md): the failed evaluation, and why use carries it.
-- [`domain_dream_proposes_never_applies_2026_10_13`](../../records/workflow/decisions/domain_dream_proposes_never_applies_2026_10_13.md): the tool proposes, the Archivist applies.
-- [`domain_clear_dead_weight_keep_reasons_2026_10_10`](../../records/architecture/decisions/domain_clear_dead_weight_keep_reasons_2026_10_10.md): supersede where a reason would be lost, delete where none is.
-- [`pattern_duplicate_ids_delete_covered_copy_2026_10_12`](../../records/records/decisions/pattern_duplicate_ids_delete_covered_copy_2026_10_12.md): how duplicates are resolved.
+- [`domain_dream_proposes_never_applies_2026_10_13`](../../records/integration/decisions/domain_dream_proposes_never_applies_2026_10_13.md): the tool proposes, the Archivist applies.
+- [`domain_clear_dead_weight_keep_reasons_2026_10_10`](../../records/upkeep/decisions/domain_clear_dead_weight_keep_reasons_2026_10_10.md): supersede where a reason would be lost, delete where none is.
+- [`pattern_duplicate_ids_delete_covered_copy_2026_10_12`](../../records/upkeep/decisions/pattern_duplicate_ids_delete_covered_copy_2026_10_12.md): how duplicates are resolved.
 
 ## Related practice
 

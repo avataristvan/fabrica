@@ -7,7 +7,7 @@ setup: claude 2.1.332, model haiku, plugin fabrica loaded from the main checkout
 
 # Hook firing visibility in `claude -p`
 
-Why: the pruning pass builds a trace log only if the existing channels cannot show whether a pruning-scope hook fires (briefing conclusion 1). The trigger is [learning_claude_p_plugin_dir_runs_showed_no_subagentstop_event_unconfirmed_2026_11_27](../../records/plugin/learnings/learning_claude_p_plugin_dir_runs_showed_no_subagentstop_event_unconfirmed_2026_11_27.md): three smoke runs showed only SessionStart.
+Why: the pruning pass builds a trace log only if the existing channels cannot show whether a pruning-scope hook fires (briefing conclusion 1). The trigger is [learning_claude_p_plugin_dir_runs_showed_no_subagentstop_event_unconfirmed_2026_11_27](../../records/evaluation/learnings/learning_claude_p_plugin_dir_runs_showed_no_subagentstop_event_unconfirmed_2026_11_27.md): three smoke runs showed only SessionStart.
 
 ## Run
 
@@ -44,7 +44,7 @@ Observations:
 - `debug.log` with `--debug=hooks` names every command and its status; it is the authoritative channel for "did this module run".
 - Neither channel separates "ran and decided to do nothing" from "ran and failed silently" (hooks never write stderr and exit 0 either way): a hook that fires with empty output looks the same as one whose error was swallowed. Firing is attested; correct effect is not.
 - retro_check and librarian_status fired, but their effect on the subagent (a block, a status line) is not visible here: no block occurred. Whether the block path works is a separate probe.
-- The focus gate denied the Edit in a session without a prior `/fabrica:reflect`; behaviour after a reflect (see [learning_focus_gate_denies_second_focus_write_after_reflect_2026_11_22](../../records/plugin/learnings/learning_focus_gate_denies_second_focus_write_after_reflect_2026_11_22.md)) is not tested.
+- The focus gate denied the Edit in a session without a prior `/fabrica:reflect`; behaviour after a reflect (see [learning_focus_gate_denies_second_focus_write_after_reflect_2026_11_22](../../records/handoff/learnings/learning_focus_gate_denies_second_focus_write_after_reflect_2026_11_22.md)) is not tested.
 - One run, one model: attested, not a rate.
 
 trace log needed: no. Every pruning-scope hook (retro_check, librarian_status, focus_gate) is attested as firing by `--debug=hooks` and, at event level, by `--include-hook-events`; the two registrations not exercised (UserPromptExpansion, PostToolUse Skill) need a `/fabrica:reflect` and are outside what this probe set out to show.

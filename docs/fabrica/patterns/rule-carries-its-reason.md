@@ -22,8 +22,8 @@ Convention. The format asks for the reason; lint does not check it, and hand-wri
 ## Evidence
 
 - [Record format](../../reference/record-format.md): the shapes per kind of record.
-- [`domain_clear_dead_weight_keep_reasons_2026_10_10`](../../records/architecture/decisions/domain_clear_dead_weight_keep_reasons_2026_10_10.md): dead weight goes, reasons stay.
-- [`learning_handwritten_records_drift_from_format_2026_10_10`](../../records/architecture/learnings/learning_handwritten_records_drift_from_format_2026_10_10.md): hand-written records follow the shape loosely.
+- [`domain_clear_dead_weight_keep_reasons_2026_10_10`](../../records/upkeep/decisions/domain_clear_dead_weight_keep_reasons_2026_10_10.md): dead weight goes, reasons stay.
+- [`learning_handwritten_records_drift_from_format_2026_10_10`](../../records/record-model/learnings/learning_handwritten_records_drift_from_format_2026_10_10.md): hand-written records follow the shape loosely.
 
 ## Related practice
 

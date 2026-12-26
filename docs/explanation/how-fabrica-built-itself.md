@@ -8,17 +8,17 @@ The links go to the record files themselves. Each file opens with its decision o
 
 The first versions injected memory automatically: search results before every edit and every prompt.
 
-- **Observed:** a scan over 50 sessions found 348 edits had injected about 67k tokens, about 92% of the plugin's whole context footprint, relevant or not ([`learning_pretool_push_dominated_context_footprint_2026_09_12`](../records/architecture/learnings/learning_pretool_push_dominated_context_footprint_2026_09_12.md)).
-- **Decided:** the push before edits was removed, even though an earlier decision had kept it on purpose. The record names that tension and says why the new measurement outweighed it ([`arch_decision_pretool_push_removed_2026_09_12`](../records/architecture/decisions/arch_decision_pretool_push_removed_2026_09_12.md), against [`arch_decision_push_vs_pull_2026_07_31`](../records/architecture/decisions/arch_decision_push_vs_pull_2026_07_31.md)).
+- **Observed:** a scan over 50 sessions found 348 edits had injected about 67k tokens, about 92% of the plugin's whole context footprint, relevant or not ([`learning_pretool_push_dominated_context_footprint_2026_09_12`](../records/recall/learnings/learning_pretool_push_dominated_context_footprint_2026_09_12.md)).
+- **Decided:** the push before edits was removed, even though an earlier decision had kept it on purpose. The record names that tension and says why the new measurement outweighed it ([`arch_decision_pretool_push_removed_2026_09_12`](../records/recall/decisions/arch_decision_pretool_push_removed_2026_09_12.md), against [`arch_decision_push_vs_pull_2026_07_31`](../records/recall/decisions/arch_decision_push_vs_pull_2026_07_31.md)).
 - **Observed next:** pull does not work on its own. In a gap test, agents never queried the memory unless something in their context pointed at it ([`eval_pull_gap_test_2026_09_20`](../records/evaluation/learnings/eval_pull_gap_test_2026_09_20.md)).
-- **Decided:** a librarian agent is asked at fixed points, and the session start carries a pointer instead of content. The record also names its open risk ([`domain_librarian_replaces_experience_index_2026_10_04`](../records/architecture/decisions/domain_librarian_replaces_experience_index_2026_10_04.md)).
+- **Decided:** a librarian agent is asked at fixed points, and the session start carries a pointer instead of content. The record also names its open risk ([`domain_librarian_replaces_experience_index_2026_10_04`](../records/recall/decisions/domain_librarian_replaces_experience_index_2026_10_04.md)).
 
 ## 2. Scores replaced by judgment
 
 Records once carried a confidence number that rose with use.
 
-- **Decided as a direction:** signals that protect or retire a record come from judgments, not from counters. Ranking by frequency entrenches whatever fired often, whether or not it was right ([`domain_direction_judgment_over_scores_2026_09_20`](../records/architecture/decisions/domain_direction_judgment_over_scores_2026_09_20.md)).
-- **Decided:** confidence and access counts are dropped. They are replaced by edges a reader can check (`confirms`, `supersedes`, `contradicts`) and by the librarian, which solved 5 of 6 gap cases against 2 of 6 for similarity search. The old confidence design is superseded and still there to read ([`domain_drop_confidence_for_evidence_and_librarian_2026_09_26`](../records/architecture/decisions/domain_drop_confidence_for_evidence_and_librarian_2026_09_26.md), superseding [`pattern_confidence_lifecycle`](../records/architecture/decisions/pattern_confidence_lifecycle.md); measurement: [`eval_librarian_2026_09_26`](../records/evaluation/learnings/eval_librarian_2026_09_26.md)).
+- **Decided as a direction:** signals that protect or retire a record come from judgments, not from counters. Ranking by frequency entrenches whatever fired often, whether or not it was right ([`domain_direction_judgment_over_scores_2026_09_20`](../records/recall/decisions/domain_direction_judgment_over_scores_2026_09_20.md)).
+- **Decided:** confidence and access counts are dropped. They are replaced by edges a reader can check (`confirms`, `supersedes`, `contradicts`) and by the librarian, which solved 5 of 6 gap cases against 2 of 6 for similarity search. The old confidence design is superseded and still there to read ([`domain_drop_confidence_for_evidence_and_librarian_2026_09_26`](../records/recall/decisions/domain_drop_confidence_for_evidence_and_librarian_2026_09_26.md), superseding [`pattern_confidence_lifecycle`](../records/recall/decisions/pattern_confidence_lifecycle.md); measurement: [`eval_librarian_2026_09_26`](../records/evaluation/learnings/eval_librarian_2026_09_26.md)).
 
 ## 3. The central claim, measured, not confirmed
 
@@ -32,9 +32,9 @@ Fabrica's claim is that seniority can live in the record: an agent with the reco
 
 The record is not only for the large decisions.
 
-- **Decided:** session handoffs stay local, because a handoff is a roadmap rather than a line of thought ([`domain_handoffs_stay_local_records_and_sources_public_2026_11_01`](../records/records/decisions/domain_handoffs_stay_local_records_and_sources_public_2026_11_01.md)).
-- **Superseded within the hour:** a handoff shows how the work was steered from session to session, and that is part of the proof. Handoffs are published, pseudonymised ([`domain_handoffs_may_be_published_pseudonymised_after_review_2026_11_01`](../records/records/decisions/domain_handoffs_may_be_published_pseudonymised_after_review_2026_11_01.md)). Both decisions stay readable.
-- **Superseded two weeks later:** a handoff steers the work, it is not evidence, so it is never a source; records are its target, and once closed it is deleted and git keeps it ([`domain_handoffs_and_plans_are_never_sources_2026_11_15`](../records/records/decisions/domain_handoffs_and_plans_are_never_sources_2026_11_15.md)). The two past handoffs remain in commit `543f780`.
+- **Decided:** session handoffs stay local, because a handoff is a roadmap rather than a line of thought ([`domain_handoffs_stay_local_records_and_sources_public_2026_11_01`](../records/publication/decisions/domain_handoffs_stay_local_records_and_sources_public_2026_11_01.md)).
+- **Superseded within the hour:** a handoff shows how the work was steered from session to session, and that is part of the proof. Handoffs are published, pseudonymised ([`domain_handoffs_may_be_published_pseudonymised_after_review_2026_11_01`](../records/publication/decisions/domain_handoffs_may_be_published_pseudonymised_after_review_2026_11_01.md)). Both decisions stay readable.
+- **Superseded two weeks later:** a handoff steers the work, it is not evidence, so it is never a source; records are its target, and once closed it is deleted and git keeps it ([`domain_handoffs_and_plans_are_never_sources_2026_11_15`](../records/record-model/decisions/domain_handoffs_and_plans_are_never_sources_2026_11_15.md)). The two past handoffs remain in commit `543f780`.
 
 ## Reading further
 

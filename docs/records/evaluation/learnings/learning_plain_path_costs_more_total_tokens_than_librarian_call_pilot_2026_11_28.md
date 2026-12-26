@@ -11,6 +11,6 @@ Evidence: [plain-path-vs-librarian](../../../experiments/plain-path-vs-librarian
 
 ## Edges
 
-- related: [learning_larger_model_shifts_fabrica_value_to_history_and_yardsticks_write_side_is_weak_2026_11_27](../../architecture/learnings/learning_larger_model_shifts_fabrica_value_to_history_and_yardsticks_write_side_is_weak_2026_11_27.md)
+- related: [learning_larger_model_shifts_fabrica_value_to_history_and_yardsticks_write_side_is_weak_2026_11_27](../../identity/learnings/learning_larger_model_shifts_fabrica_value_to_history_and_yardsticks_write_side_is_weak_2026_11_27.md)
 - related: [learning_rate_limit_crash_voids_resumable_eval_run_under_never_rerun_rule_2026_11_28](learning_rate_limit_crash_voids_resumable_eval_run_under_never_rerun_rule_2026_11_28.md)
-- related: [domain_librarian_stays_core_reading_procedure_is_fallback_for_llms_without_subagents_2026_11_28](../../architecture/decisions/domain_librarian_stays_core_reading_procedure_is_fallback_for_llms_without_subagents_2026_11_28.md)
+- related: [domain_librarian_stays_core_reading_procedure_is_fallback_for_llms_without_subagents_2026_11_28](../../recall/decisions/domain_librarian_stays_core_reading_procedure_is_fallback_for_llms_without_subagents_2026_11_28.md)

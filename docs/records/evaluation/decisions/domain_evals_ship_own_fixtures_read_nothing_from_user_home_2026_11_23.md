@@ -11,4 +11,4 @@ Scope: Every eval and check script in this repo; evidence commit bf325a8 (script
 
 ## Edges
 
-- related: [learning_setup_own_area_held_in_eval_own_area_part_2026_11_23](../../plugin/learnings/learning_setup_own_area_held_in_eval_own_area_part_2026_11_23.md)
+- related: [learning_setup_own_area_held_in_eval_own_area_part_2026_11_23](../../distribution/learnings/learning_setup_own_area_held_in_eval_own_area_part_2026_11_23.md)

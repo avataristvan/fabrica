@@ -21,8 +21,8 @@ Convention. The `perspective:` field exists and is used. So far the records most
 
 ## Evidence
 
-- [`domain_perspective_is_a_lens_not_a_location_2026_10_10`](../../records/architecture/decisions/domain_perspective_is_a_lens_not_a_location_2026_10_10.md): whose view a record holds is a lens, not a place.
-- [`learning_organizational_not_personal_memory_2026_10_10`](../../records/architecture/learnings/learning_organizational_not_personal_memory_2026_10_10.md): the memory belongs to the workshop, not to one party.
+- [`domain_perspective_is_a_lens_not_a_location_2026_10_10`](../../records/record-model/decisions/domain_perspective_is_a_lens_not_a_location_2026_10_10.md): whose view a record holds is a lens, not a place.
+- [`learning_organizational_not_personal_memory_2026_10_10`](../../records/identity/learnings/learning_organizational_not_personal_memory_2026_10_10.md): the memory belongs to the workshop, not to one party.
 
 ## Related practice
 

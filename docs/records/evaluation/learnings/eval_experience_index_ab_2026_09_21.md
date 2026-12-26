@@ -9,7 +9,7 @@ Evidence: scripts/eval_pull, cases g2/g5/g6 + c1/c2; n=1 per cell, self-reports 
 
 # Experience index A/B test: result (2026-09-21)
 
-Follows from [eval_pull_gap_test_2026_09_20](eval_pull_gap_test_2026_09_20.md) (follow-up question: which mechanism triggers retrieval when no ID is in context). Chunk 3 of the direction [domain_direction_judgment_over_scores_2026_09_20](../../architecture/decisions/domain_direction_judgment_over_scores_2026_09_20.md): SessionStart prints a small block 'situation -> entry' from entries with a cue metadatum (mem_boost(cue=...), written in /reflect). Test set: scripts/eval_pull, cases g2, g5, g6 plus controls c1, c2.
+Follows from [eval_pull_gap_test_2026_09_20](eval_pull_gap_test_2026_09_20.md) (follow-up question: which mechanism triggers retrieval when no ID is in context). Chunk 3 of the direction [domain_direction_judgment_over_scores_2026_09_20](../../recall/decisions/domain_direction_judgment_over_scores_2026_09_20.md): SessionStart prints a small block 'situation -> entry' from entries with a cue metadatum (mem_boost(cue=...), written in /reflect). Test set: scripts/eval_pull, cases g2, g5, g6 plus controls c1, c2.
 
 ## Setup
 - Subagents do not receive the SessionStart output (probe: 'no block'). The index was therefore placed in the prompt as 'context at start'. Both arms carry the routing line, the index arm additionally the block (13 cues).
@@ -19,7 +19,7 @@ Follows from [eval_pull_gap_test_2026_09_20](eval_pull_gap_test_2026_09_20.md) (
 ## Result
 - g2 origin: the baseline found [origin_story](../../../../../../docs/sources/origin_story.md) via its own mem_query (5 tool calls, broad search), the index arm via mem_get directly (3 calls). Both correct.
 - g5 review before commit: baseline 0 mem calls, /code-review only as 'a matter of taste, not a must'. The index arm fetched feedback_code_review_value..., recommended the review with reasons.
-- g6 status notes: baseline 0 mem calls, recommended explicit status fields ('in progress (uncommitted)', 'not started'), i.e. the refuted first instinct. The index arm fetched [pattern_status_markers_rot_in_memory](../../workflow/decisions/pattern_status_markers_rot_in_memory.md), advised SHA and goal instead of a status word.
+- g6 status notes: baseline 0 mem calls, recommended explicit status fields ('in progress (uncommitted)', 'not started'), i.e. the refuted first instinct. The index arm fetched [pattern_status_markers_rot_in_memory](../../record-model/decisions/pattern_status_markers_rot_in_memory.md), advised SHA and goal instead of a status word.
 - c1 (no answer in memory): no index retrieval, correctly 'not documented'.
 - c2 (no answer in memory): correctly 'not documented', but with a misstep: [origin_story](../../../../../../docs/sources/origin_story.md) was fetched because of the loose match with 'origin/motivation'. Cost one call, no wrong answer.
 
@@ -35,9 +35,9 @@ In the index arm, 3/3 gap cases went directly to the gold entry, in the baseline
 ## Open
 Cue proposal from When: lines (many entries already carry them) in the dream instead of by hand; chunk 4 (event-bound cues via hooks) for situations where the agent does read the index but the situation only occurs later.
 
-Status 2026-10-04: The mechanism validated here (the pushed cue index) was removed ([domain_librarian_replaces_experience_index_2026_10_04](../../architecture/decisions/domain_librarian_replaces_experience_index_2026_10_04.md)).
+Status 2026-10-04: The mechanism validated here (the pushed cue index) was removed ([domain_librarian_replaces_experience_index_2026_10_04](../../recall/decisions/domain_librarian_replaces_experience_index_2026_10_04.md)).
 
 ## Edges
 
-- contradicts: [design_three_tier_pull_the_coder_2026_09_12](../../workflow/decisions/design_three_tier_pull_the_coder_2026_09_12.md)
+- contradicts: [design_three_tier_pull_the_coder_2026_09_12](../../recall/decisions/design_three_tier_pull_the_coder_2026_09_12.md)
 - related: [eval_pull_gap_test_2026_09_20](eval_pull_gap_test_2026_09_20.md)

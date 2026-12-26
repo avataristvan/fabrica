@@ -143,8 +143,16 @@ Work the batch in this order. Steps 1 to 9 are mandatory (3 to 7 per candidate, 
    `confirms` and `contradicts` are not weakened to `related` when they hold; a `confirms`
    that does not hold is retyped (step 10).
    **Choose the area by topic:** the record goes to the area its subject belongs to, never
-   to the area of the party that learned it; inside it, choose the topic folder (`--topic`).
-   When that area is outside the write scope, report it as "not written: belongs to <area>".
+   to the area of the party that learned it: agents' own experience in the root area; a plugin's own
+   design in the plugin's repo area; coding know-how by language or stack; project knowledge in the
+   project's area. A role (`perspective:`) never decides the area. Inside the area, choose the topic
+   folder (`--topic`).
+   If the area's `docs/records/README.md` describes its topics, read that first and follow its
+   rule; otherwise use the existing topic that fits best. A record has one topic; where it also
+   bears on another, link the related record there instead of writing a second one. When
+   the area already has topics, do not open a new one for a single record: file it in the closest
+   one and say so in the report.
+   When the record's area is outside the write scope, report it as "not written: belongs to <area>".
 8. **Write every record** of the batch, then its edges:
    ```
    mem add --area <area> --id <id> --type <type> --topic <topic> --perspective '<who>' --cue '<situation>' --file - <<'EOF'

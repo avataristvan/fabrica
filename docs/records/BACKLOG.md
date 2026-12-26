@@ -1,6 +1,6 @@
 Ordered, the next candidate on top; reorder by moving lines. One line per item; a line's history is `git log -S '<words of the line>'`.
 
-- The rollout the first pilot produced (plugin pull, /fabrica:setup update, /fabrica:tidy) for the remaining areas; tidy repoints moved docs with `mem cites --moved-to` instead of grep, so its first real run there is also the test of that command. The documentation map is done; its decisions are records ([domain_documentation_map_one_place_one_lifecycle_per_kind_of_content_2026_11_15](workflow/decisions/domain_documentation_map_one_place_one_lifecycle_per_kind_of_content_2026_11_15.md)).
+- The rollout the first pilot produced (plugin pull, /fabrica:setup update, /fabrica:tidy) for the remaining areas; tidy repoints moved docs with `mem cites --moved-to` instead of grep, so its first real run there is also the test of that command. The documentation map is done; its decisions are records ([domain_documentation_map_one_place_one_lifecycle_per_kind_of_content_2026_11_15](upkeep/decisions/domain_documentation_map_one_place_one_lifecycle_per_kind_of_content_2026_11_15.md)).
 - mem lint --help (or the lint table) states exactly what the experiment and handoff checks accept, so "lint clean" is not over-read.
 - mem doctor mid-tidy: "no record links to it" / sources awaiting the archivist show for just-placed docs until the archivist repoints; mark them as pending instead of findings.
 - mem doctor checks code paths named in experiments too (today only backticked paths in records), so the doc → code direction stays checked.
@@ -31,7 +31,6 @@ Ordered, the next candidate on top; reorder by moving lines. One line per item; 
 - `mem lint` checks a linked worktree itself (today it lints the main checkout); `mem find` can search the whole chain up to the root.
 - docs/records/evaluation/ is readable by eval arms; decide whether gold-bearing evaluation records go on the deny list.
 - A plan's "observed failure" evidence states its kind: a failure that motivated the mechanism, or one that hit it (documentation map or plan template).
-- Check in real runs that the librarian's `Considered, not used:` line appears only for real borderline candidates and is left out otherwise (haiku), and that inference is marked.
 - Areas outside the workspace root (reached through a symlink in the workspace): the librarian's chain upward does not reach them from projects there, and `mem lint --fix` cannot resolve edge targets outside the workspace; decide routing (CLAUDE.md line per project) or symlink-aware area resolution.
 - `mem unlink` accepts cross-area targets (`<rel>:<id>`, e.g. `./ai-architecture/fabrica:<id>`) the way `mem link --to-area` writes them; today it rejects them, so downward edges from an ancestor area cannot be removed (about 25 at the workspace root).
 - In a standalone area, `mem lint --fix` repointing (`_repoint_edges`, `_relink_section`) must not repoint a lost edge or link to a record outside the subtree; bare-name linking already respects it, these two are unchecked.
@@ -41,3 +40,7 @@ Ordered, the next candidate on top; reorder by moving lines. One line per item; 
 - Adopting a hand-kept INDEX.md: `mem lint --fix` reported clean on an area whose INDEX held only the old header (id | area | type | title | status) and no records, did not adopt it, and writes stayed refused until it was deleted.
 - mem find reported "not found in 9 areas" for an id whose record file exists (seen for one learning in a hardware project's area); reproduce and find out why.
 - mem lint --fix normalises older records' format as a side effect of a targeted fix, adding noise to the diff; consider limiting a fix run to chosen codes.
+- Write cues for the records that have none (about 45 in fabrica, more in the areas above); the third question of the librarian-instruction-order experiment stayed weak on such records.
+- Cut other areas by capability where `general` holds nearly everything; try one area first and check whether its records find a clear owner.
+- Try path-scoped rules (Claude Code `.claude/rules/` with `paths:`) as a recall trigger: one line that names the record to read before a change there. Watch that it does not become push again; Antigravity needs its own way.
+- Check in real runs that the archivist reads the topic table in docs/records/README.md and that no record lands in a catch-all topic.

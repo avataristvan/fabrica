@@ -3,296 +3,301 @@
 Generated. One line per record with a cue: the situation in which it helps -> the record.
 
 - I am building an eval arm that loads the repo under test as a plugin and expects the agent to edit files. -> evaluation/decisions/anti_pattern_eval_loads_repo_under_test_as_plugin_blocks_edits_2026_10_18.md
-- I am writing a CLI shim or launcher that runs from arbitrary working directories -> plugin/decisions/anti_pattern_python_m_in_shim_puts_cwd_on_syspath_2026_10_12.md
-- I am about to update an existing record with mem add and consider passing its other fields again -> workflow/decisions/antipattern_mem_add_metadata_repass.md
-- Someone proposes that ai-mem inject something again before file edits (PreToolUse) -> architecture/decisions/arch_decision_pretool_push_removed_2026_09_12.md
-- Asked why push was replaced by pull, or whether to push memory content into a session again -> architecture/decisions/arch_decision_push_vs_pull_2026_07_31.md
-- Someone proposes that SessionStart deliver the old push scope again (current_focus, [available], git commits) -> architecture/decisions/arch_decision_sessionstart_pull_based_2026_09_16.md
-- Someone proposes that ai-mem inject context again on every prompt (UserPromptSubmit) -> architecture/decisions/arch_decision_userprompt_push_removed_2026_09_13.md
-- Changing or reviving score fusion of cosine and BM25 in the Chroma rollback backend -> architecture/decisions/bm25_saturating_transform_2026_07_31.md (superseded)
-- Computing a similarity score from a vector DB distance without checking its metric -> general/decisions/chromadb-default-space-is-l2-not-cosine.md
-- You are adding a new generated or helper file (INDEX.md, README.md) to a directory that another command globs as all entries. -> architecture/learnings/chunk3b_adr_index_shipped_2026_09_25.md
-- I am implementing a move of a record or entity between stores or areas by reusing the add/update path -> general/decisions/cross-store-move-bypasses-add-usecase.md
-- Asked why ai-mem does not store verbatim session transcripts like MemPalace -> general/decisions/domain_abstraction_vs_verbatim_tradeoff_2026_10_04.md
-- The upgrade acceptance run reports a real-data checksum mismatch and I must tell a leak from hook noise -> plugin/decisions/domain_acceptance_checksum_skips_hook_written_paths_2026_10_13.md (superseded)
-- Doctor or setup assistant meets an external agent/skill (graphify) as an exception and you are tempted to edit it or hard-code a list. -> architecture/decisions/domain_agents_learn_environment_never_edit_external_2026_10_11.md
-- I am deciding where a lesson lives, or tempted to keep notes in Claude Code auto-memory instead of records. -> architecture/decisions/domain_ai_mem_is_the_shared_memory_of_all_agents_user_enters_via_reflect_2026_11_27.md
-- Looking for a gap in the ai-mem git history or for the pre-2026-10-04 state of its records. -> architecture/decisions/domain_ai_mem_records_private_gitignored_2026_10_04.md
-- You change what anchor-lint reads, or want it to rely on the librarian answer it was passed. -> workflow/decisions/domain_anchor_lint_reads_the_cue_list_itself_even_when_passed_a_librarian_answer_2026_12_23.md
+- I am writing a CLI shim or launcher that runs from arbitrary working directories -> distribution/decisions/anti_pattern_python_m_in_shim_puts_cwd_on_syspath_2026_10_12.md
+- I am about to update an existing record with mem add and consider passing its other fields again -> integration/decisions/antipattern_mem_add_metadata_repass.md
+- Someone proposes that ai-mem inject something again before file edits (PreToolUse) -> recall/decisions/arch_decision_pretool_push_removed_2026_09_12.md
+- Asked why push was replaced by pull, or whether to push memory content into a session again -> recall/decisions/arch_decision_push_vs_pull_2026_07_31.md
+- Someone proposes that SessionStart deliver the old push scope again (current_focus, [available], git commits) -> recall/decisions/arch_decision_sessionstart_pull_based_2026_09_16.md
+- Someone proposes that ai-mem inject context again on every prompt (UserPromptSubmit) -> recall/decisions/arch_decision_userprompt_push_removed_2026_09_13.md
+- Changing or reviving score fusion of cosine and BM25 in the Chroma rollback backend -> recall/decisions/bm25_saturating_transform_2026_07_31.md (superseded)
+- Computing a similarity score from a vector DB distance without checking its metric -> recall/decisions/chromadb-default-space-is-l2-not-cosine.md
+- You are adding a new generated or helper file (INDEX.md, README.md) to a directory that another command globs as all entries. -> record-model/learnings/chunk3b_adr_index_shipped_2026_09_25.md
+- I am implementing a move of a record or entity between stores or areas by reusing the add/update path -> upkeep/decisions/cross-store-move-bypasses-add-usecase.md
+- Asked why ai-mem does not store verbatim session transcripts like MemPalace -> identity/decisions/domain_abstraction_vs_verbatim_tradeoff_2026_10_04.md
+- The upgrade acceptance run reports a real-data checksum mismatch and I must tell a leak from hook noise -> distribution/decisions/domain_acceptance_checksum_skips_hook_written_paths_2026_10_13.md (superseded)
+- Doctor or setup assistant meets an external agent/skill (graphify) as an exception and you are tempted to edit it or hard-code a list. -> distribution/decisions/domain_agents_learn_environment_never_edit_external_2026_10_11.md
+- I am deciding where a lesson lives, or tempted to keep notes in Claude Code auto-memory instead of records. -> identity/decisions/domain_ai_mem_is_the_shared_memory_of_all_agents_user_enters_via_reflect_2026_11_27.md
+- Looking for a gap in the ai-mem git history or for the pre-2026-10-04 state of its records. -> publication/decisions/domain_ai_mem_records_private_gitignored_2026_10_04.md
+- You change what anchor-lint reads, or want it to rely on the librarian answer it was passed. -> recall/decisions/domain_anchor_lint_reads_the_cue_list_itself_even_when_passed_a_librarian_answer_2026_12_23.md
 - Someone asks whether the archivist was ever accepted, or wants to rerun scripts/eval_archivist. -> evaluation/decisions/domain_archivist_acceptance_closed_fail_use_carries_2026_10_13.md
-- Someone worries the archivist changes the records without the human seeing it. -> architecture/decisions/domain_archivist_integration_visible_to_navigator_2026_10_15.md
-- You are the archivist about to count confirms for the third-time rule and one confirms edge does not really bear its target out. -> architecture/decisions/domain_archivist_may_retype_weak_confirms_2026_10_23.md
-- when you need to know which tools the archivist writes and normalises records with -> architecture/decisions/domain_archivist_mechanism_mem_and_mem_dream_2026_10_11.md
-- I am deciding whether a reflect candidate deserves a record at all, or why the archivist dropped one -> architecture/decisions/domain_archivist_write_threshold_2026_10_19.md
-- I am an archivist about to write a record whose topic belongs to a nested, sibling or other project area. -> architecture/decisions/domain_archivist_writes_home_and_ancestors_only_2026_10_23.md
-- You rely on "is this area under git" (undo guard, doctor flag) and the area sits in a repo that ignores or does not track its docs/records. -> records/decisions/domain_area_is_versioned_only_if_records_are_tracked_2026_11_27.md
-- I am choosing the area of a record: agent or Claude Code behaviour, plugin design, generic coding know-how, or a project-specific topic. -> architecture/decisions/domain_area_model_agent_experience_at_root_plugin_design_in_plugin_area_stack_by_language_2026_11_27.md
-- You are comparing Fabrica with BMAD, spec-driven development or ADRs, or asking whether a choice changes the method or only storage. -> architecture/decisions/domain_bmad_vs_ai_mem_epistemology_2026_09_25.md
-- I look for collection mode, mem-view or where cue normalisation lives after the cutover -> architecture/decisions/domain_chunk7_followups_dream_area_only_mem_view_gone_cue_helper_2026_10_13.md
-- You write a paste-able convention for another LLM harness (archivist, anchor-lint, [retro], Areas read) or touch reference/conventions.md. -> plugin/decisions/domain_convention_texts_for_other_llms_live_in_reference_conventions_and_point_do_not_copy_2026_11_28.md
-- Writing or rewriting a current doc that has to mention how the system used to work -> architecture/decisions/domain_current_docs_hold_history_in_one_upgrade_section_2026_10_12.md (superseded)
-- Writing or reviewing a current doc that touches a retired system, and about to flag or remove its history section -> architecture/decisions/domain_current_docs_may_carry_one_short_history_section_2026_10_12.md
-- I am about to look for the MCP server, daemon, Chroma/BM25 backend or mem-adr-sync export/import and wonder whether they still exist -> architecture/decisions/domain_cutover_removed_mcp_server_and_chroma_stack_2026_10_12.md
-- I am deciding which plugin an agent, skill or command belongs in, ai-mem or a team plugin -> architecture/decisions/domain_dev_team_own_plugin_ai_mem_ships_record_parts_2026_10_12.md
-- I learned something while the-coder, chunk planning or reviews ran and must choose between the workspace root and ai-architecture/dev-team. -> architecture/decisions/domain_dev_team_usage_knowledge_lives_in_workspace_root_2026_11_28.md
-- Scoring, ranking or mechanical counters are about to be introduced or changed in ai-mem -> architecture/decisions/domain_direction_judgment_over_scores_2026_09_20.md
-- You are cleaning up the "ai-mem@" or "ai-mem:reflect" literals in doctor.py or reflect_reminder.py. -> plugin/decisions/domain_doctor_and_reflect_reminder_accept_old_ai_mem_names_2026_10_31.md
-- You are extending mem doctor, or wondering how a skipped reflect or forgotten experiment/handoff gets noticed. -> plugin/decisions/domain_doctor_docs_and_not_concluded_sections_detect_skipped_reflect_2026_11_15.md
-- You are making mem doctor Wiring flag teams without handoff-protocol and a tool-installed skill like graphify keeps showing up as a miss. -> architecture/decisions/domain_doctor_lists_external_skills_apart_2026_10_23.md
-- Wondering why mem doctor flags or misses a doc as describing a retired system -> architecture/decisions/domain_doctor_retired_system_check_is_keyword_heuristic_2026_10_12.md (superseded)
-- I notice a current doc naming ChromaDB, MCP server, BM25 or daemon, or want to extend the doctor's retired-system check. -> architecture/decisions/domain_doctor_retired_system_check_is_retired_migration_is_tagged_2026_11_02.md
-- You are deciding where a piece of content (result, hypothesis, raw data, plan, handoff note) belongs, or how long it lives. -> workflow/decisions/domain_documentation_map_one_place_one_lifecycle_per_kind_of_content_2026_11_15.md
-- I want mem-dream to write links, supersedes or deletes itself instead of only proposing them -> workflow/decisions/domain_dream_proposes_never_applies_2026_10_13.md
+- Someone worries the archivist changes the records without the human seeing it. -> integration/decisions/domain_archivist_integration_visible_to_navigator_2026_10_15.md
+- You are the archivist about to count confirms for the third-time rule and one confirms edge does not really bear its target out. -> integration/decisions/domain_archivist_may_retype_weak_confirms_2026_10_23.md
+- when you need to know which tools the archivist writes and normalises records with -> integration/decisions/domain_archivist_mechanism_mem_and_mem_dream_2026_10_11.md
+- I am deciding whether a reflect candidate deserves a record at all, or why the archivist dropped one -> integration/decisions/domain_archivist_write_threshold_2026_10_19.md
+- I am an archivist about to write a record whose topic belongs to a nested, sibling or other project area. -> integration/decisions/domain_archivist_writes_home_and_ancestors_only_2026_10_23.md
+- You rely on "is this area under git" (undo guard, doctor flag) and the area sits in a repo that ignores or does not track its docs/records. -> record-model/decisions/domain_area_is_versioned_only_if_records_are_tracked_2026_11_27.md
+- I am choosing the area of a record: agent or Claude Code behaviour, plugin design, generic coding know-how, or a project-specific topic. -> record-model/decisions/domain_area_model_agent_experience_at_root_plugin_design_in_plugin_area_stack_by_language_2026_11_27.md
+- You are comparing Fabrica with BMAD, spec-driven development or ADRs, or asking whether a choice changes the method or only storage. -> identity/decisions/domain_bmad_vs_ai_mem_epistemology_2026_09_25.md
+- I look for collection mode, mem-view or where cue normalisation lives after the cutover -> integration/decisions/domain_chunk7_followups_dream_area_only_mem_view_gone_cue_helper_2026_10_13.md
+- You write a paste-able convention for another LLM harness (archivist, anchor-lint, [retro], Areas read) or touch reference/conventions.md. -> distribution/decisions/domain_convention_texts_for_other_llms_live_in_reference_conventions_and_point_do_not_copy_2026_11_28.md
+- Writing or rewriting a current doc that has to mention how the system used to work -> upkeep/decisions/domain_current_docs_hold_history_in_one_upgrade_section_2026_10_12.md (superseded)
+- Writing or reviewing a current doc that touches a retired system, and about to flag or remove its history section -> upkeep/decisions/domain_current_docs_may_carry_one_short_history_section_2026_10_12.md
+- I am about to look for the MCP server, daemon, Chroma/BM25 backend or mem-adr-sync export/import and wonder whether they still exist -> distribution/decisions/domain_cutover_removed_mcp_server_and_chroma_stack_2026_10_12.md
+- I am deciding which plugin an agent, skill or command belongs in, ai-mem or a team plugin -> distribution/decisions/domain_dev_team_own_plugin_ai_mem_ships_record_parts_2026_10_12.md
+- I learned something while the-coder, chunk planning or reviews ran and must choose between the workspace root and ai-architecture/dev-team. -> record-model/decisions/domain_dev_team_usage_knowledge_lives_in_workspace_root_2026_11_28.md
+- Scoring, ranking or mechanical counters are about to be introduced or changed in ai-mem -> recall/decisions/domain_direction_judgment_over_scores_2026_09_20.md
+- You are cleaning up the "ai-mem@" or "ai-mem:reflect" literals in doctor.py or reflect_reminder.py. -> distribution/decisions/domain_doctor_and_reflect_reminder_accept_old_ai_mem_names_2026_10_31.md
+- You are extending mem doctor, or wondering how a skipped reflect or forgotten experiment/handoff gets noticed. -> upkeep/decisions/domain_doctor_docs_and_not_concluded_sections_detect_skipped_reflect_2026_11_15.md
+- You are making mem doctor Wiring flag teams without handoff-protocol and a tool-installed skill like graphify keeps showing up as a miss. -> upkeep/decisions/domain_doctor_lists_external_skills_apart_2026_10_23.md
+- Wondering why mem doctor flags or misses a doc as describing a retired system -> upkeep/decisions/domain_doctor_retired_system_check_is_keyword_heuristic_2026_10_12.md (superseded)
+- I notice a current doc naming ChromaDB, MCP server, BM25 or daemon, or want to extend the doctor's retired-system check. -> upkeep/decisions/domain_doctor_retired_system_check_is_retired_migration_is_tagged_2026_11_02.md
+- You are deciding where a piece of content (result, hypothesis, raw data, plan, handoff note) belongs, or how long it lives. -> upkeep/decisions/domain_documentation_map_one_place_one_lifecycle_per_kind_of_content_2026_11_15.md
+- I want mem-dream to write links, supersedes or deletes itself instead of only proposing them -> integration/decisions/domain_dream_proposes_never_applies_2026_10_13.md
 - You are building or running an eval where the tested agent could read the answer key (questions, gold ids, earlier streams, plan copies). -> evaluation/decisions/domain_eval_arms_run_in_neutral_cwd_with_deny_rules_and_invalid_check_2026_11_28.md
 - I am writing or changing an eval or check that needs a realistic team, agent or config as fixture. -> evaluation/decisions/domain_evals_ship_own_fixtures_read_nothing_from_user_home_2026_11_23.md
-- You are about to write hypotheses, runs or results of a debugging or driver investigation into a handoff. -> workflow/decisions/domain_experiments_live_in_docs_experiments_slug_readme_2026_11_15.md
-- I am about to verify or wait for the external installation's migration, or find a todo that still carries that check. -> architecture/decisions/domain_external_installation_check_dropped_tag_is_the_path_2026_11_27.md
-- I am about to save a note, preference or lesson and must pick between auto-memory, a record or CLAUDE.md. -> architecture/decisions/domain_fabrica_is_contextual_memory_beside_auto_memory_nothing_lives_in_two_2026_11_27.md
-- You are positioning Fabrica against Scrum, BMAD or Lean, or writing its public introduction. -> architecture/decisions/domain_fabrica_kinship_with_kaizen_2026_10_14.md
-- I am deciding whether knowledge belongs to the method, to the tool ai-mem, or to the user environment it is used in -> architecture/decisions/domain_fabrica_method_ai_mem_build_user_environment_use_2026_10_13.md
-- You are asked whether the name Fabrica collides with something, or want to publish a pip package named fabrica. -> architecture/decisions/domain_fabrica_name_collision_checked_2026_10_15.md
-- You are writing or restructuring Fabrica documentation, or explaining how Fabrica relates to Scrum, BMAD or another method. -> architecture/decisions/domain_fabrica_practice_not_process_pattern_language_2026_10_14.md
-- Someone explains where an agent's growing competence comes from, or proposes putting it into a model, ranker or per-agent profile. -> architecture/decisions/domain_fabrica_seniority_from_the_record_2026_10_14.md
-- You are about to edit FOCUS.md, or wondering why a FOCUS.md write was denied. -> plugin/decisions/domain_focus_change_requires_reflect_hook_denies_focus_write_2026_11_15.md (superseded)
-- You change focus_gate, or wonder why a second FOCUS.md write in a session gets no reminder after one reflect. -> plugin/decisions/domain_focus_gate_reminds_after_write_marker_never_consumed_2026_11_28.md
-- You are about to edit FOCUS.md, touch focus_gate, or wonder why a FOCUS.md write is no longer denied without a reflect. -> plugin/decisions/domain_focus_gate_reminds_instead_of_denying_2026_11_28.md
-- You wonder why the framework is called Fabrica, or what ai-mem is in relation to it. -> architecture/decisions/domain_framework_named_fabrica_2026_10_10.md
-- I coin a new term, or notice two sessions using one word differently -> architecture/decisions/domain_glossary_is_state_per_area_2026_10_19.md
-- A skill or team writes docs/handoff-<date>.md with its own headings and lint_after_write reports handoff-shape. -> workflow/decisions/domain_handoff_form_is_owned_by_documentation_map_producers_fit_inside_2026_11_29.md
-- You are writing or extending a handoff during work, or a handoff has grown long with updates and run tables. -> workflow/decisions/domain_handoff_has_four_sections_work_goes_into_experiment_or_plan_2026_11_15.md
-- I am writing a handoff or FOCUS.md at the end of a session -> workflow/decisions/domain_handoff_points_instead_of_copying_2026_10_19.md
-- I am about to file a handoff, a plan or other steering document under docs/sources/, or to cite a closed handoff as evidence. -> records/decisions/domain_handoffs_and_plans_are_never_sources_2026_11_15.md
-- I am deciding whether a docs/handoff-*.md goes into the public repo, or someone cites handoffs as local-only -> records/decisions/domain_handoffs_may_be_published_pseudonymised_after_review_2026_11_01.md (superseded)
-- You are writing a record whose evidence lives in a handoff, or closing or deleting a handoff. -> workflow/decisions/domain_handoffs_point_to_records_never_back_closed_and_deleted_2026_11_05.md
-- I am deciding what of the lodge book goes public, or someone proposes committing a docs/handoff-*.md -> records/decisions/domain_handoffs_stay_local_records_and_sources_public_2026_11_01.md (superseded)
-- I am writing or checking the handoff-protocol hook-in line in a team file -> plugin/decisions/domain_hook_in_line_canonical_form_is_namespaced_2026_10_12.md
-- You are about to add, keep or remove a hook, or doubt whether a reminding hook needs evidence that agents skipped the step. -> architecture/decisions/domain_hooks_are_automatic_reminders_only_blocking_hooks_need_observed_failure_2026_11_28.md
-- You want to show outsiders why Fabrica is the way it is, or add a chain worth showing. -> architecture/decisions/domain_how_fabrica_built_itself_is_the_curated_entry_2026_11_01.md
-- I am deciding whether a file in scripts/ or docs/ stays public or local, and was going to decide it by file name or rule. -> records/decisions/domain_internal_material_judged_by_content_and_references_2026_10_31.md
-- I am placing a record that documents internals or private history, and the target area has or will have a public remote -> architecture/decisions/domain_internal_records_stay_out_of_public_areas_2026_10_12.md
-- I am about to remove migration, upgrade or cleanup code while other installations that auto-update from main may still lag behind. -> architecture/decisions/domain_last_upgrade_path_version_is_tagged_and_named_in_readme_2026_10_31.md
-- I am changing the librarian answer format, code that parses its first line, or I want to bring back a degraded status. -> plugin/decisions/domain_librarian_answer_starts_with_areas_read_line_degraded_dropped_2026_11_27.md
-- I am changing the librarian's answer format or code that parses its first line (status, areas read). -> plugin/decisions/domain_librarian_answer_starts_with_machine_checkable_status_line_2026_11_27.md (superseded)
-- I am editing the librarian answer shape, or code or a skill that parses its answer lines. -> plugin/decisions/domain_librarian_answers_show_filtering_considered_not_used_line_and_marked_inference_2026_11_28.md
-- I am deciding which librarian answers count as degraded, e.g. when asked about code, CLAUDE.md or a doctor report. -> plugin/decisions/domain_librarian_degraded_covers_only_its_own_read_scope_2026_11_27.md (superseded)
-- I am answering a question for an area, or deciding which areas the librarian reads, or tempted to add a workspace-wide record catalogue. -> architecture/decisions/domain_librarian_reads_whole_ancestor_chain_not_siblings_2026_11_28.md
-- I am about to push records, an index or cue lines into SessionStart (or other always-loaded context) instead of a pointer to the librarian -> architecture/decisions/domain_librarian_replaces_experience_index_2026_10_04.md
-- I am changing the SubagentStop librarian_status hook or adding a hook that checks a subagent answer. -> plugin/decisions/domain_librarian_status_hook_blocks_once_on_missing_line_never_on_degraded_2026_11_27.md
-- I am writing a skill or agent step that reacts to the librarian answer, or the librarian answer has no Areas read line or the wrong area. -> plugin/decisions/domain_librarian_status_reaction_rule_lives_once_in_handoff_protocol_2026_11_27.md
-- I wonder whether to replace librarian calls with direct reading, or whether the librarian is optional in Fabrica. -> architecture/decisions/domain_librarian_stays_core_reading_procedure_is_fallback_for_llms_without_subagents_2026_11_28.md
-- I am writing a code comment, build file or package source and want to point at a doc, or I am moving a doc that code mentions. -> workflow/decisions/domain_links_between_code_and_docs_go_from_docs_to_code_2026_11_05.md
-- You are changing what lint_after_write blocks, or a project cannot edit its old records after a plugin update. -> plugin/decisions/domain_lint_after_write_treats_migration_findings_as_a_hint_2026_11_15.md
-- Proposing a cloud service, a pretrained embedding model or hand-labelled data for ai-mem -> general/decisions/domain_local_adaptive_learning_from_behavior_2026_10_04.md
-- You are moving or closing a doc that records cite, in tidy or as the archivist, and need every citation of it. -> records/decisions/domain_mem_cites_lists_and_repoints_path_citations_instead_of_grep_2026_11_23.md
-- You are extending a mem command that rewrites records in several areas, or wonder why cites --moved-to left citations unrewritten. -> records/decisions/domain_mem_cites_moved_to_writes_only_home_and_ancestors_in_versioned_areas_2026_11_23.md
-- You are repointing or checking record evidence after docs moved and meet a citation like <sha>:docs/handoff-x.md. -> records/decisions/domain_mem_cites_pinned_citation_sha_colon_path_is_never_repointed_2026_11_23.md
-- I am closing a todo or deleting a record that other records point to -> records/decisions/domain_mem_delete_names_dangling_edges_2026_10_13.md
-- You are about to rename or move an area or repo folder and its records hold edges and text references to it. -> records/decisions/domain_mem_move_area_renames_with_references_rename_first_2026_11_01.md
-- You want a record to point at a docs/sources slug with mem link, or to list sources with mem find. -> records/decisions/domain_mem_source_sets_status_and_link_find_reach_sources_2026_11_01.md
-- I need to remove an edge, undo a supersede, or clear a dangling edge after a todo is closed -> records/decisions/domain_mem_unlink_removes_edges_2026_10_13.md
-- I want to note a next step, a todo or a "won't do", or wonder where open work is listed. -> workflow/decisions/domain_next_steps_live_in_focus_and_backlog_todo_records_retired_2026_11_02.md
-- Someone proposes a hook that greps records for a list of risky tool names to solve the recall moment. -> architecture/decisions/domain_no_hardcoded_keyword_pretool_hook_recall_moment_open_2026_10_23.md
-- You orchestrate a multi-chunk run and consider handing record candidates to the archivist or running reflect before the run ends. -> workflow/decisions/domain_orchestrated_run_one_reflect_after_final_review_no_archivist_handover_before_2026_12_05.md
-- An idea is rejected or comes up again, and I wonder whether to keep a won't-do note. -> workflow/decisions/domain_out_of_scope_is_not_a_backlog_section_2026_11_02.md
+- You are about to write hypotheses, runs or results of a debugging or driver investigation into a handoff. -> upkeep/decisions/domain_experiments_live_in_docs_experiments_slug_readme_2026_11_15.md
+- I am about to verify or wait for the external installation's migration, or find a todo that still carries that check. -> distribution/decisions/domain_external_installation_check_dropped_tag_is_the_path_2026_11_27.md
+- I am about to save a note, preference or lesson and must pick between auto-memory, a record or CLAUDE.md. -> identity/decisions/domain_fabrica_is_contextual_memory_beside_auto_memory_nothing_lives_in_two_2026_11_27.md
+- You are positioning Fabrica against Scrum, BMAD or Lean, or writing its public introduction. -> identity/decisions/domain_fabrica_kinship_with_kaizen_2026_10_14.md
+- I am deciding whether knowledge belongs to the method, to the tool ai-mem, or to the user environment it is used in -> identity/decisions/domain_fabrica_method_ai_mem_build_user_environment_use_2026_10_13.md
+- You are asked whether the name Fabrica collides with something, or want to publish a pip package named fabrica. -> identity/decisions/domain_fabrica_name_collision_checked_2026_10_15.md
+- You are writing or restructuring Fabrica documentation, or explaining how Fabrica relates to Scrum, BMAD or another method. -> identity/decisions/domain_fabrica_practice_not_process_pattern_language_2026_10_14.md
+- Someone explains where an agent's growing competence comes from, or proposes putting it into a model, ranker or per-agent profile. -> identity/decisions/domain_fabrica_seniority_from_the_record_2026_10_14.md
+- You are about to edit FOCUS.md, or wondering why a FOCUS.md write was denied. -> handoff/decisions/domain_focus_change_requires_reflect_hook_denies_focus_write_2026_11_15.md (superseded)
+- You change focus_gate, or wonder why a second FOCUS.md write in a session gets no reminder after one reflect. -> handoff/decisions/domain_focus_gate_reminds_after_write_marker_never_consumed_2026_11_28.md
+- You are about to edit FOCUS.md, touch focus_gate, or wonder why a FOCUS.md write is no longer denied without a reflect. -> handoff/decisions/domain_focus_gate_reminds_instead_of_denying_2026_11_28.md
+- You wonder why the framework is called Fabrica, or what ai-mem is in relation to it. -> identity/decisions/domain_framework_named_fabrica_2026_10_10.md
+- I coin a new term, or notice two sessions using one word differently -> upkeep/decisions/domain_glossary_is_state_per_area_2026_10_19.md
+- A skill or team writes docs/handoff-<date>.md with its own headings and lint_after_write reports handoff-shape. -> handoff/decisions/domain_handoff_form_is_owned_by_documentation_map_producers_fit_inside_2026_11_29.md
+- You are writing or extending a handoff during work, or a handoff has grown long with updates and run tables. -> handoff/decisions/domain_handoff_has_four_sections_work_goes_into_experiment_or_plan_2026_11_15.md
+- I am writing a handoff or FOCUS.md at the end of a session -> handoff/decisions/domain_handoff_points_instead_of_copying_2026_10_19.md
+- I am about to file a handoff, a plan or other steering document under docs/sources/, or to cite a closed handoff as evidence. -> record-model/decisions/domain_handoffs_and_plans_are_never_sources_2026_11_15.md
+- I am deciding whether a docs/handoff-*.md goes into the public repo, or someone cites handoffs as local-only -> publication/decisions/domain_handoffs_may_be_published_pseudonymised_after_review_2026_11_01.md (superseded)
+- You are writing a record whose evidence lives in a handoff, or closing or deleting a handoff. -> handoff/decisions/domain_handoffs_point_to_records_never_back_closed_and_deleted_2026_11_05.md
+- I am deciding what of the lodge book goes public, or someone proposes committing a docs/handoff-*.md -> publication/decisions/domain_handoffs_stay_local_records_and_sources_public_2026_11_01.md (superseded)
+- I am writing or checking the handoff-protocol hook-in line in a team file -> handoff/decisions/domain_hook_in_line_canonical_form_is_namespaced_2026_10_12.md
+- You are about to add, keep or remove a hook, or doubt whether a reminding hook needs evidence that agents skipped the step. -> handoff/decisions/domain_hooks_are_automatic_reminders_only_blocking_hooks_need_observed_failure_2026_11_28.md
+- You want to show outsiders why Fabrica is the way it is, or add a chain worth showing. -> publication/decisions/domain_how_fabrica_built_itself_is_the_curated_entry_2026_11_01.md
+- I am deciding whether a file in scripts/ or docs/ stays public or local, and was going to decide it by file name or rule. -> publication/decisions/domain_internal_material_judged_by_content_and_references_2026_10_31.md
+- I am placing a record that documents internals or private history, and the target area has or will have a public remote -> publication/decisions/domain_internal_records_stay_out_of_public_areas_2026_10_12.md
+- I am about to remove migration, upgrade or cleanup code while other installations that auto-update from main may still lag behind. -> distribution/decisions/domain_last_upgrade_path_version_is_tagged_and_named_in_readme_2026_10_31.md
+- I am changing the librarian answer format, code that parses its first line, or I want to bring back a degraded status. -> recall/decisions/domain_librarian_answer_starts_with_areas_read_line_degraded_dropped_2026_11_27.md
+- I am changing the librarian's answer format or code that parses its first line (status, areas read). -> recall/decisions/domain_librarian_answer_starts_with_machine_checkable_status_line_2026_11_27.md (superseded)
+- I am editing the librarian answer shape, or code or a skill that parses its answer lines. -> recall/decisions/domain_librarian_answers_show_filtering_considered_not_used_line_and_marked_inference_2026_11_28.md
+- I am deciding which librarian answers count as degraded, e.g. when asked about code, CLAUDE.md or a doctor report. -> recall/decisions/domain_librarian_degraded_covers_only_its_own_read_scope_2026_11_27.md (superseded)
+- You write or shorten the prompt of an agent on a small model, or it skips a step that its instructions name. -> recall/decisions/domain_librarian_must_steps_stand_in_the_opening_concrete_with_example_paths_2026_12_26.md
+- I am answering a question for an area, or deciding which areas the librarian reads, or tempted to add a workspace-wide record catalogue. -> recall/decisions/domain_librarian_reads_whole_ancestor_chain_not_siblings_2026_11_28.md
+- I am about to push records, an index or cue lines into SessionStart (or other always-loaded context) instead of a pointer to the librarian -> recall/decisions/domain_librarian_replaces_experience_index_2026_10_04.md
+- I am changing the SubagentStop librarian_status hook or adding a hook that checks a subagent answer. -> recall/decisions/domain_librarian_status_hook_blocks_once_on_missing_line_never_on_degraded_2026_11_27.md
+- I am writing a skill or agent step that reacts to the librarian answer, or the librarian answer has no Areas read line or the wrong area. -> recall/decisions/domain_librarian_status_reaction_rule_lives_once_in_handoff_protocol_2026_11_27.md
+- I wonder whether to replace librarian calls with direct reading, or whether the librarian is optional in Fabrica. -> recall/decisions/domain_librarian_stays_core_reading_procedure_is_fallback_for_llms_without_subagents_2026_11_28.md
+- I am writing a code comment, build file or package source and want to point at a doc, or I am moving a doc that code mentions. -> upkeep/decisions/domain_links_between_code_and_docs_go_from_docs_to_code_2026_11_05.md
+- You are changing what lint_after_write blocks, or a project cannot edit its old records after a plugin update. -> upkeep/decisions/domain_lint_after_write_treats_migration_findings_as_a_hint_2026_11_15.md
+- Proposing a cloud service, a pretrained embedding model or hand-labelled data for ai-mem -> recall/decisions/domain_local_adaptive_learning_from_behavior_2026_10_04.md
+- You are moving or closing a doc that records cite, in tidy or as the archivist, and need every citation of it. -> upkeep/decisions/domain_mem_cites_lists_and_repoints_path_citations_instead_of_grep_2026_11_23.md
+- You are extending a mem command that rewrites records in several areas, or wonder why cites --moved-to left citations unrewritten. -> upkeep/decisions/domain_mem_cites_moved_to_writes_only_home_and_ancestors_in_versioned_areas_2026_11_23.md
+- You are repointing or checking record evidence after docs moved and meet a citation like <sha>:docs/handoff-x.md. -> upkeep/decisions/domain_mem_cites_pinned_citation_sha_colon_path_is_never_repointed_2026_11_23.md
+- I am closing a todo or deleting a record that other records point to -> upkeep/decisions/domain_mem_delete_names_dangling_edges_2026_10_13.md
+- You are about to rename or move an area or repo folder and its records hold edges and text references to it. -> upkeep/decisions/domain_mem_move_area_renames_with_references_rename_first_2026_11_01.md
+- You want a record to point at a docs/sources slug with mem link, or to list sources with mem find. -> record-model/decisions/domain_mem_source_sets_status_and_link_find_reach_sources_2026_11_01.md
+- I need to remove an edge, undo a supersede, or clear a dangling edge after a todo is closed -> record-model/decisions/domain_mem_unlink_removes_edges_2026_10_13.md
+- I want to note a next step, a todo or a "won't do", or wonder where open work is listed. -> handoff/decisions/domain_next_steps_live_in_focus_and_backlog_todo_records_retired_2026_11_02.md
+- Someone proposes a hook that greps records for a list of risky tool names to solve the recall moment. -> recall/decisions/domain_no_hardcoded_keyword_pretool_hook_recall_moment_open_2026_10_23.md
+- You orchestrate a multi-chunk run and consider handing record candidates to the archivist or running reflect before the run ends. -> handoff/decisions/domain_orchestrated_run_one_reflect_after_final_review_no_archivist_handover_before_2026_12_05.md
+- An idea is rejected or comes up again, and I wonder whether to keep a won't-do note. -> handoff/decisions/domain_out_of_scope_is_not_a_backlog_section_2026_11_02.md
 - You are scoring a comparison of two reading paths (librarian vs plain reading) or reaching for score.py's baseline rule. -> evaluation/decisions/domain_plain_path_eval_scores_gold_id_rule_next_to_baseline_rule_2026_11_28.md
 - You are tidying docs/ and tempted to move docs/plan_seniority_measurement.md to sources or add frontmatter. -> evaluation/decisions/domain_plan_seniority_measurement_stays_loose_in_docs_2026_11_01.md
-- You are starting larger multi-chunk work, or deciding where plan progress lives. -> workflow/decisions/domain_plans_are_files_brief_and_chunks_deleted_when_done_2026_11_15.md
-- I want to deduplicate PLUGIN_HOOK_EVENTS in install/uninstall against hooks/hooks.json -> plugin/decisions/domain_plugin_hook_events_fixed_list_not_derived_from_hooks_json_2026_10_13.md (superseded)
-- You are shipping a plugin change, or wonder why another session still acts the old way, or want to symlink the clone. -> plugin/decisions/domain_plugin_loads_from_a_clone_pull_is_the_release_step_2026_11_05.md
-- You wonder why the plugin is called fabrica while the code says ai_mem and mem, or want to rename the Python package or CLI. -> architecture/decisions/domain_plugin_renamed_fabrica_package_and_cli_keep_names_2026_10_31.md
-- I am adding a path, name or fixture to records, sources or docs of the public repo and wonder how it must be written. -> records/decisions/domain_pseudonymisation_covers_the_whole_public_repo_2026_10_31.md
-- I am sharpening the README or announcing Fabrica publicly and tempted to word it as a success claim or tool launch. -> architecture/decisions/domain_public_face_experience_report_not_launch_2026_10_24.md
-- I am writing or moving a record into an area that is or will be public, or find German records there -> architecture/decisions/domain_public_records_are_written_in_english_2026_10_12.md
-- You are asked what is still needed to call the rebuild done, or you pick the next todo. -> architecture/decisions/domain_rebuild_closing_scoped_to_three_todos_2026_10_15.md (superseded)
-- You are asked what is still needed to call the rebuild done, or you pick the next todo. -> architecture/decisions/domain_rebuild_closing_scoped_to_two_todos_2026_10_15.md (superseded)
-- I am filling record_candidates in a [retro] block and have findings about mem doctor, hooks or the Fabrica wiring. -> plugin/decisions/domain_record_candidates_carry_project_knowledge_not_fabrica_setup_findings_2026_11_23.md
-- You are writing the evidence of a record candidate and reach for a commit sha, or are closing a plan or handoff before a push. -> records/decisions/domain_record_cites_no_unpushed_sha_as_evidence_file_or_test_instead_2026_12_05.md
-- You are about to change how record edges are stored (YAML list, Markdown links, paths) or wonder why edges are one-line JSON with ids. -> records/decisions/domain_record_edges_single_line_json_with_ids_2026_10_23.md (superseded)
-- You are reading old records that still say `area:` in frontmatter, or writing a reader or writer for the record format. -> records/decisions/domain_record_key_topic_replaces_area_2026_11_01.md
-- You are designing a reference between records, or wonder why records have no id line. -> records/decisions/domain_records_have_no_id_links_by_file_name_2026_11_05.md
-- I want to remove the ai-mem-records fallback from ai-mem code because the user's own ai-mem-records is gone. -> architecture/decisions/domain_records_home_stays_for_migration_2026_10_13.md (superseded)
-- I am about to change ai-mem storage, retrieval or hooks, or introduce a new record type. -> records/decisions/domain_records_model_replaces_chroma_2026_10_04.md
-- I am an archivist or writer about to link, cite or mention a record, path, project or commit that lives in a sibling or lower project. -> architecture/decisions/domain_records_never_reference_another_project_2026_11_29.md
-- I am about to push records, docs/sources or eval material of ai-mem to a public remote -> records/decisions/domain_records_public_pseudonymised_internal_material_stays_local_2026_10_13.md
-- You are changing /fabrica:reflect questions, or deciding when the user reviews new records. -> workflow/decisions/domain_reflect_runs_by_itself_user_reviews_records_at_push_2026_11_15.md
-- You want to rename the local folder ai-mem to fabrica, or wonder why the repo name differs from folder and plugin name. -> architecture/decisions/domain_repo_renamed_fabrica_folder_and_plugin_stay_2026_10_15.md
-- You change retro_check, or ask who sees its reminder and why the parent model does not get it. -> plugin/decisions/domain_retro_check_reminder_is_user_visible_system_message_2026_11_28.md
-- You touch retro_check, or wonder why a subagent with a missing [retro] field is no longer blocked. -> plugin/decisions/domain_retro_check_reminds_instead_of_blocking_2026_11_28.md
-- I am changing which agents retro_check demands a [retro] block from, or the-coder is no longer checked after a plugin update -> plugin/decisions/domain_retro_default_roles_only_plugin_shipped_agents_2026_10_12.md
-- I am designing or changing how the anchor-lint agent checks a coder against its decisions and todos -> workflow/decisions/domain_review_is_skill_with_anchor_lint_agent_2026_10_12.md
-- I am building a skill or agent that proposes edits to user-owned config files such as CLAUDE.md -> plugin/decisions/domain_setup_applies_claude_md_changes_only_on_approval_2026_10_12.md
+- You are starting larger multi-chunk work, or deciding where plan progress lives. -> handoff/decisions/domain_plans_are_files_brief_and_chunks_deleted_when_done_2026_11_15.md
+- I want to deduplicate PLUGIN_HOOK_EVENTS in install/uninstall against hooks/hooks.json -> distribution/decisions/domain_plugin_hook_events_fixed_list_not_derived_from_hooks_json_2026_10_13.md (superseded)
+- You are shipping a plugin change, or wonder why another session still acts the old way, or want to symlink the clone. -> distribution/decisions/domain_plugin_loads_from_a_clone_pull_is_the_release_step_2026_11_05.md
+- You wonder why the plugin is called fabrica while the code says ai_mem and mem, or want to rename the Python package or CLI. -> distribution/decisions/domain_plugin_renamed_fabrica_package_and_cli_keep_names_2026_10_31.md
+- I am adding a path, name or fixture to records, sources or docs of the public repo and wonder how it must be written. -> publication/decisions/domain_pseudonymisation_covers_the_whole_public_repo_2026_10_31.md
+- I am sharpening the README or announcing Fabrica publicly and tempted to word it as a success claim or tool launch. -> publication/decisions/domain_public_face_experience_report_not_launch_2026_10_24.md
+- I am writing or moving a record into an area that is or will be public, or find German records there -> publication/decisions/domain_public_records_are_written_in_english_2026_10_12.md
+- You are asked what is still needed to call the rebuild done, or you pick the next todo. -> development/decisions/domain_rebuild_closing_scoped_to_three_todos_2026_10_15.md (superseded)
+- You are asked what is still needed to call the rebuild done, or you pick the next todo. -> development/decisions/domain_rebuild_closing_scoped_to_two_todos_2026_10_15.md (superseded)
+- I am filling record_candidates in a [retro] block and have findings about mem doctor, hooks or the Fabrica wiring. -> integration/decisions/domain_record_candidates_carry_project_knowledge_not_fabrica_setup_findings_2026_11_23.md
+- You are writing the evidence of a record candidate and reach for a commit sha, or are closing a plan or handoff before a push. -> record-model/decisions/domain_record_cites_no_unpushed_sha_as_evidence_file_or_test_instead_2026_12_05.md
+- You are about to change how record edges are stored (YAML list, Markdown links, paths) or wonder why edges are one-line JSON with ids. -> record-model/decisions/domain_record_edges_single_line_json_with_ids_2026_10_23.md (superseded)
+- You are reading old records that still say `area:` in frontmatter, or writing a reader or writer for the record format. -> record-model/decisions/domain_record_key_topic_replaces_area_2026_11_01.md
+- You are choosing the topic folder for a record, or knowledge seems to belong in several topics. -> record-model/decisions/domain_record_topics_are_capabilities_one_owner_per_record_2026_12_26.md
+- You are designing a reference between records, or wonder why records have no id line. -> record-model/decisions/domain_records_have_no_id_links_by_file_name_2026_11_05.md
+- I want to remove the ai-mem-records fallback from ai-mem code because the user's own ai-mem-records is gone. -> record-model/decisions/domain_records_home_stays_for_migration_2026_10_13.md (superseded)
+- I am about to change ai-mem storage, retrieval or hooks, or introduce a new record type. -> record-model/decisions/domain_records_model_replaces_chroma_2026_10_04.md
+- I am an archivist or writer about to link, cite or mention a record, path, project or commit that lives in a sibling or lower project. -> record-model/decisions/domain_records_never_reference_another_project_2026_11_29.md
+- I am about to push records, docs/sources or eval material of ai-mem to a public remote -> publication/decisions/domain_records_public_pseudonymised_internal_material_stays_local_2026_10_13.md
+- You are changing /fabrica:reflect questions, or deciding when the user reviews new records. -> handoff/decisions/domain_reflect_runs_by_itself_user_reviews_records_at_push_2026_11_15.md
+- You want to rename the local folder ai-mem to fabrica, or wonder why the repo name differs from folder and plugin name. -> distribution/decisions/domain_repo_renamed_fabrica_folder_and_plugin_stay_2026_10_15.md
+- You change retro_check, or ask who sees its reminder and why the parent model does not get it. -> handoff/decisions/domain_retro_check_reminder_is_user_visible_system_message_2026_11_28.md
+- You touch retro_check, or wonder why a subagent with a missing [retro] field is no longer blocked. -> handoff/decisions/domain_retro_check_reminds_instead_of_blocking_2026_11_28.md
+- I am changing which agents retro_check demands a [retro] block from, or the-coder is no longer checked after a plugin update -> handoff/decisions/domain_retro_default_roles_only_plugin_shipped_agents_2026_10_12.md
+- I am designing or changing how the anchor-lint agent checks a coder against its decisions and todos -> handoff/decisions/domain_review_is_skill_with_anchor_lint_agent_2026_10_12.md
+- I am building a skill or agent that proposes edits to user-owned config files such as CLAUDE.md -> distribution/decisions/domain_setup_applies_claude_md_changes_only_on_approval_2026_10_12.md
 - I am changing how the setup eval counts runs, or a run had a librarian permission denial or no areas line. -> evaluation/decisions/domain_setup_eval_degraded_librarian_run_is_invalid_not_rerun_2026_11_27.md
-- I am running /fabrica:setup in a new subproject that has no docs/records yet and must choose the routing line -> plugin/decisions/domain_setup_gives_new_project_its_own_area_not_ancestor_2026_11_23.md
-- Someone asks how a new project gets its first records now that /mem-init is gone -> plugin/decisions/domain_setup_seeds_nothing_first_records_come_from_work_2026_10_12.md
-- You are changing /fabrica:setup, or updating a project whose plugin version or state is unknown. -> workflow/decisions/domain_setup_updates_by_detected_state_no_version_stamp_2026_11_15.md
-- Deciding whether a file in docs/sources/ may be marked processed -> architecture/decisions/domain_source_status_unprocessed_or_processed_2026_10_12.md (superseded)
-- I am about to write or commit a docs/sources file, or to keep one gitignored until the user has reviewed it. -> records/decisions/domain_sources_are_written_pseudonymised_no_review_gate_2026_11_15.md
-- You are deciding how to track whether a source was worked through, or someone proposes a status or flag on evidence files. -> records/decisions/domain_sources_have_no_status_queue_is_derived_2026_11_09.md
-- I am setting up an area that must not depend on its parent or siblings, or wonder why lint flags an upward link. -> architecture/decisions/domain_standalone_area_marker_file_2026_11_29.md
-- You are changing /fabrica:tidy, or deciding who judges where a handoff or loose doc part belongs. -> workflow/decisions/domain_tidy_is_map_driven_triage_judgment_stays_with_the_session_2026_11_15.md
-- You are changing tidy's or the archivist's rules on who writes records, or repointing citations after a doc moved. -> workflow/decisions/domain_tidy_may_repoint_whole_moves_with_mem_cites_everything_else_goes_to_archivist_2026_11_23.md
-- I am looking for step-by-step upgrade instructions or about to edit UPGRADING.md and its acceptance run. -> architecture/decisions/domain_upgrade_steps_live_in_the_named_tag_not_upgrading_md_2026_10_31.md
-- I am filling record_candidates in a [retro] block and wonder what belongs there -> plugin/decisions/domain_write_threshold_also_stated_in_handoff_protocol_2026_11_23.md
+- I am running /fabrica:setup in a new subproject that has no docs/records yet and must choose the routing line -> distribution/decisions/domain_setup_gives_new_project_its_own_area_not_ancestor_2026_11_23.md
+- Someone asks how a new project gets its first records now that /mem-init is gone -> distribution/decisions/domain_setup_seeds_nothing_first_records_come_from_work_2026_10_12.md
+- You are changing /fabrica:setup, or updating a project whose plugin version or state is unknown. -> distribution/decisions/domain_setup_updates_by_detected_state_no_version_stamp_2026_11_15.md
+- Deciding whether a file in docs/sources/ may be marked processed -> integration/decisions/domain_source_status_unprocessed_or_processed_2026_10_12.md (superseded)
+- I am about to write or commit a docs/sources file, or to keep one gitignored until the user has reviewed it. -> publication/decisions/domain_sources_are_written_pseudonymised_no_review_gate_2026_11_15.md
+- You are deciding how to track whether a source was worked through, or someone proposes a status or flag on evidence files. -> integration/decisions/domain_sources_have_no_status_queue_is_derived_2026_11_09.md
+- I am setting up an area that must not depend on its parent or siblings, or wonder why lint flags an upward link. -> record-model/decisions/domain_standalone_area_marker_file_2026_11_29.md
+- You are changing /fabrica:tidy, or deciding who judges where a handoff or loose doc part belongs. -> upkeep/decisions/domain_tidy_is_map_driven_triage_judgment_stays_with_the_session_2026_11_15.md
+- You are changing tidy's or the archivist's rules on who writes records, or repointing citations after a doc moved. -> upkeep/decisions/domain_tidy_may_repoint_whole_moves_with_mem_cites_everything_else_goes_to_archivist_2026_11_23.md
+- I am looking for step-by-step upgrade instructions or about to edit UPGRADING.md and its acceptance run. -> distribution/decisions/domain_upgrade_steps_live_in_the_named_tag_not_upgrading_md_2026_10_31.md
+- I am filling record_candidates in a [retro] block and wonder what belongs there -> integration/decisions/domain_write_threshold_also_stated_in_handoff_protocol_2026_11_23.md
 - I am about to claim that continuity or stored knowledge automatically saves tokens or gets used -> evaluation/learnings/eval_pull_gap_test_2026_09_20.md
 - I assume that having all records in the repo means the agent will read them. -> evaluation/learnings/eval_seniority_available_not_used_confirms_pull_gap_2026_10_18.md
 - Someone wants to promote pattern 9 (seniority lives in the record), cites it as proven, or proposes a v2 of the seniority measurement. -> evaluation/learnings/eval_seniority_main_run_result_2026_10_18.md
-- A session starts with "continue" and current_focus reports uncommitted or still-running work. -> workflow/learnings/feedback_current_focus_stale_after_limit_abort_2026_09_26.md
-- mem-dream aborts with "exit status 1", or a model alias or tag no longer resolves -> architecture/decisions/fix_dream_stale_model_id_and_swallowed_stderr_2026_09_12.md
-- The librarian is denied its navigation reference in a claude -p --plugin-dir eval run. -> plugin/learnings/learning_add_dir_plugin_reference_removes_librarian_nav_denial_in_claude_p_2026_11_27.md
+- A session starts with "continue" and current_focus reports uncommitted or still-running work. -> handoff/learnings/feedback_current_focus_stale_after_limit_abort_2026_09_26.md
+- mem-dream aborts with "exit status 1", or a model alias or tag no longer resolves -> integration/decisions/fix_dream_stale_model_id_and_swallowed_stderr_2026_09_12.md
+- The librarian is denied its navigation reference in a claude -p --plugin-dir eval run. -> evaluation/learnings/learning_add_dir_plugin_reference_removes_librarian_nav_denial_in_claude_p_2026_11_27.md
 - I am judging what a subagent said, or what was measured, from the calling agent's own assessment, without the transcript or the measurement. -> evaluation/learnings/learning_agent_selfreport_about_subagent_output_can_be_confabulated_2026_10_23.md
-- You are spawning agents with isolation worktree while local main is ahead of origin or has uncommitted files. -> workflow/learnings/learning_agent_worktree_isolation_branches_from_remote_default_not_head_2026_11_05.md
-- You are an archivist handed one candidate that cites a source and are tempted to close the whole source too. -> records/learnings/learning_archivist_closed_source_after_partial_read_2026_11_08.md
-- I rely on the archivist to find an existing record in another area before it drops or writes a candidate -> architecture/learnings/learning_archivist_searched_only_home_area_in_step_3_2026_11_23.md
-- I am moving or renaming an area folder (or the repo) and assume mem and its records keep working afterwards. -> records/learnings/learning_area_move_invalidates_relative_edges_and_editable_install_2026_10_23.md
-- I am asking the user to run an interactive script via a ! command in Claude Code -> plugin/learnings/learning_bang_commands_have_no_stdin_2026_10_12.md
-- I am judging whether the doctor retired-system check or a rollback-doc marker really enforces the docs rule -> architecture/learnings/learning_banner_label_and_paraphrase_pass_retired_check_2026_10_12.md
-- I am running an unattended claude -p agent in the Bash sandbox and it stops because git status shows a dirty tree -> plugin/learnings/learning_bash_sandbox_masks_protected_paths_in_cwd_2026_10_12.md
-- I am about to change records in bulk across areas or repos, especially with a script that bypasses the mem CLI. -> workflow/learnings/learning_bulk_change_bypassing_mem_needs_backup_first_2026_11_02.md
-- I want to change an agent's output format and consider only saying so in the call prompt. -> architecture/learnings/learning_call_prompt_does_not_beat_agent_template_2026_10_24.md
-- mem cites --moved-to finds nothing for a handoff citation that mem lint still flags as handoff-cited. -> records/learnings/learning_cites_plain_path_regex_took_sentence_full_stop_into_path_2026_11_29.md
-- I am writing a mechanical eval that grades the output of claude -p runs of a skill that spawns agents -> plugin/learnings/learning_claude_p_json_result_is_last_message_grade_stream_json_2026_10_12.md
-- I test a SubagentStop hook through claude -p --plugin-dir and see no hook event or systemMessage. -> plugin/learnings/learning_claude_p_plugin_dir_runs_showed_no_subagentstop_event_unconfirmed_2026_11_27.md
-- I am writing a script or step that rewrites a user config file such as ~/.claude.json -> plugin/learnings/learning_config_rewrite_keeps_file_mode_and_backs_up_once_2026_10_12.md
-- A decision is confirmed or made again, and the handoff or FOCUS.md were written before and may still list the rejected option. -> workflow/learnings/learning_decision_record_does_not_clear_rejected_option_from_state_docs_2026_12_02.md
-- I am deleting the test file of a module that a chunk removes, while some of its functions moved to another module. -> workflow/learnings/learning_deleting_a_removed_modules_test_file_loses_tests_of_moved_functions_2026_10_31.md
-- Reading the doctor Effect section to judge whether agents still report records_consulted and record_candidates -> architecture/learnings/learning_doctor_effect_retro_missing_signal_unreliable_2026_10_12.md
-- I am explaining why a plugin change is or is not visible in a running session, based on what I just saw -> plugin/learnings/learning_dont_infer_plugin_reload_rules_from_one_observation_2026_10_12.md
-- mem-dream aborts with only "exit status 1", or a model alias or tag no longer resolves -> architecture/learnings/learning_dream_failure_hid_cause_stale_model_tag_2026_09_12.md
-- I am testing code in a git worktree while the main checkout is pip-installed editable and a subprocess imports ai_mem -> workflow/learnings/learning_editable_install_python_i_resolves_main_checkout_not_worktree_2026_10_12.md
+- You are spawning agents with isolation worktree while local main is ahead of origin or has uncommitted files. -> development/learnings/learning_agent_worktree_isolation_branches_from_remote_default_not_head_2026_11_05.md
+- I am naming a new record, or asking how an agent that is not looking for past reasons can still come across one. -> recall/learnings/learning_agents_came_across_decisions_by_telling_file_names_2026_12_23.md
+- You are an archivist handed one candidate that cites a source and are tempted to close the whole source too. -> integration/learnings/learning_archivist_closed_source_after_partial_read_2026_11_08.md
+- I rely on the archivist to find an existing record in another area before it drops or writes a candidate -> integration/learnings/learning_archivist_searched_only_home_area_in_step_3_2026_11_23.md
+- I am moving or renaming an area folder (or the repo) and assume mem and its records keep working afterwards. -> upkeep/learnings/learning_area_move_invalidates_relative_edges_and_editable_install_2026_10_23.md
+- I am asking the user to run an interactive script via a ! command in Claude Code -> distribution/learnings/learning_bang_commands_have_no_stdin_2026_10_12.md
+- I am judging whether the doctor retired-system check or a rollback-doc marker really enforces the docs rule -> upkeep/learnings/learning_banner_label_and_paraphrase_pass_retired_check_2026_10_12.md
+- I am running an unattended claude -p agent in the Bash sandbox and it stops because git status shows a dirty tree -> development/learnings/learning_bash_sandbox_masks_protected_paths_in_cwd_2026_10_12.md
+- I am about to change records in bulk across areas or repos, especially with a script that bypasses the mem CLI. -> upkeep/learnings/learning_bulk_change_bypassing_mem_needs_backup_first_2026_11_02.md
+- I want to change an agent's output format and consider only saying so in the call prompt. -> integration/learnings/learning_call_prompt_does_not_beat_agent_template_2026_10_24.md
+- mem cites --moved-to finds nothing for a handoff citation that mem lint still flags as handoff-cited. -> upkeep/learnings/learning_cites_plain_path_regex_took_sentence_full_stop_into_path_2026_11_29.md
+- I am writing a mechanical eval that grades the output of claude -p runs of a skill that spawns agents -> evaluation/learnings/learning_claude_p_json_result_is_last_message_grade_stream_json_2026_10_12.md
+- I test a SubagentStop hook through claude -p --plugin-dir and see no hook event or systemMessage. -> evaluation/learnings/learning_claude_p_plugin_dir_runs_showed_no_subagentstop_event_unconfirmed_2026_11_27.md
+- I am writing a script or step that rewrites a user config file such as ~/.claude.json -> distribution/learnings/learning_config_rewrite_keeps_file_mode_and_backs_up_once_2026_10_12.md
+- A decision is confirmed or made again, and the handoff or FOCUS.md were written before and may still list the rejected option. -> handoff/learnings/learning_decision_record_does_not_clear_rejected_option_from_state_docs_2026_12_02.md
+- I am deleting the test file of a module that a chunk removes, while some of its functions moved to another module. -> development/learnings/learning_deleting_a_removed_modules_test_file_loses_tests_of_moved_functions_2026_10_31.md
+- Reading the doctor Effect section to judge whether agents still report records_consulted and record_candidates -> upkeep/learnings/learning_doctor_effect_retro_missing_signal_unreliable_2026_10_12.md
+- I am explaining why a plugin change is or is not visible in a running session, based on what I just saw -> distribution/learnings/learning_dont_infer_plugin_reload_rules_from_one_observation_2026_10_12.md
+- mem-dream aborts with only "exit status 1", or a model alias or tag no longer resolves -> integration/learnings/learning_dream_failure_hid_cause_stale_model_tag_2026_09_12.md
+- I am testing code in a git worktree while the main checkout is pip-installed editable and a subprocess imports ai_mem -> development/learnings/learning_editable_install_python_i_resolves_main_checkout_not_worktree_2026_10_12.md
 - You mine eval questions and gold ids from real sessions and wonder which paths the tested agent must be denied. -> evaluation/learnings/learning_eval_gold_leaks_through_agent_readable_corpus_itself_2026_11_28.md
 - I am relying on permission_denials in the setup eval result event to detect a denied read inside the librarian subagent. -> evaluation/learnings/learning_eval_permission_denials_of_librarian_subagent_unverified_2026_11_27.md
-- I am writing a rule about how Fabrica itself works that runs in other projects must obey -> plugin/learnings/learning_fabrica_method_rules_invisible_outside_fabrica_area_2026_11_23.md
-- I am judging whether recall works in the field, or whether a free CLAUDE.md rule is enough to make an agent ask the librarian. -> evaluation/learnings/learning_field_fixed_call_point_recalled_free_rule_skipped_2026_12_02.md
+- I am resuming or rerunning an agent eval that works in copies of a repo, or choosing where its run folders live. -> evaluation/learnings/learning_eval_resume_in_another_folder_changed_what_agents_saw_2026_12_23.md
+- I am writing a rule about how Fabrica itself works that runs in other projects must obey -> distribution/learnings/learning_fabrica_method_rules_invisible_outside_fabrica_area_2026_11_23.md
+- I am judging whether recall works in the field, or whether a free CLAUDE.md rule is enough to make an agent ask the librarian. -> recall/learnings/learning_field_fixed_call_point_recalled_free_rule_skipped_2026_12_02.md
 - I am judging how much the librarian helps compared with FOCUS.md and handoff files, or whether a failed attempt deserves its own record. -> evaluation/learnings/learning_field_use_handoff_files_helped_most_librarian_scope_2026_10_24.md
-- You are about to show a repo to outsiders and have only reviewed it from inside the authoring sessions. -> architecture/learnings/learning_first_visitor_review_found_what_authors_sessions_missed_2026_11_01.md
-- You want to update FOCUS.md after a reflect already ran in this session, or the focus gate denied a FOCUS.md Edit. -> plugin/learnings/learning_focus_gate_denies_second_focus_write_after_reflect_2026_11_22.md
-- I am renaming or moving a repo folder that has linked git worktrees under .claude/worktrees. -> workflow/learnings/learning_folder_rename_orphans_linked_worktrees_run_git_worktree_repair_2026_10_31.md
-- You find the 2026-05 friction note on cold start, ranker confidence and anti-pattern timing and wonder whether it still applies. -> records/learnings/learning_friction_note_2026_05_12_describes_retired_retrieval_system_2026_11_09.md
-- when writing an exists-check before overwriting a record file -> workflow/learnings/learning_get_by_ids_hides_unparsable_records_2026_10_10.md
-- Ids or names from tool input become file names, paths or glob patterns, or I am writing a review prompt. -> architecture/learnings/learning_glob_id_injection_missed_by_review_2026_10_04.md
-- I am removing or switching a storage backend and some code still checks for files of the old one -> plugin/learnings/learning_guard_on_old_backend_artefact_silenced_sessionstart_2026_10_12.md
-- I am judging whether a narrow model such as haiku can run the ai-mem:setup skill -> plugin/learnings/learning_haiku_can_run_setup_skill_mostly_eval_2026_10_12.md
-- I find records in an area that were written by hand and do not match the generated format -> architecture/learnings/learning_handwritten_records_drift_from_format_2026_10_10.md
-- You are rewriting or squashing history, or reviewing records before a push, and records cite commit hashes. -> records/learnings/learning_history_rewrite_orphans_commit_hashes_cited_in_records_2026_11_05.md
-- You want to claim the hooks raised retro quality or the doctor Effect numbers prove something about them. -> architecture/learnings/learning_hook_effect_never_measured_retro_fields_missing_2026_11_28.md
-- You test whether a fabrica hook fires in a claude -p --plugin-dir run, or a stream-json run shows no hook events. -> plugin/learnings/learning_include_hook_events_and_debug_hooks_show_hook_firing_in_claude_p_2026_11_28.md
-- Reviewing a docs move chunk for dangling paths in records -> records/learnings/learning_incoming_edge_list_held_in_5b2_2026_10_12.md
-- INDEX.md shows a superseded record as active after a supersede link -> architecture/learnings/learning_index_status_stale_after_supersede_2026_09_27.md
-- A fabrica hook or skill behaves like the version before my change (false lint finding, old /reflect text). -> plugin/learnings/learning_installed_plugin_lags_repo_until_pull_and_reload_2026_11_02.md
+- You are about to show a repo to outsiders and have only reviewed it from inside the authoring sessions. -> publication/learnings/learning_first_visitor_review_found_what_authors_sessions_missed_2026_11_01.md
+- You want to update FOCUS.md after a reflect already ran in this session, or the focus gate denied a FOCUS.md Edit. -> handoff/learnings/learning_focus_gate_denies_second_focus_write_after_reflect_2026_11_22.md
+- I am renaming or moving a repo folder that has linked git worktrees under .claude/worktrees. -> development/learnings/learning_folder_rename_orphans_linked_worktrees_run_git_worktree_repair_2026_10_31.md
+- You find the 2026-05 friction note on cold start, ranker confidence and anti-pattern timing and wonder whether it still applies. -> recall/learnings/learning_friction_note_2026_05_12_describes_retired_retrieval_system_2026_11_09.md
+- when writing an exists-check before overwriting a record file -> record-model/learnings/learning_get_by_ids_hides_unparsable_records_2026_10_10.md
+- Ids or names from tool input become file names, paths or glob patterns, or I am writing a review prompt. -> record-model/learnings/learning_glob_id_injection_missed_by_review_2026_10_04.md
+- I am removing or switching a storage backend and some code still checks for files of the old one -> recall/learnings/learning_guard_on_old_backend_artefact_silenced_sessionstart_2026_10_12.md
+- I am judging whether a narrow model such as haiku can run the ai-mem:setup skill -> evaluation/learnings/learning_haiku_can_run_setup_skill_mostly_eval_2026_10_12.md
+- I find records in an area that were written by hand and do not match the generated format -> record-model/learnings/learning_handwritten_records_drift_from_format_2026_10_10.md
+- You are rewriting or squashing history, or reviewing records before a push, and records cite commit hashes. -> record-model/learnings/learning_history_rewrite_orphans_commit_hashes_cited_in_records_2026_11_05.md
+- You want to claim the hooks raised retro quality or the doctor Effect numbers prove something about them. -> handoff/learnings/learning_hook_effect_never_measured_retro_fields_missing_2026_11_28.md
+- You test whether a fabrica hook fires in a claude -p --plugin-dir run, or a stream-json run shows no hook events. -> evaluation/learnings/learning_include_hook_events_and_debug_hooks_show_hook_firing_in_claude_p_2026_11_28.md
+- Reviewing a docs move chunk for dangling paths in records -> upkeep/learnings/learning_incoming_edge_list_held_in_5b2_2026_10_12.md
+- INDEX.md shows a superseded record as active after a supersede link -> record-model/learnings/learning_index_status_stale_after_supersede_2026_09_27.md
+- A fabrica hook or skill behaves like the version before my change (false lint finding, old /reflect text). -> distribution/learnings/learning_installed_plugin_lags_repo_until_pull_and_reload_2026_11_02.md
 - I am designing how records reach agents, or judging why a record did not work although the agent read it. -> evaluation/learnings/learning_knowledge_loses_against_the_order_2026_10_18.md
-- I am adding a reminder hook, mandatory format or status line to Fabrica and ask whether it is worth it. -> architecture/learnings/learning_larger_model_shifts_fabrica_value_to_history_and_yardsticks_write_side_is_weak_2026_11_27.md
-- I am starting a chunk and my librarian call failed or is still running while I am about to begin editing. -> workflow/learnings/learning_librarian_answer_must_be_in_before_first_edit_at_chunk_start_2026_10_31.md
-- I am changing an answer or block format that reference/conventions.md also pastes for other harnesses. -> plugin/learnings/learning_librarian_answer_shape_restated_in_three_texts_edits_must_sweep_paste_2026_11_28.md
+- I am adding a reminder hook, mandatory format or status line to Fabrica and ask whether it is worth it. -> identity/learnings/learning_larger_model_shifts_fabrica_value_to_history_and_yardsticks_write_side_is_weak_2026_11_27.md
+- I am starting a chunk and my librarian call failed or is still running while I am about to begin editing. -> recall/learnings/learning_librarian_answer_must_be_in_before_first_edit_at_chunk_start_2026_10_31.md
+- I am changing an answer or block format that reference/conventions.md also pastes for other harnesses. -> recall/learnings/learning_librarian_answer_shape_restated_in_three_texts_edits_must_sweep_paste_2026_11_28.md
 - You are about to rely on a librarian answer as complete before a direction decision. -> evaluation/learnings/learning_librarian_complete_on_citations_weak_on_completeness_2026_11_05.md
 - I am hardening or re-measuring the librarian after it lost its mem_* tools, or reading its Relied on line -> evaluation/learnings/learning_librarian_files_only_eval_chunk3_2026_10_11.md
-- I rely on the librarian prompt alone to keep it inside its permitted read scope. -> evaluation/learnings/learning_librarian_grepped_outside_scope_again_2026_10_24.md (superseded)
-- I rely on the librarian prompt alone to keep it inside docs/records, docs/reference and docs/sources. -> evaluation/learnings/learning_librarian_read_plan_and_handoff_outside_scope_2026_10_12.md
-- The librarian answers empty or permission denied on its navigation reference and I wonder if the installed plugin is broken -> plugin/learnings/learning_librarian_reads_nav_reference_in_installed_plugin_2026_10_12.md
-- I am asked why ai-mem moved from Chroma similarity search to record files, or what the librarian actually changed -> architecture/learnings/learning_librarian_scope_was_the_game_changer_2026_10_11.md
-- You rely on the librarian having read the whole chain upward and need to check its Areas read line. -> architecture/learnings/learning_librarian_skipped_ancestor_chain_after_reload_2026_11_28.md
-- I am renaming or moving an area folder and trust mem lint and mem doctor to find every stale cross-area reference. -> records/learnings/learning_lint_and_doctor_check_edge_fields_only_body_ids_go_stale_2026_10_31.md
-- You deleted, moved or renamed records and are about to trust that lint is clean. -> workflow/learnings/learning_lint_checked_only_edges_not_text_links_2026_11_10.md
-- I am about to run mem lint --fix in an area other than the one I work in. -> records/learnings/learning_lint_fix_in_foreign_area_normalises_everything_2026_11_02.md
-- I change how mem lint --fix links bare names, or a bare name in a standalone area stays unlinked. -> architecture/learnings/learning_lint_fix_linked_names_the_standalone_check_flagged_2026_11_29.md
-- You doubt that the reminder-only hooks (focus_gate, retro_check, reflect_reminder) actually reach the model or the user. -> plugin/learnings/learning_live_probe_reminder_hooks_reach_their_channels_2026_11_29.md
-- I am patching an agent or skill of the installed fabrica plugin clone to get unblocked. -> plugin/learnings/learning_local_fix_in_installed_plugin_clone_blocks_pull_2026_11_23.md
-- You are about to delete or supersede a record that other records cite. -> workflow/learnings/learning_mem_delete_ignores_incoming_references_2026_11_10.md
-- You check gold or edge ids with mem find and a record in the workspace root area is reported MISSING. -> plugin/learnings/learning_mem_find_without_root_searches_only_below_home_parent_2026_11_28.md
-- I run bin/mem doctor or another mem command from a git worktree and expect it to report on the worktree's own records. -> workflow/learnings/learning_mem_in_a_worktree_reports_on_the_main_checkouts_records_2026_10_31.md
-- You run mem lint in a linked git worktree to check a new doc or record you just wrote there. -> plugin/learnings/learning_mem_lint_in_linked_worktree_lints_main_checkout_2026_11_28.md
-- You rely on the push review (mem review) as the check on records that reflect or the archivist have just written. -> workflow/learnings/learning_mem_review_lists_only_committed_records_not_what_reflect_just_wrote_2026_12_05.md
-- I am reading or wrapping the exit code of mem-adr-sync migrate --apply -> workflow/learnings/learning_migrate_apply_exit1_has_two_meanings_2026_10_11.md (superseded)
-- You are cleaning up leftover worktree-agent-* branches from before the history squash. -> workflow/learnings/learning_old_agent_worktree_branches_covered_by_pre_squash_tags_2026_10_31.md
-- You write or review a doc line saying "only hook X blocks" or "nothing else denies". -> plugin/learnings/learning_only_x_blocks_claims_must_name_the_event_2026_11_28.md
-- I am asked how our chunk plan, handoff and FOCUS.md compare to established agent orchestration patterns -> plugin/learnings/learning_our_orchestration_matches_magentic_2026_10_11.md
+- I rely on the librarian prompt alone to keep it inside its permitted read scope. -> recall/learnings/learning_librarian_grepped_outside_scope_again_2026_10_24.md (superseded)
+- I rely on the librarian prompt alone to keep it inside docs/records, docs/reference and docs/sources. -> recall/learnings/learning_librarian_read_plan_and_handoff_outside_scope_2026_10_12.md
+- The librarian answers empty or permission denied on its navigation reference and I wonder if the installed plugin is broken -> recall/learnings/learning_librarian_reads_nav_reference_in_installed_plugin_2026_10_12.md
+- I am asked why ai-mem moved from Chroma similarity search to record files, or what the librarian actually changed -> recall/learnings/learning_librarian_scope_was_the_game_changer_2026_10_11.md
+- You rely on the librarian having read the whole chain upward and need to check its Areas read line. -> recall/learnings/learning_librarian_skipped_ancestor_chain_after_reload_2026_11_28.md
+- I am renaming or moving an area folder and trust mem lint and mem doctor to find every stale cross-area reference. -> upkeep/learnings/learning_lint_and_doctor_check_edge_fields_only_body_ids_go_stale_2026_10_31.md
+- You deleted, moved or renamed records and are about to trust that lint is clean. -> upkeep/learnings/learning_lint_checked_only_edges_not_text_links_2026_11_10.md
+- I am about to run mem lint --fix in an area other than the one I work in. -> upkeep/learnings/learning_lint_fix_in_foreign_area_normalises_everything_2026_11_02.md
+- I change how mem lint --fix links bare names, or a bare name in a standalone area stays unlinked. -> upkeep/learnings/learning_lint_fix_linked_names_the_standalone_check_flagged_2026_11_29.md
+- You doubt that the reminder-only hooks (focus_gate, retro_check, reflect_reminder) actually reach the model or the user. -> handoff/learnings/learning_live_probe_reminder_hooks_reach_their_channels_2026_11_29.md
+- I am patching an agent or skill of the installed fabrica plugin clone to get unblocked. -> distribution/learnings/learning_local_fix_in_installed_plugin_clone_blocks_pull_2026_11_23.md
+- You are about to delete or supersede a record that other records cite. -> upkeep/learnings/learning_mem_delete_ignores_incoming_references_2026_11_10.md
+- You check gold or edge ids with mem find and a record in the workspace root area is reported MISSING. -> upkeep/learnings/learning_mem_find_without_root_searches_only_below_home_parent_2026_11_28.md
+- I run bin/mem doctor or another mem command from a git worktree and expect it to report on the worktree's own records. -> upkeep/learnings/learning_mem_in_a_worktree_reports_on_the_main_checkouts_records_2026_10_31.md
+- You run mem lint in a linked git worktree to check a new doc or record you just wrote there. -> upkeep/learnings/learning_mem_lint_in_linked_worktree_lints_main_checkout_2026_11_28.md
+- You rely on the push review (mem review) as the check on records that reflect or the archivist have just written. -> handoff/learnings/learning_mem_review_lists_only_committed_records_not_what_reflect_just_wrote_2026_12_05.md
+- I am reading or wrapping the exit code of mem-adr-sync migrate --apply -> distribution/learnings/learning_migrate_apply_exit1_has_two_meanings_2026_10_11.md (superseded)
+- Someone asks whether another second-brain or agent-memory tool should replace Fabrica, or proposes to swap the storage. -> identity/learnings/learning_no_outside_memory_approach_shown_better_than_fabrica_none_tested_against_it_2026_12_26.md
+- You are cleaning up leftover worktree-agent-* branches from before the history squash. -> development/learnings/learning_old_agent_worktree_branches_covered_by_pre_squash_tags_2026_10_31.md
+- You write or review a doc line saying "only hook X blocks" or "nothing else denies". -> handoff/learnings/learning_only_x_blocks_claims_must_name_the_event_2026_11_28.md
+- I am asked how our chunk plan, handoff and FOCUS.md compare to established agent orchestration patterns -> identity/learnings/learning_our_orchestration_matches_magentic_2026_10_11.md
 - You are deciding whether the librarian stays core, designing a cheaper plain reading path, or sizing a measurement of either. -> evaluation/learnings/learning_plain_path_costs_more_total_tokens_than_librarian_call_pilot_2026_11_28.md
-- You mark a plan chunk done, or are about to delete a finished plan folder under docs/plans/. -> workflow/learnings/learning_plan_chunk_conclusions_not_records_until_plan_closes_2026_11_15.md
-- After pulling the plugin clone I wonder if a restart, version bump or plugin update is needed, or what installed_plugins.json means -> plugin/learnings/learning_plugin_from_local_marketplace_loads_in_place_2026_10_12.md
-- You are re-installing or renaming the plugin on the development machine and think of pointing the marketplace at the working repo. -> plugin/learnings/learning_plugin_keeps_loading_from_clean_clone_when_marketplace_repointed_2026_10_31.md
-- I am writing or wiring plugin agents, skills, hooks or options and need to know what a plugin can reference where -> plugin/learnings/learning_plugin_mechanics_verified_claude_2_1_296_2026_10_12.md
+- You mark a plan chunk done, or are about to delete a finished plan folder under docs/plans/. -> handoff/learnings/learning_plan_chunk_conclusions_not_records_until_plan_closes_2026_11_15.md
+- After pulling the plugin clone I wonder if a restart, version bump or plugin update is needed, or what installed_plugins.json means -> distribution/learnings/learning_plugin_from_local_marketplace_loads_in_place_2026_10_12.md
+- You are re-installing or renaming the plugin on the development machine and think of pointing the marketplace at the working repo. -> distribution/learnings/learning_plugin_keeps_loading_from_clean_clone_when_marketplace_repointed_2026_10_31.md
+- I am writing or wiring plugin agents, skills, hooks or options and need to know what a plugin can reference where -> distribution/learnings/learning_plugin_mechanics_verified_claude_2_1_296_2026_10_12.md
 - You write a resumable eval runner that never reruns invalid runs, or a run hit the API rate limit midway. -> evaluation/learnings/learning_rate_limit_crash_voids_resumable_eval_run_under_never_rerun_rule_2026_11_28.md
-- Someone asks whether recall at boundaries works across sessions and agents, or a briefing carries a premise I cannot check. -> architecture/learnings/learning_recall_at_boundaries_stopped_a_destructive_change_across_sessions_2026_10_31.md
-- I am about to run a risky tool or write straight to hardware or state, and wonder whether the librarian was asked at the right moment. -> evaluation/learnings/learning_recall_moment_missed_librarian_asked_only_at_start_2026_10_23.md
-- You are shipping a record-format or lint change, or another session suddenly cannot edit its records. -> plugin/learnings/learning_record_format_change_needs_rollout_plan_per_area_2026_11_05.md
-- You argue that a blocking hook is justified by an "observed failure", or draft a plan that cites one. -> architecture/learnings/learning_recorded_failures_for_retro_check_and_focus_gate_hit_the_hook_not_a_skip_2026_11_28.md
-- I wonder what a record should hold when the plan or briefing already says what was built. -> records/learnings/learning_records_hold_the_how_the_what_lives_in_the_briefing_2026_11_27.md
-- I am editing a document or prompt that an unattended agent will follow literally -> plugin/learnings/learning_rerun_upgrade_acceptance_after_every_upgrading_md_edit_2026_10_12.md
-- I plan to retire a record type or format and weigh a compatibility layer against migrating the data first. -> workflow/learnings/learning_retire_a_type_by_migrating_data_first_2026_11_02.md
-- A plan has passed its reviews and its premise came from a report or briefing. -> workflow/learnings/learning_reviews_check_plan_against_itself_user_question_on_premise_was_the_most_useful_check_2026_11_27.md
-- when validating ids or names that end up in frontmatter, INDEX.md or a filename -> workflow/learnings/learning_safe_entry_id_misses_control_chars_2026_10_10.md
-- I am designing a fresh-process claude -p test on the real HOME and need to know which user instructions it still sees -> plugin/learnings/learning_setting_sources_drops_user_claude_md_for_claude_p_2026_10_12.md
+- Someone asks whether recall at boundaries works across sessions and agents, or a briefing carries a premise I cannot check. -> recall/learnings/learning_recall_at_boundaries_stopped_a_destructive_change_across_sessions_2026_10_31.md
+- I am about to run a risky tool or write straight to hardware or state, and wonder whether the librarian was asked at the right moment. -> recall/learnings/learning_recall_moment_missed_librarian_asked_only_at_start_2026_10_23.md
+- You are shipping a record-format or lint change, or another session suddenly cannot edit its records. -> distribution/learnings/learning_record_format_change_needs_rollout_plan_per_area_2026_11_05.md
+- You argue that a blocking hook is justified by an "observed failure", or draft a plan that cites one. -> handoff/learnings/learning_recorded_failures_for_retro_check_and_focus_gate_hit_the_hook_not_a_skip_2026_11_28.md
+- I wonder what a record should hold when the plan or briefing already says what was built. -> record-model/learnings/learning_records_hold_the_how_the_what_lives_in_the_briefing_2026_11_27.md
+- I am editing a document or prompt that an unattended agent will follow literally -> distribution/learnings/learning_rerun_upgrade_acceptance_after_every_upgrading_md_edit_2026_10_12.md
+- I plan to retire a record type or format and weigh a compatibility layer against migrating the data first. -> record-model/learnings/learning_retire_a_type_by_migrating_data_first_2026_11_02.md
+- A plan has passed its reviews and its premise came from a report or briefing. -> handoff/learnings/learning_reviews_check_plan_against_itself_user_question_on_premise_was_the_most_useful_check_2026_11_27.md
+- when validating ids or names that end up in frontmatter, INDEX.md or a filename -> record-model/learnings/learning_safe_entry_id_misses_control_chars_2026_10_10.md
+- I am designing a fresh-process claude -p test on the real HOME and need to know which user instructions it still sees -> evaluation/learnings/learning_setting_sources_drops_user_claude_md_for_claude_p_2026_10_12.md
 - I write or change a parser over claude -p stream-json events, e.g. to find the librarian answer. -> evaluation/learnings/learning_setup_eval_librarian_extractor_counts_only_agent_results_and_guards_message_shape_2026_11_27.md
-- I am deciding whether to trust that /fabrica:setup gives a new subproject its own area. -> plugin/learnings/learning_setup_own_area_held_in_eval_own_area_part_2026_11_23.md
-- I am writing or evaluating a plugin skill and wonder which model it runs under -> plugin/learnings/learning_skill_model_frontmatter_honored_eval_under_real_model_2026_10_12.md
+- I am deciding whether to trust that /fabrica:setup gives a new subproject its own area. -> distribution/learnings/learning_setup_own_area_held_in_eval_own_area_part_2026_11_23.md
+- I am writing or evaluating a plugin skill and wonder which model it runs under -> distribution/learnings/learning_skill_model_frontmatter_honored_eval_under_real_model_2026_10_12.md
 - I consider StateMemBench or a similar memory benchmark to evaluate Fabrica. -> evaluation/learnings/learning_statemembench_fits_fabrica_only_partly_2026_11_27.md
-- I am writing a regex that parses a line from agent output inside a hook with a timeout. -> plugin/learnings/learning_status_line_regex_quadratic_on_hostile_line_cap_and_reject_2026_11_27.md
-- Assuming a subagent sees the SessionStart routing line or a routing table -> general/learnings/learning_subagents_no_sessionstart_output_2026_10_04.md
-- I am designing a role check or retro check that must hold across subagent spawn levels (a subagent spawning subagents) -> plugin/learnings/learning_subagentstop_fires_for_nested_subagents_2026_10_11.md
-- I want a hook to tell the main session something about a subagent result. -> plugin/learnings/learning_subagentstop_system_message_reaches_user_only_parent_needs_posttooluse_2026_11_27.md
-- You are changing how record files are found or deleted, or want to filter symlinks out of the record walk. -> workflow/learnings/learning_symlink_following_walk_fixed_python_312_2026_10_15.md
-- I am writing an end-to-end test of a plugin or agent through the claude CLI and want an isolated HOME -> plugin/learnings/learning_temp_home_cannot_run_claude_p_2026_10_12.md
-- I am about to plan a claude -p exit test and wonder whether an isolated HOME is possible -> plugin/learnings/learning_temp_home_record_held_again_in_6b_2026_10_12.md
-- You are running /fabrica:tidy on an area with many handoffs and docs, or estimating what a tidy run costs. -> workflow/learnings/learning_tidy_on_many_files_costs_too_much_for_per_file_approval_2026_11_05.md
-- You are writing a hook that reacts to a skill or command invocation and the payload shape is not documented. -> plugin/learnings/learning_undocumented_hook_payloads_verified_with_throwaway_plugin_2026_11_05.md
-- I am reverting a supersede by hand-editing a record file -> records/learnings/learning_undoing_supersede_removes_both_fields_2026_10_12.md
+- I am writing a regex that parses a line from agent output inside a hook with a timeout. -> recall/learnings/learning_status_line_regex_quadratic_on_hostile_line_cap_and_reject_2026_11_27.md
+- Assuming a subagent sees the SessionStart routing line or a routing table -> recall/learnings/learning_subagents_no_sessionstart_output_2026_10_04.md
+- I am designing a role check or retro check that must hold across subagent spawn levels (a subagent spawning subagents) -> handoff/learnings/learning_subagentstop_fires_for_nested_subagents_2026_10_11.md
+- I want a hook to tell the main session something about a subagent result. -> handoff/learnings/learning_subagentstop_system_message_reaches_user_only_parent_needs_posttooluse_2026_11_27.md
+- You are changing how record files are found or deleted, or want to filter symlinks out of the record walk. -> record-model/learnings/learning_symlink_following_walk_fixed_python_312_2026_10_15.md
+- I am writing an end-to-end test of a plugin or agent through the claude CLI and want an isolated HOME -> evaluation/learnings/learning_temp_home_cannot_run_claude_p_2026_10_12.md
+- I am about to plan a claude -p exit test and wonder whether an isolated HOME is possible -> evaluation/learnings/learning_temp_home_record_held_again_in_6b_2026_10_12.md
+- You are running /fabrica:tidy on an area with many handoffs and docs, or estimating what a tidy run costs. -> upkeep/learnings/learning_tidy_on_many_files_costs_too_much_for_per_file_approval_2026_11_05.md
+- You are writing a hook that reacts to a skill or command invocation and the payload shape is not documented. -> distribution/learnings/learning_undocumented_hook_payloads_verified_with_throwaway_plugin_2026_11_05.md
+- I am reverting a supersede by hand-editing a record file -> record-model/learnings/learning_undoing_supersede_removes_both_fields_2026_10_12.md
 - Someone claims that learnings or the whole record carry more than decisions alone, as ADR practice assumes. -> evaluation/learnings/learning_whole_record_not_better_than_decisions_alone_2026_10_24.md
-- I worry that [retro] lines turn records into a session log -> architecture/learnings/learning_write_threshold_held_against_retro_session_state_2026_11_23.md
-- I am changing agents/archivist.md or the format of the integration report the archivist hands back. -> architecture/decisions/pattern_archivist_report_is_an_interim_message_2026_10_24.md
+- I worry that [retro] lines turn records into a session log -> integration/learnings/learning_write_threshold_held_against_retro_session_state_2026_11_23.md
+- I am changing agents/archivist.md or the format of the integration report the archivist hands back. -> integration/decisions/pattern_archivist_report_is_an_interim_message_2026_10_24.md
 - I ask another session or a subagent what happened there and want to use the answer as evidence. -> evaluation/decisions/pattern_ask_selfreport_with_provenance_marks_2026_10_24.md
-- I am reviewing a Fabrica mechanism or prompt that is meant for LLMs and have only checked it against criteria. -> workflow/decisions/pattern_ask_the_llm_for_its_own_needs_as_separate_yardstick_pass_2026_11_28.md
-- An agent in auto mode has to rewrite local git history, and reset or tag -f is blocked -> workflow/decisions/pattern_auto_mode_rewrite_as_new_branch_and_tag_user_runs_overwrite_2026_10_13.md
-- I am planning a batch of record moves or edge rewrites whose rows may depend on each other -> records/decisions/pattern_batch_move_builds_destination_map_first_2026_10_12.md
-- I am moving records in a batch and the move would rewrite edges that point at them from other areas -> records/decisions/pattern_batch_referrer_rewrite_needs_versioned_areas_2026_10_12.md
-- I am writing a lookup that walks up the ancestor folders (area lookup, config search) -> plugin/decisions/pattern_bubble_up_lookup_stops_at_root_2026_10_11.md
-- You are writing or verifying a bulk rewrite or migration of records. -> records/decisions/pattern_bulk_rewrite_guard_compares_against_git_head_2026_11_05.md
-- I am moving a record into a public area and it has related or derived_from edges -> records/decisions/pattern_check_secondary_edges_before_public_move_2026_10_12.md
-- I am about to squash or clean commits before a push and records cite commit SHAs as evidence -> records/decisions/pattern_cite_file_or_test_not_unpushed_sha_before_squash_2026_10_13.md
-- You are about to add a line to CLAUDE.md, or wonder why a rule is missing from it. -> workflow/decisions/pattern_claude_md_holds_only_pre_action_rules_and_unique_facts_2026_11_10.md
-- You build a claude -p command line with --allowedTools (or another variadic flag) and put the prompt as the last argument. -> plugin/decisions/pattern_claude_p_prompt_on_stdin_when_allowedtools_is_variadic_2026_11_28.md
-- You are about to chain the test run and git commit in one shell command, e.g. pytest piped to tail then &&. -> workflow/decisions/pattern_commit_gate_checks_pytest_exit_code_not_a_pipe_2026_11_05.md
-- I am adding a content rule for records (a lint check) while --fix, mem link or the archivist also write links. -> architecture/decisions/pattern_content_rule_for_records_is_enforced_in_every_writer_2026_11_29.md
-- I am designing a workflow whose correctness rests on an agent or human habit instead of a hook or code gate. -> general/decisions/pattern_convention_enforcement_gap.md
-- Moving or restructuring docs while relying on a doctor zero-hits check as the exit criterion -> architecture/decisions/pattern_doctor_exit_criterion_check_scanner_covers_destination_2026_10_12.md
-- The same record id exists in two areas after a move or redistribution and I am tempted to rename one -> records/decisions/pattern_duplicate_ids_delete_covered_copy_2026_10_12.md
-- I am about to record an "always do X after Y" duty as a learning. -> architecture/decisions/pattern_duties_belong_in_enforcing_mechanisms_not_learnings_2026_10_18.md
-- I am about to write user-visible strings or error messages in ai-mem code. -> workflow/decisions/pattern_english_output_strings.md
-- I am adding a user-facing hint to an error that a use case raised -> plugin/decisions/pattern_error_hint_checks_error_concerns_argument_2026_10_11.md
-- I am about to push a repo to a public remote and it has local tags or branches from before a cleanup or squash -> records/decisions/pattern_every_pushed_ref_must_be_clean_before_public_push_2026_10_13.md
-- I am integrating candidates from an ai-mem session, or moving a record between the method, the build and the use level. -> architecture/decisions/pattern_findings_about_outside_files_go_to_their_topic_area_2026_10_13.md
-- A candidate is generic coding know-how (mocking, patching, logging) rather than about Fabrica itself. -> workflow/decisions/pattern_generic_coding_knowledge_goes_to_the_role_area_2026_11_10.md (superseded)
-- I am about to put agent-specific behaviour into the ai-mem core. -> architecture/decisions/pattern_generic_core_selective_agent_activation.md
-- I am updating a docs/handoff file at the end of a session -> workflow/decisions/pattern_handoff_is_overwritten_not_appended_2026_10_12.md
-- I am writing a Claude Code hook or doctor check that writes state files, opens a transcript path, reads a state file, or can block -> plugin/decisions/pattern_hook_stdin_is_untrusted_2026_10_11.md
-- I am adding or re-enabling an automatic injection of memory into sessions, prompts or tool calls -> architecture/decisions/pattern_injection_caps_not_dumps.md
-- I am installing or updating a plugin that I develop locally in a checkout with git-excluded private files -> plugin/decisions/pattern_install_plugin_from_clean_clone_2026_10_12.md
-- I am tempted to add embeddings, a database, a learned ranker or other heavier retrieval machinery to ai-mem -> architecture/decisions/pattern_lightweight_as_feature.md
-- I am letting a hook surface findings about record files to the model, or checking that a path stays inside docs/records -> plugin/decisions/pattern_lint_hook_reports_codes_only_2026_10_11.md
-- About to move, rename or merge a file under docs/ or docs/reference/ -> records/decisions/pattern_list_incoming_edges_before_moving_or_merging_a_doc_2026_10_12.md
-- A change renames a concept, shifts a threshold or retires a module that records or external consumers still describe. -> workflow/decisions/pattern_load_bearing_entries_require_maintenance_discipline.md
-- I am adding threads or a shared cache and a get-then-update on a store that is said to tolerate concurrent access -> general/decisions/pattern_lock_your_own_read_modify_write_and_per_key_not_global_2026_11_09.md
-- I am designing agent instructions or librarian triggers, or an agent finds a task trivial and starts building. -> architecture/decisions/pattern_look_up_records_when_task_feels_trivial_2026_10_18.md
-- I am writing a "found at" or suggestion helper that prints refs another command will consume -> plugin/decisions/pattern_lookup_refs_use_consumer_validation_2026_10_11.md
-- I am writing or reading a record whose observation comes with an explanation, and about to take that explanation as fact. -> architecture/decisions/pattern_observed_holds_only_what_was_seen_cause_carries_origin_2026_10_24.md
-- I am planning a chunk that adds an agent to a symlink-deployed set -> workflow/decisions/pattern_planner_run_exit_criterion_greps_on_current_tree_2026_10_12.md (superseded)
-- You are about to add an Evidence: line or an edge to a source you have only partly read. -> records/decisions/pattern_point_a_record_at_a_source_only_after_reading_all_of_it_2026_11_09.md
-- You are writing a cue, or deciding whether a rule belongs in a record or in CLAUDE.md. -> workflow/decisions/pattern_pre_action_rules_go_to_claude_md_cue_names_the_moment_2026_11_05.md
-- You changed hook code and want to test it mid-session without restarting Claude Code. -> plugin/decisions/pattern_probe_hook_changes_with_fresh_claude_p_process_2026_11_29.md
-- The user names from memory a reason for an earlier decision, and the record does not carry that reason. -> workflow/decisions/pattern_record_decides_between_recollection_and_evidence_2026_12_02.md
-- I orchestrate coder chunks and wonder whether to run /reflect after every chunk. -> general/decisions/pattern_reflect_between_chunks.md (superseded)
-- I am about to mem delete a dead-weight copy that other records may still point at -> records/decisions/pattern_repoint_edges_before_deleting_dead_weight_2026_10_12.md
-- I am designing or checking the [retro] block rule, or a trivial subagent task has nothing to report as learned -> plugin/decisions/pattern_retro_learned_nothing_is_valid_2026_10_11.md (superseded)
-- I am rewiring agents or skills from memory writes to record candidates -> plugin/decisions/pattern_rewiring_grep_old_collection_names_2026_10_11.md
+- I am reviewing a Fabrica mechanism or prompt that is meant for LLMs and have only checked it against criteria. -> evaluation/decisions/pattern_ask_the_llm_for_its_own_needs_as_separate_yardstick_pass_2026_11_28.md
+- An agent in auto mode has to rewrite local git history, and reset or tag -f is blocked -> publication/decisions/pattern_auto_mode_rewrite_as_new_branch_and_tag_user_runs_overwrite_2026_10_13.md
+- I am planning a batch of record moves or edge rewrites whose rows may depend on each other -> upkeep/decisions/pattern_batch_move_builds_destination_map_first_2026_10_12.md
+- I am moving records in a batch and the move would rewrite edges that point at them from other areas -> upkeep/decisions/pattern_batch_referrer_rewrite_needs_versioned_areas_2026_10_12.md
+- I am writing a lookup that walks up the ancestor folders (area lookup, config search) -> record-model/decisions/pattern_bubble_up_lookup_stops_at_root_2026_10_11.md
+- You are writing or verifying a bulk rewrite or migration of records. -> upkeep/decisions/pattern_bulk_rewrite_guard_compares_against_git_head_2026_11_05.md
+- I am moving a record into a public area and it has related or derived_from edges -> publication/decisions/pattern_check_secondary_edges_before_public_move_2026_10_12.md
+- I am about to squash or clean commits before a push and records cite commit SHAs as evidence -> record-model/decisions/pattern_cite_file_or_test_not_unpushed_sha_before_squash_2026_10_13.md
+- You are about to add a line to CLAUDE.md, or wonder why a rule is missing from it. -> integration/decisions/pattern_claude_md_holds_only_pre_action_rules_and_unique_facts_2026_11_10.md
+- You build a claude -p command line with --allowedTools (or another variadic flag) and put the prompt as the last argument. -> evaluation/decisions/pattern_claude_p_prompt_on_stdin_when_allowedtools_is_variadic_2026_11_28.md
+- You are about to chain the test run and git commit in one shell command, e.g. pytest piped to tail then &&. -> development/decisions/pattern_commit_gate_checks_pytest_exit_code_not_a_pipe_2026_11_05.md
+- I am adding a content rule for records (a lint check) while --fix, mem link or the archivist also write links. -> record-model/decisions/pattern_content_rule_for_records_is_enforced_in_every_writer_2026_11_29.md
+- I am designing a workflow whose correctness rests on an agent or human habit instead of a hook or code gate. -> handoff/decisions/pattern_convention_enforcement_gap.md
+- Moving or restructuring docs while relying on a doctor zero-hits check as the exit criterion -> upkeep/decisions/pattern_doctor_exit_criterion_check_scanner_covers_destination_2026_10_12.md
+- The same record id exists in two areas after a move or redistribution and I am tempted to rename one -> upkeep/decisions/pattern_duplicate_ids_delete_covered_copy_2026_10_12.md
+- I am about to record an "always do X after Y" duty as a learning. -> handoff/decisions/pattern_duties_belong_in_enforcing_mechanisms_not_learnings_2026_10_18.md
+- I am about to write user-visible strings or error messages in ai-mem code. -> development/decisions/pattern_english_output_strings.md
+- I am adding a user-facing hint to an error that a use case raised -> development/decisions/pattern_error_hint_checks_error_concerns_argument_2026_10_11.md
+- I am about to push a repo to a public remote and it has local tags or branches from before a cleanup or squash -> publication/decisions/pattern_every_pushed_ref_must_be_clean_before_public_push_2026_10_13.md
+- I am integrating candidates from an ai-mem session, or moving a record between the method, the build and the use level. -> integration/decisions/pattern_findings_about_outside_files_go_to_their_topic_area_2026_10_13.md
+- A candidate is generic coding know-how (mocking, patching, logging) rather than about Fabrica itself. -> integration/decisions/pattern_generic_coding_knowledge_goes_to_the_role_area_2026_11_10.md (superseded)
+- I am about to put agent-specific behaviour into the ai-mem core. -> identity/decisions/pattern_generic_core_selective_agent_activation.md
+- I am updating a docs/handoff file at the end of a session -> handoff/decisions/pattern_handoff_is_overwritten_not_appended_2026_10_12.md
+- I am writing a Claude Code hook or doctor check that writes state files, opens a transcript path, reads a state file, or can block -> development/decisions/pattern_hook_stdin_is_untrusted_2026_10_11.md
+- I am adding or re-enabling an automatic injection of memory into sessions, prompts or tool calls -> recall/decisions/pattern_injection_caps_not_dumps.md
+- I am installing or updating a plugin that I develop locally in a checkout with git-excluded private files -> distribution/decisions/pattern_install_plugin_from_clean_clone_2026_10_12.md
+- I am tempted to add embeddings, a database, a learned ranker or other heavier retrieval machinery to ai-mem -> identity/decisions/pattern_lightweight_as_feature.md
+- I am letting a hook surface findings about record files to the model, or checking that a path stays inside docs/records -> upkeep/decisions/pattern_lint_hook_reports_codes_only_2026_10_11.md
+- About to move, rename or merge a file under docs/ or docs/reference/ -> upkeep/decisions/pattern_list_incoming_edges_before_moving_or_merging_a_doc_2026_10_12.md
+- A change renames a concept, shifts a threshold or retires a module that records or external consumers still describe. -> upkeep/decisions/pattern_load_bearing_entries_require_maintenance_discipline.md
+- I am adding threads or a shared cache and a get-then-update on a store that is said to tolerate concurrent access -> development/decisions/pattern_lock_your_own_read_modify_write_and_per_key_not_global_2026_11_09.md
+- I am designing agent instructions or librarian triggers, or an agent finds a task trivial and starts building. -> recall/decisions/pattern_look_up_records_when_task_feels_trivial_2026_10_18.md
+- I am writing a "found at" or suggestion helper that prints refs another command will consume -> upkeep/decisions/pattern_lookup_refs_use_consumer_validation_2026_10_11.md
+- I am writing or reading a record whose observation comes with an explanation, and about to take that explanation as fact. -> record-model/decisions/pattern_observed_holds_only_what_was_seen_cause_carries_origin_2026_10_24.md
+- I am planning a chunk that adds an agent to a symlink-deployed set -> distribution/decisions/pattern_planner_run_exit_criterion_greps_on_current_tree_2026_10_12.md (superseded)
+- You are about to add an Evidence: line or an edge to a source you have only partly read. -> integration/decisions/pattern_point_a_record_at_a_source_only_after_reading_all_of_it_2026_11_09.md
+- You are writing a cue, or deciding whether a rule belongs in a record or in CLAUDE.md. -> integration/decisions/pattern_pre_action_rules_go_to_claude_md_cue_names_the_moment_2026_11_05.md
+- You changed hook code and want to test it mid-session without restarting Claude Code. -> development/decisions/pattern_probe_hook_changes_with_fresh_claude_p_process_2026_11_29.md
+- The user names from memory a reason for an earlier decision, and the record does not carry that reason. -> recall/decisions/pattern_record_decides_between_recollection_and_evidence_2026_12_02.md
+- I orchestrate coder chunks and wonder whether to run /reflect after every chunk. -> handoff/decisions/pattern_reflect_between_chunks.md (superseded)
+- I am about to mem delete a dead-weight copy that other records may still point at -> upkeep/decisions/pattern_repoint_edges_before_deleting_dead_weight_2026_10_12.md
+- I am designing or checking the [retro] block rule, or a trivial subagent task has nothing to report as learned -> handoff/decisions/pattern_retro_learned_nothing_is_valid_2026_10_11.md (superseded)
+- I am rewiring agents or skills from memory writes to record candidates -> upkeep/decisions/pattern_rewiring_grep_old_collection_names_2026_10_11.md
 - I am writing a rubric for an LLM-graded eval. -> evaluation/decisions/pattern_rubric_levels_defined_with_boundary_examples_2026_10_18.md
 - I am designing a human spot-check form for an LLM-graded eval. -> evaluation/decisions/pattern_spot_check_form_separates_grader_and_expectation_2026_10_19.md
 - I am preparing a human spot-check file that embeds agent transcripts in Markdown. -> evaluation/decisions/pattern_spot_check_transcripts_use_tilde_fences_2026_10_18.md
-- A module or hook is being retired or disabled and neighbouring records should be checked for dead call paths or thresholds. -> workflow/decisions/pattern_stale_by_neighbouring_retirement.md (superseded)
-- I am writing a record or FOCUS line with a status (uncommitted, running, open) or a commit SHA, or trusting one after an abort or amend -> workflow/decisions/pattern_status_markers_rot_in_memory.md
-- I am about to run install.py --sync-commands or --plugin-switch while working in a git worktree -> workflow/decisions/pattern_sync_commands_only_from_main_checkout_2026_10_11.md (superseded)
-- I am applying a pseudonymised or translated text proposal to a record file -> records/decisions/pattern_text_proposals_replace_body_keep_frontmatter_2026_10_12.md
-- I am writing code that edits a config or hook list others also write, or an uninstall that deletes deployed files -> general/decisions/pattern_touch_only_what_is_provably_yours_in_shared_config_2026_11_09.md
-- I am adding memory for a role to consult, or tuning retrieval ranking, and wonder what will make the agent actually look. -> evaluation/decisions/pattern_triggers_beat_storage_and_ranking.md
-- I am adding or removing a registered hook, or touching how uninstall.py finds installed hooks -> plugin/decisions/pattern_uninstall_matches_hooks_by_module_marker_2026_10_11.md (superseded)
-- I am adding or changing an uninstall or cleanup path that deletes a deployed file -> plugin/decisions/pattern_uninstall_recognises_commands_by_distinctive_shipped_line_2026_10_12.md (superseded)
-- I am parsing JSON or frontmatter edges from a file or payload I do not control -> plugin/decisions/pattern_untrusted_json_catch_recursionerror_2026_10_11.md
-- You are about to close a multi-chunk change on per-chunk reviews alone, or wonder whether a final whole-change review pays off. -> workflow/learnings/todo_holistic_opus_review_adr_migration_2026_09_25.md
-- I question whether a Fabrica mechanism is still needed with a newer model, or I am asked why Fabrica exists. -> architecture/user/user_fabrica_exists_against_dangerous_half_knowledge_of_llms_2026_11_27.md
+- A module or hook is being retired or disabled and neighbouring records should be checked for dead call paths or thresholds. -> upkeep/decisions/pattern_stale_by_neighbouring_retirement.md (superseded)
+- I am writing a record or FOCUS line with a status (uncommitted, running, open) or a commit SHA, or trusting one after an abort or amend -> record-model/decisions/pattern_status_markers_rot_in_memory.md
+- I am about to run install.py --sync-commands or --plugin-switch while working in a git worktree -> distribution/decisions/pattern_sync_commands_only_from_main_checkout_2026_10_11.md (superseded)
+- I am applying a pseudonymised or translated text proposal to a record file -> publication/decisions/pattern_text_proposals_replace_body_keep_frontmatter_2026_10_12.md
+- I am writing code that edits a config or hook list others also write, or an uninstall that deletes deployed files -> distribution/decisions/pattern_touch_only_what_is_provably_yours_in_shared_config_2026_11_09.md
+- I am adding memory for a role to consult, or tuning retrieval ranking, and wonder what will make the agent actually look. -> recall/decisions/pattern_triggers_beat_storage_and_ranking.md
+- I am adding or removing a registered hook, or touching how uninstall.py finds installed hooks -> distribution/decisions/pattern_uninstall_matches_hooks_by_module_marker_2026_10_11.md (superseded)
+- I am adding or changing an uninstall or cleanup path that deletes a deployed file -> distribution/decisions/pattern_uninstall_recognises_commands_by_distinctive_shipped_line_2026_10_12.md (superseded)
+- I am parsing JSON or frontmatter edges from a file or payload I do not control -> development/decisions/pattern_untrusted_json_catch_recursionerror_2026_10_11.md
+- You are about to close a multi-chunk change on per-chunk reviews alone, or wonder whether a final whole-change review pays off. -> development/learnings/todo_holistic_opus_review_adr_migration_2026_09_25.md
+- I question whether a Fabrica mechanism is still needed with a newer model, or I am asked why Fabrica exists. -> identity/user/user_fabrica_exists_against_dangerous_half_knowledge_of_llms_2026_11_27.md

@@ -21,10 +21,10 @@ Convention. Decided and in use. The user describes the effect as a game changer;
 
 ## Evidence
 
-- [`domain_area_path_is_the_address_of_knowledge_2026_10_10`](../../records/architecture/decisions/domain_area_path_is_the_address_of_knowledge_2026_10_10.md): the area path is the address.
-- [`domain_perspective_is_a_lens_not_a_location_2026_10_10`](../../records/architecture/decisions/domain_perspective_is_a_lens_not_a_location_2026_10_10.md): place follows topic, the party goes into `perspective:`.
-- [`pattern_findings_about_outside_files_go_to_their_topic_area_2026_10_13`](../../records/architecture/decisions/pattern_findings_about_outside_files_go_to_their_topic_area_2026_10_13.md): findings go to the area of their topic.
-- [`learning_librarian_scope_was_the_game_changer_2026_10_11`](../../records/architecture/learnings/learning_librarian_scope_was_the_game_changer_2026_10_11.md): the user's observation.
+- [`domain_area_path_is_the_address_of_knowledge_2026_10_10`](../../records/record-model/decisions/domain_area_path_is_the_address_of_knowledge_2026_10_10.md): the area path is the address.
+- [`domain_perspective_is_a_lens_not_a_location_2026_10_10`](../../records/record-model/decisions/domain_perspective_is_a_lens_not_a_location_2026_10_10.md): place follows topic, the party goes into `perspective:`.
+- [`pattern_findings_about_outside_files_go_to_their_topic_area_2026_10_13`](../../records/integration/decisions/pattern_findings_about_outside_files_go_to_their_topic_area_2026_10_13.md): findings go to the area of their topic.
+- [`learning_librarian_scope_was_the_game_changer_2026_10_11`](../../records/recall/learnings/learning_librarian_scope_was_the_game_changer_2026_10_11.md): the user's observation.
 
 ## Related practice
 

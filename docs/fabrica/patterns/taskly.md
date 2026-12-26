@@ -22,10 +22,10 @@ Convention. The ritual is defined and practised. Hooks check that the `[retro]` 
 
 ## Evidence
 
-- [`domain_reflect_yields_handoff_and_record_candidates_2026_10_10`](../../records/architecture/decisions/domain_reflect_yields_handoff_and_record_candidates_2026_10_10.md): candidates travel from `[retro]` through `/reflect` to the Archivist.
-- [`pattern_retro_learned_nothing_is_valid_2026_10_11`](../../records/plugin/decisions/pattern_retro_learned_nothing_is_valid_2026_10_11.md): "learned: nothing" is a valid answer.
-- [`domain_hooks_enforce_that_roles_decide_how_2026_10_10`](../../records/architecture/decisions/domain_hooks_enforce_that_roles_decide_how_2026_10_10.md): hooks enforce that the ritual happens, not its quality.
-- [`learning_doctor_effect_retro_missing_signal_unreliable_2026_10_12`](../../records/architecture/learnings/learning_doctor_effect_retro_missing_signal_unreliable_2026_10_12.md): the erosion signal is not evidence until verified.
+- [`domain_reflect_yields_handoff_and_record_candidates_2026_10_10`](../../records/handoff/decisions/domain_reflect_yields_handoff_and_record_candidates_2026_10_10.md): candidates travel from `[retro]` through `/reflect` to the Archivist.
+- [`pattern_retro_learned_nothing_is_valid_2026_10_11`](../../records/handoff/decisions/pattern_retro_learned_nothing_is_valid_2026_10_11.md): "learned: nothing" is a valid answer.
+- [`domain_hooks_enforce_that_roles_decide_how_2026_10_10`](../../records/handoff/decisions/domain_hooks_enforce_that_roles_decide_how_2026_10_10.md): hooks enforce that the ritual happens, not its quality.
+- [`learning_doctor_effect_retro_missing_signal_unreliable_2026_10_12`](../../records/upkeep/learnings/learning_doctor_effect_retro_missing_signal_unreliable_2026_10_12.md): the erosion signal is not evidence until verified.
 
 ## Related practice
 

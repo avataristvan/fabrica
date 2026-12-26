@@ -21,7 +21,7 @@ Probation. Push was measured and removed: over 50 sessions, the push before ever
 
 ## Evidence
 
-- [`arch_decision_pretool_push_removed_2026_09_12`](../../records/architecture/decisions/arch_decision_pretool_push_removed_2026_09_12.md): the push measured and retired.
+- [`arch_decision_pretool_push_removed_2026_09_12`](../../records/recall/decisions/arch_decision_pretool_push_removed_2026_09_12.md): the push measured and retired.
 - [`eval_pull_gap_test_2026_09_20`](../../records/evaluation/learnings/eval_pull_gap_test_2026_09_20.md): agents did not query memory unless an id was in their context.
 - [`eval_librarian_2026_09_26`](../../records/evaluation/learnings/eval_librarian_2026_09_26.md) and [`eval_librarian_rerun_records_layout_2026_09_29`](../../records/evaluation/learnings/eval_librarian_rerun_records_layout_2026_09_29.md): the Librarian against plain retrieval.
 - [`learning_librarian_files_only_eval_chunk3_2026_10_11`](../../records/evaluation/learnings/learning_librarian_files_only_eval_chunk3_2026_10_11.md): a failed restriction, merged anyway; the doubts are named.

@@ -11,5 +11,5 @@ Evidence: docs/sources/librarian_value_audio_session_2026_10_23.md (the confabul
 
 ## Edges
 
-- related: [learning_recall_moment_missed_librarian_asked_only_at_start_2026_10_23](learning_recall_moment_missed_librarian_asked_only_at_start_2026_10_23.md)
+- related: [learning_recall_moment_missed_librarian_asked_only_at_start_2026_10_23](../../recall/learnings/learning_recall_moment_missed_librarian_asked_only_at_start_2026_10_23.md)
 - related: [pattern_ask_selfreport_with_provenance_marks_2026_10_24](../decisions/pattern_ask_selfreport_with_provenance_marks_2026_10_24.md)

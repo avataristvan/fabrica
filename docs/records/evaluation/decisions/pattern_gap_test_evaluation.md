@@ -25,7 +25,7 @@ Store knowledge *exclusively* in ai-mem -- not in CLAUDE.md, README, code commen
 
 ## Evaluation instances
 The orchestrator (this instance) can only test context retrieval -- "was the answer right?"
-The relevant instance for code retrieval is **the-coder**: it writes real code and could say whether an entry changed its next step -- i.e. whether memory prevented an error before it happened. (Until 2026-09-12 it received anti-pattern warnings for this directly before a file edit; the PreToolUse push is retired, [arch_decision_pretool_push_removed_2026_09_12](../../architecture/decisions/arch_decision_pretool_push_removed_2026_09_12.md). Today memory reaches it only through its own explicit mem_query pulls.)
+The relevant instance for code retrieval is **the-coder**: it writes real code and could say whether an entry changed its next step -- i.e. whether memory prevented an error before it happened. (Until 2026-09-12 it received anti-pattern warnings for this directly before a file edit; the PreToolUse push is retired, [arch_decision_pretool_push_removed_2026_09_12](../../recall/decisions/arch_decision_pretool_push_removed_2026_09_12.md). Today memory reaches it only through its own explicit mem_query pulls.)
 
 Results of the first test (2026-05-29) and the blind test (2026-07-31): see [learning_gap_test_first_run_and_blindtest_2026_07_31](../learnings/learning_gap_test_first_run_and_blindtest_2026_07_31.md).
 

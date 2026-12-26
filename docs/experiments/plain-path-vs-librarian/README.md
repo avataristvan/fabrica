@@ -53,13 +53,13 @@ The runs use the runner [run.py](../../../scripts/eval_plain_path/run.py), with 
 | `p1-sonnet`, `p1-haiku` | that model, no Agent tool | reads and follows the "Reading procedure" of `reference/navigating_records.md` for the asked area |
 | `p2-sonnet`, `p2-haiku` | that model, no Agent tool | reads the asked area's `INDEX.md`; greps `^cue:` under every area's `docs/records/` up the chain and never reads the INDEX.md of the areas above; then steps 3–5 of the reference (pick, read, one hop) |
 
-Every arm answers in the librarian's shape ([domain_librarian_answer_starts_with_areas_read_line_degraded_dropped_2026_11_27](../../records/plugin/decisions/domain_librarian_answer_starts_with_areas_read_line_degraded_dropped_2026_11_27.md)). The first line is `Areas read: …`, then `Answer:`, then `Relied on:`.
+Every arm answers in the librarian's shape ([domain_librarian_answer_starts_with_areas_read_line_degraded_dropped_2026_11_27](../../records/recall/decisions/domain_librarian_answer_starts_with_areas_read_line_degraded_dropped_2026_11_27.md)). The first line is `Areas read: …`, then `Answer:`, then `Relied on:`.
 
 Environment, the same for every arm:
 - cwd is a fresh empty scratch dir, with `--setting-sources project,local` and `--add-dir /home/istvan/workspace` (the chain root). The intent is that nothing comes from the user's home config; whether `~/.claude/CLAUDE.md` still loads under these flags is checked in the pilot and named in the setup line ([domain_evals_ship_own_fixtures_read_nothing_from_user_home_2026_11_23](../../records/evaluation/decisions/domain_evals_ship_own_fixtures_read_nothing_from_user_home_2026_11_23.md)).
 - Tools are Read, Grep and Glob. The control arm also gets Agent, plus `--plugin-dir <main checkout>` and `--add-dir <main checkout>/reference`.
 - The answer keys are denied by read-deny rules on the area's `scripts/**`, `docs/experiments/**`, `docs/plans/**` and `docs/handoff-*.md`.
-- Output comes as stream-json, which is graded instead of the `result` text ([learning_claude_p_json_result_is_last_message_grade_stream_json_2026_10_12](../../records/plugin/learnings/learning_claude_p_json_result_is_last_message_grade_stream_json_2026_10_12.md)).
+- Output comes as stream-json, which is graded instead of the `result` text ([learning_claude_p_json_result_is_last_message_grade_stream_json_2026_10_12](../../records/evaluation/learnings/learning_claude_p_json_result_is_last_message_grade_stream_json_2026_10_12.md)).
 
 A run is **invalid** (excluded, listed with its reason, never rerun) when:
 - any `tool_use` in its stream, the subagent's included, has a path or pattern under a denied path;
