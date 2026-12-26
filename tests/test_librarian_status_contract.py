@@ -44,3 +44,9 @@ def test_librarian_reads_the_cues_of_the_whole_chain_in_its_first_step() -> None
     """Named only in the reading procedure, the step was skipped in about half of the measured runs."""
     first_step = _read("agents/librarian.md").split("Your first step", 1)[1]
     assert "docs/records/CUES.md" in first_step and "every folder above it" in first_step
+
+
+def test_librarian_searches_the_index_of_the_whole_chain_in_its_second_step() -> None:
+    """Named only in the reading procedure, it covered every area in 26 of 56 real runs; as a second step in 12 of 12."""
+    second_step = _read("agents/librarian.md").split("Your second step", 1)[1]
+    assert "docs/records/INDEX.md" in second_step and "every one of them" in second_step

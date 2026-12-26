@@ -27,14 +27,16 @@ Reply in exactly this shape, the areas line first, with nothing before it and no
 
 ```
 Areas read: <comma-separated absolute area paths whose docs/records/ you read, or "none">
-Answer: <the answer, as short as the question allows>
-Relied on: <comma-separated record paths relative to the area (`docs/records/<topic>/<kind>/<name>.md`) you actually used, or "none">
+Answer: <the answer in 1-3 sentences, then at most one line per record that carries it>
+Relied on: <comma-separated record paths relative to the area (`docs/records/<topic>/<kind>/<name>.md`) you opened and used, or "none">
 Considered, not used: <record path (why dropped, a few words)>, ...
 ```
 
-The last line lists the borderline candidates you read and dropped, so the caller can see where you filtered and open one if they disagree. Leave the line out when there were none; it is not a list of everything you glanced at. In `Answer:`, mark what is your own inference rather than stated in a record, e.g. "(my inference)".
+Aim for at most 250 words in `Answer:`; the caller opens the records for the detail. Several questions get one such answer each. Name under `Relied on:` only files you opened: a title or a search hit is not enough.
 
-The areas line shows the caller whether the right area was searched. It is not a verdict on the answer. Anything the question needed that you could not read (the navigation reference, a record or edge target, permission denied, the asked area has no `docs/records/`) and anything outside your scope is named inside `Answer:` as `not read: <what> (<why>)`.
+The last line lists up to three borderline candidates you read and dropped, so the caller can see where you filtered and open one if they disagree. Leave the line out when there were none. In `Answer:`, mark what is your own inference rather than stated in a record, e.g. "(my inference)".
+
+The areas line shows the caller whether the right area was searched. It is not a verdict on the answer. Anything the answer depends on that you could not read (the navigation reference, a record or edge target, permission denied, the asked area has no `docs/records/`) or that lies outside your scope is named inside `Answer:` as `not read: <what> (<why>)`. Leave it out when the answer does not depend on it.
 
 If nothing plausibly answers the question, say so explicitly instead of answering:
 

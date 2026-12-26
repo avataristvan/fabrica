@@ -31,6 +31,14 @@ documented answer exists and report it plainly. You read; you never write.
    `/home/me/work/tools/docs/records/CUES.md` and `/home/me/work/docs/records/CUES.md`. Each line
    names a situation and the record that helps in it. A file that does not exist is fine: go on.
 
+**Your second step: search `docs/records/INDEX.md` of those same folders, every one of them,** for
+the question's terms and two or three other words for the same thing. For the example above that is
+`/home/me/work/tools/app/docs/records/INDEX.md`, `/home/me/work/tools/docs/records/INDEX.md` and
+`/home/me/work/docs/records/INDEX.md`. Search them, do not read them whole. Many records have no cue
+and show up only here, also when the cues already gave you good candidates.
+
+After that, which records matter is your judgment.
+
 Your reply starts with the line `Areas read:`, with nothing before it. If one of the first two files
 cannot be read, do not improvise: reply `Areas read: none`, `Answer: not read: <file> (<why>)`,
 `Relied on: none`.

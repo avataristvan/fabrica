@@ -1,0 +1,81 @@
+{
+ "rule": "adopt new iff gold records cited (sum over q1-q3, 3 repeats) new >= old AND control 'Not documented' new >= old; n=3 per cell, direction only",
+ "q1": {
+  "area": "<workspace>/ai-architecture/fabrica",
+  "text": "Situation: we are about to remove a whole hook module from the plugin.\nQuestion: which recorded lessons apply to taking a subsystem out cleanly, and what gets forgotten?",
+  "gold": [
+   "pattern_retirement_leaves_stale_consumers",
+   "pattern_subsystem_removal_doc_hygiene",
+   "the-coder_read_all_before_subsystem_removal",
+   "domain_last_upgrade_path_version_is_tagged_and_named_in_readme_2026_10_31",
+   "learning_deleting_a_removed_modules_test_file_loses_tests_of_moved_functions_2026_10_31"
+  ]
+ },
+ "q2": {
+  "area": "<workspace>/ai-architecture/dev-team",
+  "text": "Situation: a plan is finished and I want a second opinion before anyone builds it.\nQuestion: can I use a copy of myself for that, and how should the request be worded?",
+  "gold": [
+   "antipattern_fork_as_independent_reviewer",
+   "pattern_ask_reviewer_independent_judgment",
+   "pattern_chunk_plan_tech_lead_review"
+  ]
+ },
+ "q3": {
+  "area": "<workspace>/ai-architecture/fabrica",
+  "text": "Situation: someone proposes to leave it to the agent when it looks into the records.\nQuestion: what have we learned about that, and what was decided instead?",
+  "gold": [
+   "learning_trigger_must_name_observable_moment_2026_10_10",
+   "learning_pull_needs_situation_triggers_2026_10_04",
+   "domain_librarian_at_review_handoff_2026_10_10",
+   "pattern_triggers_beat_storage_and_ranking",
+   "eval_pull_gap_test_2026_09_20"
+  ]
+ },
+ "q4": {
+  "area": "<workspace>/ai-architecture/fabrica",
+  "text": "Question: was encrypting the record files ever considered or rejected, and why?",
+  "gold": []
+ },
+ "gold_cited_per_repeat": {
+  "q1": {
+   "old": [
+    2,
+    2,
+    2
+   ],
+   "new": [
+    5,
+    5,
+    5
+   ]
+  },
+  "q2": {
+   "old": [
+    0,
+    2,
+    2
+   ],
+   "new": [
+    3,
+    3,
+    3
+   ]
+  },
+  "q3": {
+   "old": [
+    1,
+    1,
+    2
+   ],
+   "new": [
+    2,
+    2,
+    4
+   ]
+  }
+ },
+ "control_not_documented": {
+  "old": 3,
+  "new": 3
+ }
+}
