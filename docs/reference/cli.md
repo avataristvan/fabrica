@@ -25,6 +25,8 @@ mem context [PATH] [--json]                                  # area root, record
 mem context --map [--root DIR] [--json]                      # areas below DIR and the edges between them
 mem move ID... --to-area PATH [--dry-run] [--scan-root DIR]  # move records into another area
 mem move --batch FILE [--dry-run] [--scan-root DIR]          # move many records between many areas in one plan
+mem retopic ID... --topic T [--root DIR] [--dry-run] [--include-unversioned]  # new topic folder in the same area, links repaired
+mem retopic --batch FILE [...]                               # many records at once: TSV id, topic ('-' for stdin)
 mem move-area OLD NEW --root DIR [--dry-run] [--include-unversioned]  # rename or move an area folder, references included
 mem lint [--fix] [--json]                                    # check (and normalise) the area's record files and BACKLOG.md
 mem doctor [--root DIR] [--days N] [--json]                  # diagnosis of the whole practice, changes nothing
@@ -57,9 +59,17 @@ Copies each record into the same topic/kind folder of the target area and delete
 
 `mem move --batch FILE` takes a TSV, one row per record: `source_area<TAB>id<TAB>target_area[<TAB>perspective]` (paths absolute or relative to the file; blank lines and `#` comments allowed; each area must be an area root). It builds one plan for the whole batch, independent of row order: every moved record's edges are written against the final location of what they point at, including records moving in the same batch to another target. Referrers are rewritten only in the batch's source areas; referrers anywhere else are reported, never edited. A supersede pair moves only together into the same target; reference docs are refused; a different record with the same id in the target, a malformed row, an id listed twice for one source, two rows landing one id in one target, an id that is not found, or a hand-kept INDEX.md in any source or target area stops the batch before anything is written. `perspective` is set on the written copy (kind `user` always gets `user`). Arrivals are written and confirmed in every target first, then referrers are rewritten, then the originals deleted; rerun the same file after an interruption: a row whose record is already in the target and gone from the source is reported as `done` (an INDEX.md left stale by the interruption needs `mem lint --fix` first). Referrer rewrites edit files in the source areas, so run a batch only on versioned areas.
 
+### `mem retopic`
+
+Gives records of one area new topic folders. Only the `topic:` line of a moved record and the paths of links change; the rest of every file stays byte for byte. Links are followed in every Markdown file below `--root` (default `$AI_MEM_WORKSPACE_ROOT`, else the area's parent; hidden folders, `node_modules`, virtual environments and build output are skipped): records of any area, docs, `CLAUDE.md`, and the relative links a moved record holds itself. A plain path relative to the area root (`docs/records/<topic>/...`) is followed too. INDEX.md and CUES.md of each written area are regenerated.
+
+Not rewritten: absolute paths and bare `<topic>/<kind>/<name>.md` mentions outside a link, listed as `left to you:`, and sources, which are frozen (one line per source that keeps old paths). A path pinned to a commit (`<sha>:docs/...`) is right as it is and is not listed. Files other than Markdown are not searched.
+
+`--batch FILE` takes a TSV `id<TAB>topic` (blank lines and `#` comments allowed). The whole plan is checked first, and nothing is written when an id is not found or exists twice, a record is not at `<topic>/<kind>/` with a `topic:` line, an INDEX.md in a written area is hand-kept, or a file to be written is not under git (`--include-unversioned` allows it). A row already in its topic is reported as `unchanged`, so a file can be run again. Commit before a run: git can only undo what it has. After an interrupted run, restore from git and start again.
+
 ### Refusals
 
-`add`, `link`, `unlink`, `delete` and `move` refuse (exit 1, nothing written) while an affected area's INDEX.md exists and differs from the generated one: it is hand-kept, or merely stale because a record file was added by hand. They refuse the same way when a CUES.md exists that `mem` did not generate. Adopt the area with `mem lint --fix` from inside it (or with `--area`) first. `current_focus` is exempt; `move` checks source and target. `mem delete` without ids is a usage error (exit 2).
+`add`, `link`, `unlink`, `delete`, `move` and `retopic` refuse (exit 1, nothing written) while an affected area's INDEX.md exists and differs from the generated one: it is hand-kept, or merely stale because a record file was added by hand. They refuse the same way when a CUES.md exists that `mem` did not generate. Adopt the area with `mem lint --fix` from inside it (or with `--area`) first. `current_focus` is exempt; `move` checks source and target. `mem delete` without ids is a usage error (exit 2).
 
 ### `mem lint` and `mem doctor`
 

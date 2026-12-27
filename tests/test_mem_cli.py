@@ -1191,3 +1191,187 @@ def test_lint_reports_missing_cues_and_fix_writes_them(env, capsys):
     assert "cues-missing" in capsys.readouterr().out
     assert main(["lint", "--fix"]) == 0
     assert (proj.records_dir / "CUES.md").is_file() and main(["lint"]) == 0
+
+
+# --- retopic -------------------------------------------------------------------------------------------------
+
+
+def _retopic_ws(env):
+    """proj: a -> b and b -> a (both in general), c stays; other links to a from a record and from a doc."""
+    tmp_path, _, proj, other = env
+    for entry_id in ("learning_a", "learning_b", "learning_c"):
+        _add("--id", entry_id, "--type", "learning", "--text", f"Body of {entry_id}.", "--cue", f"cue {entry_id}")
+    main(["link", "learning_a", "learning_b", "--type", "related"])
+    main(["link", "learning_b", "learning_a", "--type", "related"])
+    main(["link", "learning_c", "learning_a", "--type", "related"])
+    _add("--area", str(other.root), "--id", "pattern_o", "--type", "pattern", "--text", "O.")
+    main(["link", "--area", str(other.root), "pattern_o", "learning_a", "--type", "related", "--to-area", str(proj.root)])
+    return tmp_path / "ws", proj, other
+
+
+def _retopic(ws, *args):
+    return main(["retopic", *args, "--root", str(ws)])
+
+
+def _batch(tmp_path, *rows):
+    file = tmp_path / "plan.tsv"
+    file.write_text("# id, topic\n\n" + "".join(f"{a}\t{b}\n" for a, b in rows))
+    return str(file)
+
+
+def _links_resolve(area):
+    for path in area.records_dir.rglob("*/*/*.md"):
+        for href in __import__("re").findall(r"\]\(([^)]+)\)", path.read_text()):
+            assert (path.parent / href).is_file(), (path, href)
+
+
+def test_retopic_moves_a_batch_and_relinks_both_directions(env, capsys):
+    ws, proj, other = _retopic_ws(env)
+    before = {i: _record(proj, i).read_text() for i in ("learning_a", "learning_b", "learning_c")}
+    batch = _batch(env[0], ("learning_a", "recall"), ("learning_b", "upkeep"))
+    assert _retopic(ws, "--batch", batch, "--include-unversioned") == 0
+    assert _record(proj, "learning_a").relative_to(proj.records_dir).as_posix() == "recall/learnings/learning_a.md"
+    assert _record(proj, "learning_b").relative_to(proj.records_dir).as_posix() == "upkeep/learnings/learning_b.md"
+    assert _record(proj, "learning_a").read_text() == (
+        before["learning_a"].replace("topic: general", "topic: recall").replace("](learning_b.md)", "](../../upkeep/learnings/learning_b.md)"))
+    assert _record(proj, "learning_c").read_text() == before["learning_c"].replace("](learning_a.md)", "](../../recall/learnings/learning_a.md)")
+    for area in (proj, other):
+        _links_resolve(area)
+        assert records_lint.lint(area) == []
+    assert "done: 2 record(s)" in capsys.readouterr().out
+    assert _retopic(ws, "--batch", batch, "--include-unversioned") == 0  # rerun
+    assert "unchanged learning_a" in capsys.readouterr().out
+
+
+def test_retopic_keeps_every_other_byte(env):
+    ws, proj, _ = _retopic_ws(env)
+    path = _record(proj, "learning_c")
+    text = path.read_text().replace("Body of learning_c.", "topic: general is text here.\r\nTwo  spaces  `docs/x`\t")
+    path.write_bytes(text.encode())
+    main(["lint", "--fix"])
+    text = path.read_bytes().decode()
+    assert _retopic(ws, "learning_c", "--topic", "recall", "--include-unversioned") == 0
+    assert _record(proj, "learning_c").read_bytes().decode() == (
+        text.replace("topic: general\n", "topic: recall\n", 1).replace("](learning_a.md)", "](../../general/learnings/learning_a.md)"))
+
+
+def test_retopic_prunes_an_emptied_topic_folder(env):
+    ws, proj, _ = _retopic_ws(env)
+    assert _retopic(ws, "learning_a", "learning_b", "learning_c", "--topic", "recall", "--include-unversioned") == 0
+    assert not (proj.records_dir / "general").exists()
+
+
+def test_retopic_relinks_docs_and_leaves_sources_and_pins(env, capsys):
+    ws, proj, _ = _retopic_ws(env)
+    old = "docs/records/general/learnings/learning_a.md"
+    (proj.root / "CLAUDE.md").write_text(f"[a]({old}#why), plain `{old}`, pinned `abcdef1:{old}`, [web](https://x.y/{old})\n")
+    (proj.root / "sub").mkdir()
+    (proj.root / "sub" / "README.md").write_text(f"[a](../{old}) and `{old}`\n")
+    (ws / "NOTES.md").write_text(f"[a](proj/{old}), absolute `/abs/{old}`\n")
+    source = proj.root / "docs" / "sources" / "talk.md"
+    source.parent.mkdir()
+    source.write_text(f"[a](../records/general/learnings/learning_a.md)\n")
+    frozen = source.read_text()
+    assert _retopic(ws, "learning_a", "--topic", "recall", "--include-unversioned") == 0
+    new = old.replace("general", "recall")
+    assert (proj.root / "CLAUDE.md").read_text() == f"[a]({new}#why), plain `{new}`, pinned `abcdef1:{old}`, [web](https://x.y/{old})\n"
+    assert (proj.root / "sub" / "README.md").read_text() == f"[a](../{new}) and `{new}`\n"
+    assert (ws / "NOTES.md").read_text() == f"[a](proj/{new}), absolute `/abs/{old}`\n"
+    assert source.read_text() == frozen
+    out = capsys.readouterr().out.splitlines()
+    assert "frozen source, not edited: proj/docs/sources/talk.md keeps 1 old path(s)" in out
+    assert not [line for line in out if line.startswith("left to you")]  # /abs/... is no path of this area
+
+
+def test_retopic_names_absolute_and_bare_old_paths_that_are_left(env, capsys):
+    ws, proj, _ = _retopic_ws(env)
+    path = _record(proj, "learning_a")
+    (ws / "NOTES.md").write_text(f"x\n`{path}` and general/learnings/learning_a.md, other/general/learnings/learning_a.md\n")
+    before = (ws / "NOTES.md").read_text()
+    assert _retopic(ws, "learning_a", "--topic", "recall", "--include-unversioned") == 0
+    left = [line for line in capsys.readouterr().out.splitlines() if line.startswith("left to you")]
+    assert left == [f"left to you: NOTES.md:2 still names {path}", "left to you: NOTES.md:2 still names general/learnings/learning_a.md"]
+    assert (ws / "NOTES.md").read_text() == before
+
+
+def test_retopic_shortens_a_link_when_both_ends_meet_in_one_topic(env):
+    ws, proj, _ = _retopic_ws(env)
+    assert _retopic(ws, "learning_a", "--topic", "recall", "--include-unversioned") == 0
+    assert _retopic(ws, "learning_c", "--topic", "recall", "--include-unversioned") == 0
+    assert "](learning_a.md)" in _record(proj, "learning_c").read_text()
+    assert records_lint.lint(proj) == []
+
+
+def test_retopic_dry_run_changes_nothing(env, capsys):
+    ws, _, _ = _retopic_ws(env)
+    before = _tree(ws)
+    assert _retopic(ws, "learning_a", "--topic", "recall", "--dry-run", "--include-unversioned") == 0
+    out = capsys.readouterr().out
+    assert "would move general/learnings/learning_a.md -> recall/learnings/learning_a.md" in out
+    assert "would relink other/docs/records/general/decisions/pattern_o.md: 1 link(s)" in out
+    assert _tree(ws) == before
+
+
+def test_retopic_refuses_unversioned_areas_also_when_only_a_referrer_is(env, capsys):
+    ws, proj, _ = _retopic_ws(env)
+    before = _tree(ws)
+    assert _retopic(ws, "learning_a", "--topic", "recall") == 1
+    subprocess.run(["git", "init", "-q", str(proj.root)], check=True)
+    subprocess.run(["git", "-C", str(proj.root), "add", "-A"], check=True)
+    capsys.readouterr()
+    assert _retopic(ws, "learning_a", "--topic", "recall") == 1
+    blocked = [line for line in capsys.readouterr().out.splitlines() if line.startswith("blocked")]
+    assert len(blocked) == 1 and blocked[0].startswith("blocked: other:")
+    assert {k: v for k, v in _tree(ws).items() if ".git/" not in k} == before
+
+
+def test_retopic_in_a_git_workspace_needs_no_flag(env):
+    ws, proj, _ = _retopic_ws(env)
+    subprocess.run(["git", "init", "-q", str(ws)], check=True)
+    subprocess.run(["git", "-C", str(ws), "add", "-A"], check=True)
+    assert _retopic(ws, "learning_a", "--topic", "recall") == 0
+    assert _record(proj, "learning_a").parent.parent.name == "recall"
+
+
+def test_retopic_one_bad_row_writes_nothing(env):
+    ws, proj, _ = _retopic_ws(env)
+    before = _tree(ws)
+    assert _retopic(ws, "learning_a", "nowhere", "--topic", "recall", "--include-unversioned") == 1
+    assert _tree(ws) == before
+    record = _record(proj, "learning_b")
+    (proj.records_dir / "recall" / "learnings").mkdir(parents=True)
+    (proj.records_dir / "recall" / "learnings" / "learning_b.md").write_text(record.read_text())  # the name twice
+    assert _retopic(ws, "learning_a", "learning_b", "--topic", "recall", "--include-unversioned") == 1
+    assert _record(proj, "learning_a").parent.parent.name == "general"
+
+
+def test_retopic_refuses_a_hand_kept_index(env):
+    ws, proj, _ = _retopic_ws(env)
+    (proj.records_dir / "INDEX.md").write_text("mine\n")
+    assert _retopic(ws, "learning_a", "--topic", "recall", "--include-unversioned") == 1
+    assert _record(proj, "learning_a").parent.parent.name == "general"
+
+
+@pytest.mark.parametrize("args", [
+    ["learning_a"], ["--topic", "x"], [], ["learning_a", "--topic", "../x"], ["learning_a", "--topic", "X y"],
+    ["../learning_a", "--topic", "x"], ["current_focus", "--topic", "x"], ["learning_a", "--topic", "x", "--batch", "f"],
+])
+def test_retopic_usage_errors(env, args):
+    ws, _, _ = _retopic_ws(env)
+    assert _retopic(ws, *args) == 2
+
+
+def test_retopic_batch_rejects_malformed_and_double_rows_and_reads_stdin(env, monkeypatch):
+    ws, proj, _ = _retopic_ws(env)
+    assert _retopic(ws, "--batch", _batch(env[0], ("learning_a", "x\ty"))) == 2
+    assert _retopic(ws, "--batch", _batch(env[0], ("learning_a", "x"), ("learning_a", "y"))) == 2
+    assert _retopic(ws, "--batch", _batch(env[0])) == 2
+    monkeypatch.setattr("sys.stdin", __import__("io").StringIO("learning_a\trecall\n"))
+    assert _retopic(ws, "--batch", "-", "--include-unversioned") == 0
+    assert _record(proj, "learning_a").parent.parent.name == "recall"
+
+
+def test_retopic_refuses_a_root_that_holds_the_home_folder(env, monkeypatch):
+    ws, _, _ = _retopic_ws(env)
+    monkeypatch.setenv("HOME", str(ws / "proj"))
+    assert _retopic(ws, "learning_a", "--topic", "recall", "--include-unversioned") == 2

@@ -223,6 +223,31 @@ Work the batch in this order. Steps 1 to 9 are mandatory (3 to 7 per candidate, 
 14. **Moving a record** to the area of its topic is `mem move <id> --to-area <path>`, only
     out of the home area, and only when the caller asked for redistribution.
 
+## Regrouping an area
+
+Only when the caller asks for it, and only for the home area or an area above it.
+
+1. Read the topic table in the area's `docs/records/README.md`. Without a table, stop and report:
+   the cut is the user's decision. Propose one if you were asked to (topic, the question it
+   answers), and move nothing.
+2. Assign every record to the topic whose question it answers: the capability whose behaviour
+   would change if the decision were reversed. Name and first lines usually settle it; read the
+   record when they do not. Leave a record where it is when two topics fit equally well, or none
+   does, and list it as an open question.
+3. Dry run, then the run, with one line `id<TAB>topic` per record:
+   ```
+   mem retopic --area <area> --root <workspace root> --dry-run --batch - <<'EOF'
+   <id>	<topic>
+   EOF
+   ```
+   `blocked:` or `conflict`: stop and report it, never add `--include-unversioned` yourself.
+4. `mem lint --area <area>`, then report: records per topic, the open questions, the files changed
+   outside the area (someone has to commit them there), the `left to you:` lines. A record that
+   belongs in another area is only named; moving it there is step 14.
+
+The command also repairs links in areas outside your write scope; that is its work and part of
+the order. You yourself still write nothing there.
+
 ## Maintenance run
 
 When the caller asks for a maintenance run instead of handing over candidates, tend the

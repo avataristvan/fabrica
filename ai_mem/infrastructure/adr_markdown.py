@@ -12,7 +12,7 @@ from pathlib import PurePosixPath
 
 from ai_mem.infrastructure.adr_paths import DEFAULT_AREA
 
-_FRONTMATTER_SEPARATOR = "\n---\n\n"
+FRONTMATTER_SEPARATOR = "\n---\n\n"
 # A record's references are relative Markdown links in a closing `## Edges` section, one per line:
 # `- <edge_type>: [<file stem>](<path relative to the record>)`. `superseded_by` is written the same way.
 EDGES_HEADING = "## Edges"
@@ -167,7 +167,7 @@ def serialize(entry_id: str, entry_type: str, text: str, metadata: dict,
         links.append(EdgeLink(SUPERSEDED_BY, to_href(superseded_by)))
 
     frontmatter = "\n".join(lines)
-    return f"{frontmatter}{_FRONTMATTER_SEPARATOR}{render_edges_section(text, links)}"
+    return f"{frontmatter}{FRONTMATTER_SEPARATOR}{render_edges_section(text, links)}"
 
 
 def check_extra_frontmatter(extra) -> None:
@@ -190,10 +190,10 @@ def parse(markdown_text: str, entry_id: str | None = None, ref_for_href: Callabl
     file name). Raises ValueError on any malformed frontmatter, edges section or `edges`
     JSON: a broken ADR file should be a visible error, not a silent skip.
     """
-    if _FRONTMATTER_SEPARATOR not in markdown_text:
+    if FRONTMATTER_SEPARATOR not in markdown_text:
         raise ValueError("ADR markdown missing '---' frontmatter separator")
 
-    frontmatter_block, _, text = markdown_text.partition(_FRONTMATTER_SEPARATOR)
+    frontmatter_block, _, text = markdown_text.partition(FRONTMATTER_SEPARATOR)
 
     fields: dict[str, str] = {}
     for line in frontmatter_block.splitlines():

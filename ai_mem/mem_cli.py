@@ -52,6 +52,7 @@ from ai_mem.infrastructure.areas import (
     search_order,
 )
 from ai_mem.infrastructure.area_relocation import AreaRelocation, is_versioned, machine_state
+from ai_mem.infrastructure.topic_relocation import apply_topics, plan_topics, touched_areas, without_undo
 from ai_mem.infrastructure.file_repository import FileMemoryRepository
 from ai_mem.infrastructure.path_citations import citations_in, citing_files, find_citations, repointed
 from ai_mem.infrastructure.source_files import source_file
@@ -536,6 +537,94 @@ def _read_batch(file: Path) -> tuple[list[MoveRow], dict[str, Area]]:
     return rows, areas
 
 
+def _read_topics(args: argparse.Namespace) -> dict[str, str]:
+    """`{id: topic}` from `ID... --topic T`, or from the TSV `id<TAB>topic` of `--batch FILE` ('-' for stdin)."""
+    if bool(args.batch) == bool(args.ids) or bool(args.topic) != bool(args.ids):
+        raise CliError("give ids and --topic, or --batch FILE", USAGE)
+    if args.batch:
+        try:
+            lines = (sys.stdin.read() if args.batch == "-" else Path(args.batch).expanduser().read_text()).splitlines()
+        except OSError as exc:
+            raise CliError(f"cannot read {args.batch}: {exc}", USAGE) from exc
+        rows = [(f"line {n}: ", line.split("\t")) for n, line in enumerate(lines, 1) if line.strip() and not line.lstrip().startswith("#")]
+    else:
+        rows = [("", [entry_id, args.topic]) for entry_id in dict.fromkeys(args.ids)]
+    topics: dict[str, str] = {}
+    for where, cols in rows:
+        if len(cols) != 2:
+            raise CliError(f"{where}expected id<TAB>topic", USAGE)
+        entry_id, topic = _bare_id(cols[0]), cols[1]
+        if entry_id == FOCUS_ID:
+            raise CliError(f"{where}current_focus is not a record and has no topic", USAGE)
+        if not is_safe_area(topic):
+            raise CliError(f"{where}topic {topic!r} must match ^[a-z0-9][a-z0-9_-]*$", USAGE)
+        if entry_id in topics:
+            raise CliError(f"{where}{entry_id!r} is listed twice", USAGE)
+        topics[entry_id] = topic
+    if not topics:
+        raise CliError(f"{args.batch} has no rows", USAGE)
+    return topics
+
+
+def _retopic(args: argparse.Namespace) -> int:
+    topics = _read_topics(args)
+    area = _area(args.area)
+    root = _search_root(area, args.root)
+    if not area.root.is_relative_to(root):
+        raise CliError(f"the area must lie at or below --root {root}", USAGE)
+    if Path.home().resolve().is_relative_to(root):
+        raise CliError(f"{root} is too wide to search for links; pass --root DIR", USAGE)
+    areas = discover_areas(root)
+    if area not in areas:  # deeper than discover_areas looks
+        areas.append(area)
+    plan = plan_topics(area, topics, root, areas)
+    for conflict in plan.conflicts:
+        _emit(args, {"action": "conflict", "detail": conflict}, f"conflict {conflict}")
+    if plan.conflicts:
+        return CONFLICT
+
+    def name(path: Path) -> str:
+        return path.relative_to(root).as_posix()
+
+    would = "would " if args.dry_run else ""
+    for entry_id in plan.unchanged:
+        _emit(args, {"action": "unchanged", "id": entry_id}, f"unchanged {entry_id} (already in its topic)")
+    for old, new in plan.moves.items():
+        old_rel, new_rel = (path.relative_to(area.records_dir).as_posix() for path in (old, new))
+        _emit(args, {"action": "move", "id": old.stem, "old": old_rel, "new": new_rel, "dry_run": args.dry_run},
+              f"{would}move {old_rel} -> {new_rel}")
+    for path in plan.referrers():
+        _emit(args, {"action": "relink", "file": str(path), "links": plan.links[path], "dry_run": args.dry_run},
+              f"{would}relink {name(path)}: {plan.links[path]} link(s)")
+    for path, line, text in plan.left:
+        _emit(args, {"action": "left_to_you", "file": str(path), "line": line, "text": text},
+              f"left to you: {name(path)}:{line} still names {text}")
+    for path, count in plan.frozen.items():
+        _emit(args, {"action": "frozen", "file": str(path), "paths": count}, f"frozen source, not edited: {name(path)} keeps {count} old path(s)")
+    if not plan.moves:
+        return OK
+
+    touched = touched_areas(area, plan, areas)
+    blockers = [f"{name(a.records_dir / catalogue)} is hand-kept (or stale); run `mem lint --fix` there first"
+                for a in touched if (catalogue := hand_kept_catalogue(a.records_dir))]
+    if not args.include_unversioned:
+        blockers += [f"{name(a.root)}: records not under version control (no undo); commit them or pass --include-unversioned"
+                     for a in touched if not is_versioned(a)]
+        blockers += [f"{name(path)}: not under version control (no undo); pass --include-unversioned to relink it"
+                     for path in plan.referrers()
+                     if not any(path.is_relative_to(a.records_dir) for a in touched) and without_undo(path)]
+    for blocker in blockers:
+        _emit(args, {"action": "blocked", "detail": blocker}, f"blocked: {blocker}")
+    if blockers:
+        return CONFLICT
+    if not args.dry_run:
+        apply_topics(area, plan, areas)
+    links = sum(plan.links.values())
+    _emit(args, {"action": "done", "moves": len(plan.moves), "links": links, "dry_run": args.dry_run},
+          f"{'dry run, nothing written' if args.dry_run else 'done'}: {len(plan.moves)} record(s), {links} link(s) in {len(plan.texts)} file(s)")
+    return OK
+
+
 _OP_VERBS: dict[OpKind, str] = {"write": "write", "delete": "delete", "rewrite_edge": "rewrite edge", "report": "report (not edited)"}
 
 
@@ -663,6 +752,15 @@ def _build_parser() -> argparse.ArgumentParser:
     move.add_argument("--dry-run", action="store_true", help="print every planned write and edge rewrite, change nothing")
     move.add_argument("--scan-root", metavar="DIR", help="where to look for referrers to report (default: common parent of both areas)")
     move.set_defaults(handler=_move)
+
+    retopic = sub.add_parser("retopic", parents=[common], help="give records of the area new topic folders and repair every link to and from them")
+    retopic.add_argument("ids", nargs="*", metavar="ID")
+    retopic.add_argument("--topic", help="the new topic of every ID")
+    retopic.add_argument("--batch", metavar="FILE", help="TSV of id, topic ('-' for stdin); rows already in place are reported as unchanged")
+    retopic.add_argument("--root", metavar="DIR", help="where to follow links: every Markdown file below it (default: $AI_MEM_WORKSPACE_ROOT, else the parent of the area)")
+    retopic.add_argument("--dry-run", action="store_true", help="print every move, relinked file and blocker, change nothing")
+    retopic.add_argument("--include-unversioned", action="store_true", help="also write where git does not version the files (no undo)")
+    retopic.set_defaults(handler=_retopic)
 
     move_area = sub.add_parser("move-area", parents=[common], help="rename or move an area folder and rewrite every reference into and out of it")
     move_area.add_argument("old", help="the folder to move (an area, or a folder holding areas)")

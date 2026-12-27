@@ -16,11 +16,11 @@ from pathlib import Path
 from ai_mem.infrastructure.adr_paths import BACKLOG_FILENAME, FOCUS_FILENAME, iter_record_files
 from ai_mem.infrastructure.areas import Area
 
-_LINK = re.compile(r"\]\(([^)\s]+)\)")
-_SCHEME = re.compile(r"^[A-Za-z][A-Za-z0-9+.-]*:")
+LINK = re.compile(r"\]\(([^)\s]+)\)")
+SCHEME = re.compile(r"^[A-Za-z][A-Za-z0-9+.-]*:")
 # A path with at least one `/`, optionally behind a commit; never preceded by a path or word character. The last
 # segment does not end in `.`, so a sentence's full stop after `docs/handoff-x.md.` is not part of the path.
-_PLAIN = re.compile(r"(?<![\w./:-])(?:([0-9a-f]{7,40}):)?((?:\.{1,2}/)*[\w.-]+(?:/[\w.-]+)*/[\w.-]*[\w-]/?)")
+PLAIN = re.compile(r"(?<![\w./:-])(?:([0-9a-f]{7,40}):)?((?:\.{1,2}/)*[\w.-]+(?:/[\w.-]+)*/[\w.-]*[\w-]/?)")
 
 
 @dataclass(frozen=True)
@@ -57,15 +57,15 @@ def citations_in(path: Path, area: Area, cited: Path) -> list[Citation]:
     found: list[Citation] = []
     for lineno, line in enumerate(text.split("\n"), 1):
         spans = []
-        for match in _LINK.finditer(line):
+        for match in LINK.finditer(line):
             spans.append(match.span(1))
             href = match.group(1).split("#", 1)[0]
-            if not href or href.startswith("/") or _SCHEME.match(href):
+            if not href or href.startswith("/") or SCHEME.match(href):
                 continue
             resolved = _resolve(path.parent, href)
             if _hits(resolved, cited):
                 found.append(Citation(path, lineno, "link", match.group(1), resolved, *match.span(1)))
-        for match in _PLAIN.finditer(line):
+        for match in PLAIN.finditer(line):
             if any(start <= match.start(2) < end for start, end in spans):
                 continue
             resolved = _resolve(area.root, match.group(2))

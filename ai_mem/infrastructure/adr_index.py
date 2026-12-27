@@ -16,6 +16,7 @@ from ai_mem.infrastructure.record_links import area_of_records_dir, href_for_ref
 
 _INDEX_FILENAME = "INDEX.md"
 _CUES_FILENAME = "CUES.md"
+CATALOGUE_FILENAMES = (_INDEX_FILENAME, _CUES_FILENAME)  # generated, rebuilt after every record write
 _CUES_HEADING = "# Situation Cues"
 
 

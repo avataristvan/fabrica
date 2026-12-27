@@ -4,6 +4,10 @@
 
 Entries are newest first; a later entry can remove what an earlier one kept.
 
+### Added: `mem retopic`
+
+- `mem retopic ID... --topic T` or `--batch FILE` moves records of an area to new topic folders and repairs every link to and from them, in all areas and docs below `--root`. It changes only the `topic:` line and link paths, has a `--dry-run`, and refuses files git does not version. The archivist regroups an area with it, only on request and by the topic table in the area's `docs/records/README.md`.
+
 ### Added: standalone areas
 
 - `docs/records/STANDALONE.md` marks an area whose records link nowhere outside its own subtree (no edge up into a parent area or sideways into a sibling; down into a child area is fine). `mem lint` and `mem doctor` report a leaving link as `standalone-link`, and the archivist does not set one.

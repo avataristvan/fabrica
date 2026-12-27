@@ -37,6 +37,19 @@ mem move id1 id2 --to-area ../other-area
 
 Edges are re-qualified and referrers in the source area rewritten; referrers elsewhere are only reported. Many records between many areas: `mem move --batch plan.tsv --dry-run`. Run moves only on versioned areas.
 
+## Regroup an area into new topics
+
+1. Commit the area, and any other repository that links into it.
+2. Write the topic table into the area's `docs/records/README.md`: one row per topic with the question it answers, and the rule who owns a record. A topic is a capability of the project (what the knowledge is for), not a kind of knowledge; [Fabrica's own table](../records/README.md) shows the form.
+3. List the assignment, one line `id<TAB>topic` per record, and read the plan before running it:
+
+```bash
+mem retopic --batch topics.tsv --root <workspace> --dry-run
+mem retopic --batch topics.tsv --root <workspace>
+```
+
+Links in other areas and in docs are repaired in the same run, so those repositories have a change to commit too. Work through the `left to you:` lines, then run `mem lint`. Details: [`mem retopic`](../reference/cli.md#mem-retopic).
+
 ## Move a doc that records cite
 
 ```bash
